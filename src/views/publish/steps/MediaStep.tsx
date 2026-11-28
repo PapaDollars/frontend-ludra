@@ -2,24 +2,28 @@
 
 import { ChangeEvent, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, ImagePlus, Loader2, Star, Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/utilis/utils';
 import { IMAGE_TYPES } from '@/lib/messageSafety';
 import { publishService } from '@/services/publish.service';
 import type { PublishDraft, UploadedMedia } from '@/types';
-import { MEDIA_RULES } from '../schemas';
+import { mediaRules } from '../schemas';
 
 const MAX_BYTES = 10 * 1024 * 1024;
 
 interface MediaStepProps {
   draft: PublishDraft;
+  /** Compte avec un forfait actif : 8 photos au lieu de 4. */
+  hasPlan: boolean;
   error?: string;
   onChange: (media: UploadedMedia[]) => void;
 }
 
 /** Étape 4 : photos téléversées immédiatement (le brouillon ne garde que les id/url). */
-export function MediaStep({ draft, error, onChange }: MediaStepProps) {
-  const rules = MEDIA_RULES[draft.type!];
+export function MediaStep({ draft, hasPlan, error, onChange }: MediaStepProps) {
+  const { t } = useTranslation();
+  const rules = mediaRules(draft.type!, hasPlan);
   const input = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(0);
   const [uploadError, setUploadError] = useState<string | null>(null);
@@ -34,7 +38,7 @@ export function MediaStep({ draft, error, onChange }: MediaStepProps) {
     setUploadError(null);
     const accepted = files.filter((f) => IMAGE_TYPES.includes(f.type) && f.size <= MAX_BYTES).slice(0, Math.max(0, remaining));
     if (accepted.length < files.length) {
-      setUploadError(`Certaines images ont été ignorées (JPG/PNG/WebP, 10 Mo max., ${rules.max} photo${rules.max > 1 ? 's' : ''} au total).`);
+      setUploadError(t('publish.media.ignored', { count: rules.max }));
     }
     setUploading((n) => n + accepted.length);
     await Promise.all(accepted.map(async (file) => {
@@ -43,7 +47,7 @@ export function MediaStep({ draft, error, onChange }: MediaStepProps) {
         onChange([...mediaRef.current, uploaded]);
         mediaRef.current = [...mediaRef.current, uploaded];
       } catch (err) {
-        setUploadError(err instanceof Error ? err.message : 'Échec du téléversement.');
+        setUploadError(err instanceof Error ? err.message : t('publish.media.uploadFailed'));
       } finally {
         setUploading((n) => n - 1);
       }
@@ -60,33 +64,33 @@ export function MediaStep({ draft, error, onChange }: MediaStepProps) {
   return (
     <div className="flex flex-col gap-3">
       <p className="text-sm text-slate-600">{rules.label}</p>
-      <ul className="grid grid-cols-2 sm:grid-cols-3 gap-3" aria-label="Photos">
+      <ul className="grid grid-cols-2 sm:grid-cols-3 gap-3" aria-label={t('publish.media.photos')}>
         {draft.media.map((m, i) => (
           <li key={m.id} className="relative aspect-[4/3] overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
-            <img src={m.url} alt={`Photo ${i + 1}`} className="h-full w-full object-cover" />
+            <img src={m.url} alt={t('publish.media.photo', { n: i + 1 })} className="h-full w-full object-cover" />
             {i === 0 && rules.max > 1 && (
-              <span className="absolute left-2 top-2 rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold uppercase text-white">Couverture</span>
+              <span className="absolute left-2 top-2 rounded-full bg-brand px-2 py-0.5 text-[10px] font-bold uppercase text-white">{t('publish.media.cover')}</span>
             )}
             <div className="absolute inset-x-0 bottom-0 flex justify-between gap-1 bg-gradient-to-t from-black/60 to-transparent p-1.5">
               <div className="flex gap-1">
                 {i > 0 && (
-                  <button type="button" onClick={() => move(i, i - 1)} aria-label="Déplacer avant" className="w-7 h-7 rounded-full bg-white/90 flex items-center justify-center"><ChevronLeft className="w-4 h-4" /></button>
+                  <button type="button" onClick={() => move(i, i - 1)} aria-label={t('publish.media.moveBefore')} className="w-7 h-7 rounded-full bg-white/90 flex items-center justify-center"><ChevronLeft className="w-4 h-4" /></button>
                 )}
                 {i < draft.media.length - 1 && (
-                  <button type="button" onClick={() => move(i, i + 1)} aria-label="Déplacer après" className="w-7 h-7 rounded-full bg-white/90 flex items-center justify-center"><ChevronRight className="w-4 h-4" /></button>
+                  <button type="button" onClick={() => move(i, i + 1)} aria-label={t('publish.media.moveAfter')} className="w-7 h-7 rounded-full bg-white/90 flex items-center justify-center"><ChevronRight className="w-4 h-4" /></button>
                 )}
                 {i > 0 && rules.max > 1 && (
-                  <button type="button" onClick={() => move(i, 0)} aria-label="Définir comme couverture" className="w-7 h-7 rounded-full bg-white/90 flex items-center justify-center"><Star className="w-3.5 h-3.5" /></button>
+                  <button type="button" onClick={() => move(i, 0)} aria-label={t('publish.media.setCover')} className="w-7 h-7 rounded-full bg-white/90 flex items-center justify-center"><Star className="w-3.5 h-3.5" /></button>
                 )}
               </div>
-              <button type="button" onClick={() => onChange(draft.media.filter((x) => x.id !== m.id))} aria-label={`Supprimer la photo ${i + 1}`}
+              <button type="button" onClick={() => onChange(draft.media.filter((x) => x.id !== m.id))} aria-label={t('publish.media.delete', { n: i + 1 })}
                 className="w-7 h-7 rounded-full bg-white/90 text-red-600 flex items-center justify-center"><Trash2 className="w-3.5 h-3.5" /></button>
             </div>
           </li>
         ))}
         {Array.from({ length: uploading }).map((_, i) => (
           <li key={`up-${i}`} className="aspect-[4/3] rounded-xl border border-dashed border-slate-300 bg-surface flex items-center justify-center">
-            <Loader2 className="w-6 h-6 animate-spin text-brand" aria-label="Téléversement en cours" />
+            <Loader2 className="w-6 h-6 animate-spin text-brand" aria-label={t('publish.media.uploading')} />
           </li>
         ))}
         {remaining > 0 && (
@@ -100,15 +104,15 @@ export function MediaStep({ draft, error, onChange }: MediaStepProps) {
               )}
             >
               <ImagePlus className="w-6 h-6" />
-              Ajouter
-              <span className="text-[11px] font-normal">{remaining} restante{remaining > 1 ? 's' : ''}</span>
+              {t('publish.media.add')}
+              <span className="text-[11px] font-normal">{t('publish.media.remaining', { count: remaining })}</span>
             </button>
           </li>
         )}
       </ul>
       <input ref={input} type="file" accept={IMAGE_TYPES.join(',')} multiple={rules.max > 1} onChange={onPick} className="hidden" />
       {(error || uploadError) && <p role="alert" className="text-xs text-red-600">{uploadError ?? error}</p>}
-      <p className="text-[11px] text-slate-400">N&apos;ajoutez pas de photo de document d&apos;identité : la certification se fait dans un espace privé.</p>
+      <p className="text-[11px] text-slate-400">{t('publish.media.noId')}</p>
     </div>
   );
 }

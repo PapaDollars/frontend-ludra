@@ -14,7 +14,7 @@ export function Composer() {
 
   return (
     <div className="hidden md:flex items-center gap-3 bg-white rounded-2xl border border-slate-200 p-3">
-      <UserAvatar name={user?.name || 'Visiteur'} src={user?.avatar} size="sm" />
+      <UserAvatar name={user?.name || t('common.visitor')} src={user?.avatar} size="sm" />
       <Link
         href={URL.v2.search}
         className="flex-1 h-10 rounded-full bg-surface px-4 flex items-center text-sm text-slate-500 hover:bg-slate-100"

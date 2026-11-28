@@ -1,0 +1,14 @@
+{
+  "categoryUnavailable": "Category unavailable", "categoryUnavailableText": "This category doesn't exist or isn't open yet.", "all": "All services",
+  "providers_one": "{{count}} provider", "providers_other": "{{count}} providers", "priceAsc": "Rate: low to high", "providersLabel": "Providers",
+  "empty": "No providers yet.", "emptyIn": "No providers in {{city}} yet.", "offer": "Offer my service",
+  "providerNotFound": "Provider not found", "licensedAs": "Licensed {{profession}}", "licenseUnverified": "Licence not verified", "quote": "Request a quote",
+  "services": "Services", "indicativeRate": "Indicative rate", "onQuote": "On quote", "zones": "Areas served",
+  "freeMessaging": "Messaging is free: no contact details are shared automatically.",
+  "catalogUnavailable": "Catalogue unavailable.", "catalogTitle": "Other property-related services", "catalogIntro": "An expanding catalogue, with the same cards and trust rules.",
+  "seeProviders": "See providers", "areYouProvider": "Are you a service provider? Post your service for free.", "publishService": "Post my service",
+  "notGuaranteed": "Services are provided under the sole responsibility of providers: LUDRA connects you but does not guarantee the service. Ask for a written quote and don't pay everything upfront.",
+  "regulatedNote": "<b>Licensed professionals</b> (notaries, surveyors…): a directory to point you in the right direction. LUDRA gives no legal advice; displayed licences are checked against proof — contact the professional directly.",
+  "tips": { "title": "Choosing a provider", "quote": "Ask for a written quote", "advance": "Don't pay everything upfront", "land": "Land: check the title with a licensed notary" },
+  "from": "from {{price}}", "see": "View"
+}

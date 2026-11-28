@@ -1,19 +1,27 @@
 'use client';
 
 import { FileText, Trash2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { tr } from '@/language/i18n';
 import { formatShortStamp } from '@/utilis/format';
 import type { PublishDraft, Universe } from '@/types';
 import { Pill } from '@/components/ui/Pill';
 import { ChoiceCard, UniverseDot } from '@/components/ui/ChoiceCard';
+import { API_MODE } from '@/lib/mock';
+import { isLiveUniverse } from '@/lib/liveEndpoints';
 import { dataOf } from '../schemas';
 
-export const TYPE_CHOICES: { value: Universe; title: string; description: string; code: string; className: string }[] = [
-  { value: 'immobilier', title: 'Bien immobilier', description: 'Maison, appartement, studio, terrain…', code: 'IM', className: 'bg-brand' },
-  { value: 'personnel', title: 'Profil personnel', description: 'Chauffeur, ménagère, cuisinier…', code: 'PE', className: 'bg-perso' },
-  { value: 'services', title: 'Autre service', description: 'Plomberie, peinture, déménagement…', code: 'SE', className: 'bg-service' },
+/** Mode réel : seuls les univers dont la publication est livrée par le backend sont proposés. */
+const canPublish = (u: Universe) => API_MODE !== 'live' || isLiveUniverse(u);
+
+/** Types de publication ; titres et descriptions : publish.type.<valeur>.title / .description. */
+export const TYPE_CHOICES: { value: Universe; code: string; className: string }[] = [
+  { value: 'immobilier', code: 'IM', className: 'bg-brand' },
+  { value: 'personnel', code: 'PE', className: 'bg-perso' },
+  { value: 'services', code: 'SE', className: 'bg-service' },
 ];
 
-const typeLabel = (t: Universe | null) => TYPE_CHOICES.find((c) => c.value === t)?.title ?? 'Brouillon';
+const typeLabel = (u: Universe | null) => (u ? tr(`publish.type.${u}.title`) : tr('publish.type.draft'));
 
 interface TypeStepProps {
   selected: Universe | null;
@@ -26,11 +34,12 @@ interface TypeStepProps {
 }
 
 export function TypeStep({ selected, onSelect, drafts, currentDraftId, onResume, onDelete, error }: TypeStepProps) {
+  const { t } = useTranslation();
   const others = drafts.filter((d) => d.id !== currentDraftId);
   return (
     <div className="flex flex-col gap-6">
       <fieldset>
-        <legend className="mb-3 text-sm font-semibold text-navy">Que souhaitez-vous publier ?</legend>
+        <legend className="mb-3 text-sm font-semibold text-navy">{t('publish.stepTitle.type')}</legend>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           {TYPE_CHOICES.map((c) => (
             <ChoiceCard
@@ -39,10 +48,11 @@ export function TypeStep({ selected, onSelect, drafts, currentDraftId, onResume,
               value={c.value}
               selected={selected === c.value}
               onSelect={() => onSelect(c.value)}
-              title={c.title}
-              description={c.description}
+              disabled={!canPublish(c.value)}
+              title={t(`publish.type.${c.value}.title`)}
+              description={canPublish(c.value) ? t(`publish.type.${c.value}.description`) : t('publish.type.soon')}
               icon={<UniverseDot code={c.code} className={c.className} />}
-              badge={<Pill tone="brand" className="self-end">Choisi</Pill>}
+              badge={<Pill tone="brand" className="self-end">{t('publish.type.chosen')}</Pill>}
             />
           ))}
         </div>
@@ -51,16 +61,16 @@ export function TypeStep({ selected, onSelect, drafts, currentDraftId, onResume,
 
       {others.length > 0 && (
         <section aria-labelledby="drafts-title">
-          <h2 id="drafts-title" className="mb-2 text-sm font-semibold text-navy">Reprendre un brouillon</h2>
+          <h2 id="drafts-title" className="mb-2 text-sm font-semibold text-navy">{t('publish.type.resume')}</h2>
           <ul className="flex flex-col gap-2">
             {others.map((d) => (
               <li key={d.id} className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2.5">
                 <FileText className="w-4 h-4 text-slate-400 shrink-0" />
                 <button type="button" onClick={() => onResume(d.id)} className="min-w-0 flex-1 text-left">
                   <span className="block truncate text-sm font-medium text-navy">{(dataOf(d) as { title?: string }).title || typeLabel(d.type)}</span>
-                  <span className="block text-xs text-slate-500">{typeLabel(d.type)} · modifié {formatShortStamp(d.updatedAt)}</span>
+                  <span className="block text-xs text-slate-500">{typeLabel(d.type)} · {t('publish.type.modified', { date: formatShortStamp(d.updatedAt) })}</span>
                 </button>
-                <button type="button" onClick={() => onDelete(d)} aria-label="Supprimer le brouillon" className="w-8 h-8 flex items-center justify-center rounded-full text-slate-400 hover:bg-red-50 hover:text-red-600">
+                <button type="button" onClick={() => onDelete(d)} aria-label={t('publish.type.deleteDraft')} className="w-8 h-8 flex items-center justify-center rounded-full text-slate-400 hover:bg-red-50 hover:text-red-600">
                   <Trash2 className="w-4 h-4" />
                 </button>
               </li>

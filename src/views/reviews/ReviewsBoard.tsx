@@ -2,6 +2,7 @@
 
 import { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { Loader2 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/utilis/utils';
 import { reviewService } from '@/services/review.service';
@@ -23,6 +24,7 @@ interface ReviewsBoardProps {
 
 /** Synthèse + filtres par note + liste paginée des avis (réponse, signalement, modification). */
 export function ReviewsBoard({ fetchPage, actions, reloadKey = 0, emptyText }: ReviewsBoardProps) {
+  const { t } = useTranslation();
   const [subject, setSubject] = useState<Publisher | null>(null);
   const [summary, setSummary] = useState<ReviewSummary | null>(null);
   const [items, setItems] = useState<Review[]>([]);
@@ -46,7 +48,7 @@ export function ReviewsBoard({ fetchPage, actions, reloadKey = 0, emptyText }: R
       setItems((prev) => (reset ? page.items : [...prev, ...page.items]));
       setCursor(page.nextCursor);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Impossible de charger les avis.');
+      setError(e instanceof Error ? e.message : t('reviews.loadFailed'));
     } finally {
       setLoading(false);
     }
@@ -58,7 +60,7 @@ export function ReviewsBoard({ fetchPage, actions, reloadKey = 0, emptyText }: R
 
   const onReply = async (r: Review, text: string) => {
     patch(await reviewService.reply(r.id, text));
-    showToast('Réponse publiée');
+    showToast(t('reviews.replyPublished'));
   };
 
   if (error && !summary) return <p role="alert" className="p-6 text-center text-sm text-red-600">{error}</p>;
@@ -71,7 +73,7 @@ export function ReviewsBoard({ fetchPage, actions, reloadKey = 0, emptyText }: R
         {actions?.(subject)}
       </section>
 
-      <div role="group" aria-label="Filtrer par note" className="flex gap-2 overflow-x-auto px-4 md:px-0 no-scrollbar">
+      <div role="group" aria-label={t('reviews.filterByRating')} className="flex gap-2 overflow-x-auto px-4 md:px-0 no-scrollbar">
         {([undefined, 5, 4, 3, 2, 1] as (StarRating | undefined)[]).map((n) => (
           <button
             key={n ?? 'all'}
@@ -80,7 +82,7 @@ export function ReviewsBoard({ fetchPage, actions, reloadKey = 0, emptyText }: R
             onClick={() => setFilter(n)}
             className={cn('shrink-0 h-8 px-3 rounded-full text-xs font-medium border', filter === n ? 'bg-brand text-white border-brand' : 'bg-white text-slate-600 border-slate-200')}
           >
-            {n ? `${n} ★` : 'Tous'}
+            {n ? `${n} ★` : t('shell.feed.all')}
           </button>
         ))}
       </div>
@@ -93,7 +95,7 @@ export function ReviewsBoard({ fetchPage, actions, reloadKey = 0, emptyText }: R
         {loading && <Loader2 className="mx-auto w-5 h-5 animate-spin text-brand" />}
         {cursor && !loading && (
           <button type="button" onClick={() => load(false, cursor)} className="self-center h-9 px-4 rounded-lg border border-slate-200 bg-white text-sm font-semibold text-navy">
-            Voir plus d&apos;avis
+            {t('reviews.more')}
           </button>
         )}
       </div>
@@ -103,7 +105,7 @@ export function ReviewsBoard({ fetchPage, actions, reloadKey = 0, emptyText }: R
         onOpenChange={(o) => { if (!o) setReporting(null); }}
         targetType="review"
         targetId={reporting?.id ?? ''}
-        onDone={() => showToast('Merci, l’avis sera examiné par la modération')}
+        onDone={() => showToast(t('reviews.reportThanks'))}
       />
       <ReviewDialog
         open={!!editing}
@@ -111,7 +113,7 @@ export function ReviewsBoard({ fetchPage, actions, reloadKey = 0, emptyText }: R
         subject={subject}
         interactions={[]}
         editing={editing}
-        onSaved={(r) => { patch(r); showToast('Avis mis à jour'); load(true, null); }}
+        onSaved={(r) => { patch(r); showToast(t('reviews.updated')); load(true, null); }}
       />
       {toastNode}
     </div>

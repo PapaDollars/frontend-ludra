@@ -1,0 +1,22 @@
+{
+  "status": { "a_completer": "À compléter", "soumis": "Soumis", "en_revue": "En revue", "verifie": "Vérifié", "rejete": "Rejeté", "expire": "Expiré" },
+  "req": {
+    "identity": { "label": "Carte d'identité", "hint": "Recto / verso lisibles, en cours de validité" },
+    "propertyProof": { "label": "Preuve liée au bien", "hint": "Titre foncier, attestation ou justificatif selon le cas" },
+    "ownerLocation": { "label": "Localisation du bien", "hint": "Quartier + point carte" },
+    "professional": { "label": "Carte professionnelle ou mandat", "hint": "Preuve de qualité : carte pro, mandat de gestion ou de vente" },
+    "agentLocation": { "label": "Biens / localisations", "hint": "Au moins un lieu où vous exercez" }
+  },
+  "loadFailed": "Impossible de charger votre dossier.", "submitFailed": "Soumission impossible.", "statusPill": "Statut : {{status}}",
+  "side": { "recto": "Recto", "verso": "Verso" }, "doc": { "professional_card": "Carte pro", "mandate": "Mandat", "property_proof": "Justificatif", "identity": "CNI" },
+  "oneEnough": "Une seule de ces pièces suffit.", "sent": "Dossier envoyé à la vérification", "title": "Certification du compte",
+  "intro": "Les pièces sont privées. Le public ne voit que le badge et le statut.", "rejected": "Dossier rejeté :", "rejectedHint": "Corrigez la pièce concernée puis soumettez à nouveau.",
+  "youAre": "Vous êtes…", "profileLegend": "Profil à certifier", "ownerDesc": "CNI + justificatif lié au bien + localisation", "agentDesc": "CNI + carte pro / mandat + biens et lieux",
+  "requiredDocs": "Documents requis", "fileRules": "JPG, PNG, WebP ou PDF · 10 Mo maximum par fichier.", "badge": "Badge LUDRA Vérifié", "badgeHint": "Contrôle identité + justificatifs",
+  "badgeVisible": "Le badge est visible sur vos annonces et votre profil.", "activateSub": "Activez un abonnement pour afficher le badge publiquement.", "seeSubs": "Voir les abonnements",
+  "badgeSoon": "Le badge public sera bientôt disponible.", "provided": "Éléments fournis", "providedCount": "{{done}} / {{total}} éléments fournis",
+  "submit": "Soumettre à vérification", "resubmit": "Soumettre à nouveau", "inReview": "Vérification en cours (généralement sous 24 h). Le dossier est verrouillé pendant le contrôle.",
+  "privacyTitle": "Confidentialité KYC", "privacyText": "Vos pièces sont chiffrées et consultées uniquement par l'équipe de vérification. Elles ne sont jamais affichées publiquement : seul le badge l'est.",
+  "loc": { "unavailable": "Géolocalisation indisponible sur cet appareil.", "denied": "Position refusée ou indisponible. Le quartier suffit pour l'instant.", "required": "Choisissez la ville et le quartier.", "withPoint": "Point carte ✓", "noPoint": "Sans point carte", "savePosition": "Enregistrer ma position comme point carte", "point": "Point ✓", "myPosition": "Ma position" },
+  "slot": { "formats": "Formats acceptés : JPG, PNG, WebP ou PDF.", "tooBig": "Fichier trop lourd (10 Mo maximum).", "failed": "Échec du dépôt.", "noFile": "Aucun fichier", "replace": "Remplacer", "delete": "Supprimer {{label}}" }
+}

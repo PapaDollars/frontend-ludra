@@ -1,0 +1,28 @@
+{
+  "recruiter": { "title": "For recruiters", "active": "{{plan}} package active: contact and shortlisting are open.", "shortlist": "My shortlist ({{count}})", "activate": "Activate a package to access the best profiles and shortlisting tools.", "seePlans": "See packages", "free": "Browse profiles and message candidates for free from their page." },
+  "quickFilters": "Quick filters", "intro": "Drivers, housekeepers, cooks, caregivers — profiles ranked by relevance, then visibility.",
+  "jobSeeker": "Looking for a job? Your profile is free.", "createProfile": "Create my profile", "candidatePlans": "Candidate plans", "jobs": "Jobs",
+  "count_one": "{{count}} profile", "count_other": "{{count}} profiles", "candidates": "Candidates", "empty": "No matching profiles. Try widening the filters.",
+  "seeProfiles_one": "See the profile", "seeProfiles_other": "See the {{count}} profiles", "seeProfile": "View profile",
+  "sort": { "pertinence": "Relevance", "pertinence_pure": "Relevance only (no plan boost)", "recent": "Newest" },
+  "plan": { "premium": "Premium", "standard": "Standard", "gratuit": "Basic" },
+  "availabilityShort": { "immediate": "available", "sous_15_jours": "within 15 days", "a_convenir": "to be agreed" },
+  "f": { "allF": "All", "allM": "All", "experience": "Experience", "yearsPlus_one": "{{count}} year +", "yearsPlus_other": "{{count}} years +", "salary": "Expected salary (budget)", "salaryHint": "The candidate's expectation, never a guarantee.", "upTo": "Up to {{amount}} F", "trainingVerification": "Training and verification", "trained": "Trained" },
+  "c": {
+    "notSpecified": "Not specified", "upTo": "Up to {{amount}}", "loadFailed": "Unable to load the profile.", "notFound": "Profile not found", "notFoundText": "This profile no longer exists or has been hidden.",
+    "seeProfiles": "See profiles", "removedShortlist": "Removed from shortlist", "addedShortlist": "Added to shortlist", "license": "Licence", "training": "Training", "references": "References",
+    "referencesChecked_one": "{{count}} checked out of {{total}}", "referencesChecked_other": "{{count}} checked out of {{total}}",
+    "boost": "Boost my profile", "contact": "Contact", "inShortlist": "In my shortlist", "shortlist": "Shortlist", "proProfile": "Professional profile",
+    "salaryNote": "The expected salary is the candidate's expectation, never a promise from LUDRA.", "summary": "Summary",
+    "privacy": "Private documents: only verified badges are public. No sensitive personal data is shown.",
+    "gateTitlePaid": "For recruiters only", "gateTitle": "Log in to continue", "gateDescPaid": "Contact and shortlisting open with a recruiter package.", "gateDesc": "A free LUDRA account is enough to message candidates.",
+    "seeRecruiterPlans": "See recruiter packages", "gateTextPaid": "Profiles can be viewed for free. A package (from 5,000 F) unlocks the best profiles, the shortlist and contact.",
+    "gateText": "Profiles can be viewed without an account. Logging in protects candidates from anonymous messages."
+  },
+  "sl": {
+    "unavailable": "Shortlist unavailable", "exportFailed": "Export failed", "title": "My shortlist", "plan": "{{plan}} package", "export": "Export (CSV)", "exportLocked": "Export with the Trained package",
+    "reserved": "The shortlist is for recruiter packages", "activate": "Activate a package to shortlist and contact candidates.", "soon": "The shortlist is coming soon",
+    "soonText": "Meanwhile, message candidates for free from their page.", "empty": "No shortlisted candidates.", "browse": "Browse profiles", "label": "Shortlisted candidates",
+    "contact": "Contact {{name}}", "remove": "Remove {{name}}"
+  }
+}

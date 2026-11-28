@@ -1,0 +1,13 @@
+{
+  "toast": { "unlocked": "Contact débloqué", "updated": "Annonce mise à jour", "published": "Votre annonce est en ligne 🎉", "reviewThanks": "Merci pour votre avis !", "reportThanks": "Merci, votre signalement a été transmis" },
+  "notFound": "Annonce introuvable", "loadError": "Erreur de chargement", "notFoundText": "Cette annonce n'existe plus ou a été retirée par son publieur.",
+  "loadFailed": "Impossible de charger l'annonce.", "seeOthers": "Voir d'autres offres", "published": "publié", "amenities": "Équipements",
+  "report": "Signaler", "description": "Description", "leaveReview": "Laisser un avis",
+  "contact": { "whatsappText": "Bonjour, je vous contacte au sujet de votre annonce « {{title}} » vue sur LUDRA.", "call": "Appeler", "openWhatsapp": "Ouvrir WhatsApp" },
+  "media": { "carousel": "carrousel", "label": "Photos — {{title}}", "slide": "diapositive", "position": "{{n}} sur {{total}}", "alt": "{{title}} — photo {{n}}", "prev": "Photo précédente", "next": "Photo suivante" },
+  "publisher": { "label": "Publieur", "reviews": "Voir les avis sur {{name}}", "yours": "C'est votre annonce.", "freeMessage": "Message gratuit", "freeNote": "La messagerie est gratuite.", "freeNotePaid": "La messagerie est gratuite. Le téléphone s’affiche après paiement." },
+  "safety": { "title": "Avant de payer", "visit": "Visitez le bien.", "noAdvance": "Ne payez pas une « avance de visite ».", "land": "Terrain : vérifiez le titre foncier avec un <pro>notaire / professionnel habilité</pro>." },
+  "land": { "title": "Terrain : vérifiez le titre foncier avant tout versement.", "text": "Exigez une copie du titre et faites-la contrôler par un notaire ou un géomètre habilité. LUDRA ne garantit pas la transaction et ne donne pas de conseil juridique.", "find": "Trouver un professionnel habilité" },
+  "docs": { "title": "Documents du bien", "status": "Statut : contrôles internes LUDRA", "identityOk": "Identité OK", "identityNo": "Identité non vérifiée", "propertyOk": "Bien documenté", "propertyNo": "Bien non documenté", "private": "Les documents privés ne sont jamais publics." },
+  "unlock": { "title": "Débloquer le contact direct", "description": "La messagerie interne reste gratuite. Le paiement révèle le téléphone et ouvre WhatsApp pour cette annonce.", "item": "Accès contact pour cette annonce", "footnote": "Paiement Mobile Money · le numéro reste masqué jusqu'à confirmation du paiement par l'opérateur.", "loading": "Chargement du contact…", "find": "Retrouvez ce déblocage dans Mon compte › Paiements." }
+}

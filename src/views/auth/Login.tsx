@@ -7,14 +7,19 @@ import { setTokens } from '@/lib/api';
 import LoginForm from './components/LoginForm';
 import URL from '@/utilis/url/url_front';
 import { useSafeSession } from '@/hooks/useSafeSession';
+import { useTranslation } from 'react-i18next';
+import { tr } from '@/language/i18n';
 
 export default function LoginPage() {
+  const { t } = useTranslation();
   const { data: session, status } = useSafeSession();
   const router = useRouter();
   const [notice, setNotice] = useState<string | null>(null);
 
   // Lu après montage : évite une frontière Suspense pour useSearchParams.
   useEffect(() => { setNotice(new URLSearchParams(window.location.search).get('message')); }, []);
+  // Messages connus passés par clé (ex. ?message=registered), sinon texte tel quel
+  const noticeText = notice === 'registered' ? t('auth.registeredNotice') : notice;
 
   useEffect(() => {
     if (status !== 'authenticated') return;
@@ -46,9 +51,9 @@ export default function LoginPage() {
         throw new Error(result.error.replace('ACCOUNT_DISABLED:', ''));
       }
       if (result.error === 'SERVER_UNAVAILABLE') {
-        throw new Error('Le serveur ne répond pas pour le moment (il peut mettre jusqu\'à une minute à démarrer). Réessayez dans un instant.');
+        throw new Error(tr('auth.serverUnavailable'));
       }
-      throw new Error('Email/téléphone ou mot de passe incorrect');
+      throw new Error(tr('auth.validation.invalid_credentials'));
     }
 
     // Stocker les tokens dans localStorage pour que api.ts puisse les utiliser
@@ -60,11 +65,11 @@ export default function LoginPage() {
 
   if (status === 'loading') {
     return (
-      <p className="text-sm text-slate-500">Chargement…</p>
+      <p className="text-sm text-slate-500">{t('shell.bell.loading')}</p>
     );
   }
 
   return (
-    <LoginForm onSuccess={handleSuccess} notice={notice} />
+    <LoginForm onSuccess={handleSuccess} notice={noticeText} />
   );
 }

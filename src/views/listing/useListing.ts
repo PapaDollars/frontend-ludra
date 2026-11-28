@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ApiError } from '@/lib/api';
+import { tr } from '@/language/i18n';
 import { listingService } from '@/services/listing.service';
 import type { ListingDetail } from '@/types';
 
@@ -17,7 +18,7 @@ export function useListing(id: string) {
       setListing(await listingService.getById(id));
     } catch (e) {
       if (e instanceof ApiError && e.status === 404) setNotFound(true);
-      else setError(e instanceof Error ? e.message : "Impossible de charger l'annonce.");
+      else setError(e instanceof Error ? e.message : tr('listing.loadFailed'));
     } finally {
       setLoading(false);
     }

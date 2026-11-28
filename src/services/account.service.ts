@@ -1,5 +1,8 @@
 import api from '@/lib/api';
-import { toQuery, withMock } from '@/lib/mock';
+import { API_MODE, emptyLike, toQuery, withMock } from '@/lib/mock';
+import { meService } from './me.service';
+import { messagingService } from './messaging.service';
+import { subscriptionService } from './subscription.service';
 import {
   mockChangePassword, mockContactUnlocks, mockEditDraft, mockMyItems, mockOverview, mockPayment, mockPayments, mockPreferences,
   mockProfile, mockSetItemStatus, mockSetPreferences, mockUpdateProfile,
@@ -15,6 +18,8 @@ const enc = encodeURIComponent;
 export const accountService = {
   /** GET /me/overview — compteurs du tableau de bord. */
   overview(fallback: Partial<AccountProfile>) {
+    // Mode réel, tant que GET /me/overview n'existe pas : compteurs reconstitués depuis les routes livrées.
+    if (API_MODE === 'live') return liveOverview(fallback);
     return withMock(
       () => mockOverview(fallback),
       async () => (await api.get<ApiResponse<AccountOverview>>(`/me/overview`)).data,
@@ -147,3 +152,20 @@ export const accountService = {
     );
   },
 };
+
+/** Vue d'ensemble sans `/me/overview` : session + messagerie + abonnements réels, le reste à zéro (jamais de démo). */
+async function liveOverview(fallback: Partial<AccountProfile>): Promise<AccountOverview> {
+  const [counters, conversations, subscriptions] = await Promise.all([
+    meService.getCounters().catch(() => ({ unreadMessages: 0, unreadNotifications: 0 })),
+    messagingService.list().then((p) => p.items.length).catch(() => 0),
+    subscriptionService.mine().catch(() => []),
+  ]);
+  const base = emptyLike(mockOverview(fallback));
+  return {
+    ...base,
+    user: { ...base.user, name: fallback.name ?? base.user.name, avatar: fallback.avatar ?? null, city: fallback.city, status: 'active' },
+    messages: { total: conversations, unread: counters.unreadMessages },
+    kycStatus: 'a_completer',
+    subscriptions,
+  };
+}

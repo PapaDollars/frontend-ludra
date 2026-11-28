@@ -3,12 +3,14 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { BadgeCheck, CheckCircle2, Circle, Loader2, Lock, ShieldCheck } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/utilis/utils';
 import URL from '@/utilis/url/url_front';
-import { formatDayLabel, formatClock } from '@/utilis/format';
+import { PAYMENTS_ENABLED } from '@/lib/features';
+import { formatDayLabel, formatClock, formatDate } from '@/utilis/format';
 import {
-  KYC_EDITABLE, KYC_STATUS_LABEL, isRequirementMet, missingRequirements, requirementsFor, type KycRequirement,
+  KYC_EDITABLE, kycStatusLabel, isRequirementMet, missingRequirements, requirementsFor, type KycRequirement,
 } from '@/lib/kycRequirements';
 import { useRequireAuth } from '@/hooks/useRequireAuth';
 import { searchService } from '@/services/search.service';
@@ -26,16 +28,15 @@ const STATUS_TONE: Record<KycStatus, PillTone> = {
   a_completer: 'neutral-soft', soumis: 'brand-soft', en_revue: 'caution', verifie: 'trust', rejete: 'danger', expire: 'neutral',
 };
 
-const SIDE_LABEL = { recto: 'Recto', verso: 'Verso' } as const;
-const DOC_LABEL = { professional_card: 'Carte pro', mandate: 'Mandat', property_proof: 'Justificatif', identity: 'CNI' } as const;
-
 export function KycStatusPill({ status }: { status: KycStatus }) {
-  return <Pill tone={STATUS_TONE[status]}>Statut : {KYC_STATUS_LABEL[status]}</Pill>;
+  const { t } = useTranslation();
+  return <Pill tone={STATUS_TONE[status]}>{t('certification.statusPill', { status: kycStatusLabel(status) })}</Pill>;
 }
 
 function RequirementRow({ req, dossier, editable, kyc, options }: {
   req: KycRequirement; dossier: KycDossier; editable: boolean; kyc: ReturnType<typeof useKyc>; options: SearchOptions | null;
 }) {
+  const { t } = useTranslation();
   const met = isRequirementMet(req, dossier);
   const findDoc = (type: string, side?: string) => dossier.documents.find((d) => d.type === type && d.side === side);
 
@@ -53,16 +54,16 @@ function RequirementRow({ req, dossier, editable, kyc, options }: {
           <LocationsEditor locations={dossier.locations} options={options} editable={editable} onChange={kyc.setLocations} />
         ) : req.sides ? (
           req.sides.map((side) => (
-            <DocumentSlot key={side} label={SIDE_LABEL[side]} doc={findDoc('identity', side)} editable={editable}
+            <DocumentSlot key={side} label={t(`certification.side.${side}`)} doc={findDoc('identity', side)} editable={editable}
               onUpload={(f) => kyc.upload(f, 'identity', side)} onRemove={(d) => kyc.removeDocument(d.id)} />
           ))
         ) : (
           req.docTypes!.map((type) => (
-            <DocumentSlot key={type} label={DOC_LABEL[type]} doc={findDoc(type)} editable={editable}
+            <DocumentSlot key={type} label={t(`certification.doc.${type}`)} doc={findDoc(type)} editable={editable}
               onUpload={(f) => kyc.upload(f, type)} onRemove={(d) => kyc.removeDocument(d.id)} />
           ))
         )}
-        {req.docTypes && req.docTypes.length > 1 && <p className="text-[11px] text-slate-400">Une seule de ces pièces suffit.</p>}
+        {req.docTypes && req.docTypes.length > 1 && <p className="text-[11px] text-slate-400">{t('certification.oneEnough')}</p>}
       </div>
     </li>
   );
@@ -70,6 +71,7 @@ function RequirementRow({ req, dossier, editable, kyc, options }: {
 
 /** Module 07 — Certification Propriétaire / Agent. */
 export default function CertificationPage() {
+  const { t } = useTranslation();
   const { ready } = useRequireAuth();
   const kyc = useKyc(ready);
   const { dossier } = kyc;
@@ -100,11 +102,11 @@ export default function CertificationPage() {
     const errs = await kyc.submit();
     setSubmitErrors(errs);
     setSubmitting(false);
-    if (!errs.length) showToast('Dossier envoyé à la vérification');
+    if (!errs.length) showToast(t('certification.sent'));
   };
 
   const onProfile = async (p: 'owner' | 'agent') => {
-    try { await kyc.setProfile(p); } catch (e) { showToast(e instanceof Error ? e.message : 'Action impossible'); }
+    try { await kyc.setProfile(p); } catch (e) { showToast(e instanceof Error ? e.message : t('messages.view.actionFailed')); }
   };
 
   return (
@@ -112,48 +114,48 @@ export default function CertificationPage() {
       <div className="flex flex-col gap-4 pt-3 md:pt-0">
         <header className="mx-4 md:mx-0 flex flex-wrap items-start justify-between gap-2">
           <div>
-            <h1 className="text-xl font-bold text-navy">Certification du compte</h1>
-            <p className="text-sm text-slate-500">Les pièces sont privées. Le public ne voit que le badge et le statut.</p>
+            <h1 className="text-xl font-bold text-navy">{t('certification.title')}</h1>
+            <p className="text-sm text-slate-500">{t('certification.intro')}</p>
           </div>
           <KycStatusPill status={dossier.status} />
         </header>
 
         {dossier.status === 'rejete' && dossier.rejectionReason && (
           <p role="alert" className="mx-4 md:mx-0 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
-            <strong>Dossier rejeté :</strong> {dossier.rejectionReason} Corrigez la pièce concernée puis soumettez à nouveau.
+            <strong>{t('certification.rejected')}</strong> {dossier.rejectionReason} {t('certification.rejectedHint')}
           </p>
         )}
 
         <div className="flex flex-col gap-4 desk:grid desk:grid-cols-[minmax(0,1fr)_300px] desk:items-start">
           <div className="flex flex-col gap-4">
             <section aria-labelledby="kyc-profile" className="mx-4 md:mx-0 bg-white rounded-2xl border border-slate-200 p-4 md:p-5">
-              <h2 id="kyc-profile" className="mb-3 text-sm font-semibold text-navy">Vous êtes…</h2>
+              <h2 id="kyc-profile" className="mb-3 text-sm font-semibold text-navy">{t('certification.youAre')}</h2>
               <fieldset disabled={!editable} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <legend className="sr-only">Profil à certifier</legend>
+                <legend className="sr-only">{t('certification.profileLegend')}</legend>
                 <ChoiceCard name="kyc-profile" value="owner" selected={dossier.profile === 'owner'} onSelect={() => onProfile('owner')}
-                  title="Propriétaire / bailleur" description="CNI + justificatif lié au bien + localisation" />
+                  title={t('publish.profile.owner')} description={t('certification.ownerDesc')} />
                 <ChoiceCard name="kyc-profile" value="agent" selected={dossier.profile === 'agent'} onSelect={() => onProfile('agent')}
-                  title="Agent immobilier" description="CNI + carte pro / mandat + biens et lieux" />
+                  title={t('common.publisherKind.agent')} description={t('certification.agentDesc')} />
               </fieldset>
             </section>
 
             {dossier.profile && (
               <section aria-labelledby="kyc-docs" className="mx-4 md:mx-0 bg-white rounded-2xl border border-slate-200 p-4 md:p-5">
-                <h2 id="kyc-docs" className="mb-3 text-sm font-semibold text-navy">Documents requis</h2>
+                <h2 id="kyc-docs" className="mb-3 text-sm font-semibold text-navy">{t('certification.requiredDocs')}</h2>
                 <ul className="flex flex-col gap-3">
                   {reqs.map((r) => <RequirementRow key={r.key} req={r} dossier={dossier} editable={editable} kyc={kyc} options={options} />)}
                 </ul>
-                <p className="mt-3 text-[11px] text-slate-400">JPG, PNG, WebP ou PDF · 10 Mo maximum par fichier.</p>
+                <p className="mt-3 text-[11px] text-slate-400">{t('certification.fileRules')}</p>
               </section>
             )}
 
             {dossier.history.length > 1 && (
               <section aria-labelledby="kyc-history" className="mx-4 md:mx-0 bg-white rounded-2xl border border-slate-200 p-4 md:p-5">
-                <h2 id="kyc-history" className="mb-3 text-sm font-semibold text-navy">Historique</h2>
+                <h2 id="kyc-history" className="mb-3 text-sm font-semibold text-navy">{t('account.pay.history')}</h2>
                 <ol className="flex flex-col gap-2 border-l-2 border-slate-100 pl-4">
                   {[...dossier.history].reverse().map((h, i) => (
                     <li key={`${h.at}-${i}`} className="text-xs">
-                      <span className="font-semibold text-navy">{KYC_STATUS_LABEL[h.status]}</span>
+                      <span className="font-semibold text-navy">{kycStatusLabel(h.status)}</span>
                       <span className="text-slate-400"> · {formatDayLabel(h.at)} {formatClock(h.at)}</span>
                       {h.note && <p className="text-slate-500">{h.note}</p>}
                     </li>
@@ -169,18 +171,20 @@ export default function CertificationPage() {
               <div className={cn('mx-auto mb-3 w-20 h-20 rounded-full flex items-center justify-center', dossier.status === 'verifie' ? 'bg-trust-50' : 'bg-brand-50')}>
                 <BadgeCheck className={cn('w-10 h-10', dossier.status === 'verifie' ? 'text-trust' : 'text-brand')} />
               </div>
-              <p className="font-semibold text-navy">Badge LUDRA Vérifié</p>
-              <p className="text-xs text-slate-500 mb-4">Contrôle identité + justificatifs</p>
+              <p className="font-semibold text-navy">{t('certification.badge')}</p>
+              <p className="text-xs text-slate-500 mb-4">{t('certification.badgeHint')}</p>
 
               {dossier.status === 'verifie' ? (
                 <div className="flex flex-col gap-2 text-sm">
-                  <p className="text-trust font-semibold">Identité vérifiée{dossier.expiresAt && ` jusqu'au ${new Date(dossier.expiresAt).toLocaleDateString('fr-FR')}`}</p>
+                  <p className="text-trust font-semibold">{t('messages.view.identityVerified')}{dossier.expiresAt && ` ${t('account.until', { date: formatDate(dossier.expiresAt) })}`}</p>
                   {dossier.badgeActive ? (
-                    <p className="text-xs text-slate-500">Le badge est visible sur vos annonces et votre profil.</p>
+                    <p className="text-xs text-slate-500">{t('certification.badgeVisible')}</p>
                   ) : (
                     <p className="text-xs text-slate-500">
-                      Activez un abonnement pour afficher le badge publiquement.{' '}
-                      <Link href={URL.v2.subscriptions} className="font-semibold text-brand underline">Voir les abonnements</Link>
+                      {PAYMENTS_ENABLED ? (
+                        <>{t('certification.activateSub')}{' '}
+                          <Link href={URL.v2.subscriptions} className="font-semibold text-brand underline">{t('certification.seeSubs')}</Link></>
+                      ) : t('certification.badgeSoon')}
                     </p>
                   )}
                 </div>
@@ -188,21 +192,21 @@ export default function CertificationPage() {
                 <>
                   {dossier.profile && (
                     <div className="mb-3">
-                      <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden" role="progressbar" aria-valuenow={done} aria-valuemin={0} aria-valuemax={reqs.length} aria-label="Éléments fournis">
+                      <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden" role="progressbar" aria-valuenow={done} aria-valuemin={0} aria-valuemax={reqs.length} aria-label={t('certification.provided')}>
                         <div className="h-full bg-brand transition-all" style={{ width: `${(done / reqs.length) * 100}%` }} />
                       </div>
-                      <p className="mt-1 text-[11px] text-slate-500">{done} / {reqs.length} éléments fournis</p>
+                      <p className="mt-1 text-[11px] text-slate-500">{t('certification.providedCount', { done, total: reqs.length })}</p>
                     </div>
                   )}
                   {editable ? (
                     <button type="button" onClick={onSubmit} disabled={!complete || submitting}
                       className="w-full h-10 rounded-lg bg-brand text-white text-sm font-semibold hover:bg-brand-700 disabled:opacity-40 inline-flex items-center justify-center gap-2">
                       {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
-                      {dossier.status === 'a_completer' ? 'Soumettre à vérification' : 'Soumettre à nouveau'}
+                      {dossier.status === 'a_completer' ? t('certification.submit') : t('certification.resubmit')}
                     </button>
                   ) : (
                     <p className="text-sm text-slate-600" role="status">
-                      Vérification en cours (généralement sous 24 h). Le dossier est verrouillé pendant le contrôle.
+                      {t('certification.inReview')}
                     </p>
                   )}
                   {submitErrors.length > 0 && (
@@ -216,12 +220,14 @@ export default function CertificationPage() {
             </section>
 
             <section className="rounded-2xl bg-brand-50 p-4 text-xs text-brand-700">
-              <p className="flex items-center gap-1.5 font-semibold mb-1"><Lock className="w-3.5 h-3.5" /> Confidentialité KYC</p>
-              <p>Vos pièces sont chiffrées et consultées uniquement par l&apos;équipe de vérification. Elles ne sont jamais affichées publiquement : seul le badge l&apos;est.</p>
+              <p className="flex items-center gap-1.5 font-semibold mb-1"><Lock className="w-3.5 h-3.5" /> {t('certification.privacyTitle')}</p>
+              <p>{t('certification.privacyText')}</p>
             </section>
-            <Link href={URL.v2.subscriptions} className="text-center text-xs font-semibold text-brand hover:underline inline-flex items-center justify-center gap-1">
-              <ShieldCheck className="w-3.5 h-3.5" /> Abonnements Propriétaire / Agent
-            </Link>
+            {PAYMENTS_ENABLED && (
+              <Link href={URL.v2.subscriptions} className="text-center text-xs font-semibold text-brand hover:underline inline-flex items-center justify-center gap-1">
+                <ShieldCheck className="w-3.5 h-3.5" /> {t('account.ownerPlan')}
+              </Link>
+            )}
           </aside>
         </div>
       </div>

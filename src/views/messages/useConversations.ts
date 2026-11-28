@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { messagingService } from '@/services/messaging.service';
 import type { Conversation } from '@/types';
+import { tr } from '@/language/i18n';
 
 const POLL_MS = 15_000;
 
@@ -17,7 +18,7 @@ export function useConversations(enabled: boolean, query: string) {
       setConversations(page.items);
       setError(null);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Impossible de charger les conversations.');
+      setError(e instanceof Error ? e.message : tr('messages.errors.loadList'));
     }
   }, []);
 

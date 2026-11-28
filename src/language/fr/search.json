@@ -1,0 +1,43 @@
+{
+  "errors": { "alert": "Impossible de modifier l'alerte", "remove": "Impossible de supprimer la recherche" },
+  "toast": { "optionsFailed": "Filtres indisponibles pour le moment", "saved": "Recherche enregistrée", "savedWithAlert": "Recherche enregistrée — alerte activée" },
+  "panel": { "immobilier": "Rechercher un bien", "personnel": "Rechercher un profil", "services": "Rechercher un prestataire" },
+  "showResults": "Afficher les résultats",
+  "show": {
+    "immobilier_one": "Afficher {{n}} offre", "immobilier_other": "Afficher {{n}} offres",
+    "personnel_one": "Afficher {{n}} profil", "personnel_other": "Afficher {{n}} profils",
+    "services_one": "Afficher {{n}} prestataire", "services_other": "Afficher {{n}} prestataires"
+  },
+  "results_one": "{{n}} résultat", "results_other": "{{n}} résultats",
+  "searching": "Recherche…",
+  "reset": "Réinitialiser",
+  "universes": "Univers de recherche",
+  "panelHint": "Filtres rapides, résultats immédiats, recherches sauvegardables.",
+  "filters": "Filtres",
+  "sortBy": "Trier par",
+  "sort": { "pertinence": "Pertinence", "recent": "Plus récents", "prix_asc": "Prix croissant", "prix_desc": "Prix décroissant" },
+  "save": "Enregistrer",
+  "saveSearch": "Enregistrer la recherche",
+  "resultsLabel": "Résultats de recherche",
+  "empty": "Aucune offre ne correspond à ces critères. Élargissez la zone ou le budget, ou enregistrez la recherche pour être alerté.",
+  "box": { "label": "Rechercher", "placeholder": "Ville, quartier, bien, métier, service…", "clear": "Effacer la recherche" },
+  "f": {
+    "city": "Ville", "allCities": "Toutes les villes", "district": "Quartier", "allDistricts": "Tous les quartiers", "cityFirst": "Choisissez d'abord une ville",
+    "transaction": "Transaction", "rentOrSale": "Location ou vente", "propertyKind": "Type de bien", "allKinds": "Tous les types",
+    "budget": "Budget (FCFA)", "budgetMin": "Budget minimum", "budgetMax": "Budget maximum", "min": "Min", "max": "Max",
+    "surface": "Surface minimale (m²)", "surfaceExample": "Ex. 80", "bedrooms": "Chambres", "options": "Options", "availableNow": "Disponible maintenant",
+    "job": "Métier", "allJobs": "Tous les métiers", "availability": "Disponibilité", "any": "Peu importe",
+    "avail": { "immediate": "Immédiate", "sous_15_jours": "Sous 15 jours" },
+    "experience": "Expérience minimale", "years_one": "{{count}} an", "years_other": "{{count}} ans", "trainedOnly": "Formés uniquement",
+    "category": "Catégorie", "allCategories": "Toutes les catégories", "account": "Compte", "verifiedOnly": "Vérifié uniquement"
+  },
+  "saved": {
+    "title": "Mes recherches", "newResults_one": "{{count}} nouvelle offre", "newResults_other": "{{count}} nouvelles offres",
+    "alertOff": "Désactiver l'alerte « {{name}} »", "alertOn": "Activer l'alerte « {{name}} »", "remove": "Supprimer « {{name}} »"
+  },
+  "saveDialog": {
+    "nameRequired": "Donnez un nom à cette recherche.", "failed": "Échec de l'enregistrement",
+    "description": "Retrouvez-la dans « Mes recherches » et soyez alerté des nouvelles offres.", "name": "Nom",
+    "alert": "M'alerter des nouvelles offres correspondantes"
+  }
+}

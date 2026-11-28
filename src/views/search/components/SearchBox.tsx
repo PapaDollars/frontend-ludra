@@ -1,6 +1,7 @@
 'use client';
 
 import { FormEvent, KeyboardEvent, useEffect, useId, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Briefcase, Building2, MapPin, Search, Wrench, X } from 'lucide-react';
 
 import { cn } from '@/utilis/utils';
@@ -23,6 +24,7 @@ interface SearchBoxProps {
 
 /** Recherche unique : texte libre + suggestions villes, quartiers, métiers, services. */
 export function SearchBox({ value, onSubmit, onPickSuggestion }: SearchBoxProps) {
+  const { t } = useTranslation();
   const [text, setText] = useState(value);
   const [suggestions, setSuggestions] = useState<SearchSuggestion[]>([]);
   const [open, setOpen] = useState(false);
@@ -37,12 +39,12 @@ export function SearchBox({ value, onSubmit, onPickSuggestion }: SearchBoxProps)
     const q = text.trim();
     if (q.length < 2) { setSuggestions([]); return; }
     let cancelled = false;
-    const t = setTimeout(() => {
+    const timer = setTimeout(() => {
       searchService.suggestions(q)
         .then((s) => { if (!cancelled) { setSuggestions(s); setHighlight(-1); } })
         .catch(() => { if (!cancelled) setSuggestions([]); });
     }, 200);
-    return () => { cancelled = true; clearTimeout(t); };
+    return () => { cancelled = true; clearTimeout(timer); };
   }, [text]);
 
   useEffect(() => {
@@ -84,18 +86,18 @@ export function SearchBox({ value, onSubmit, onPickSuggestion }: SearchBoxProps)
         aria-controls={listId}
         aria-autocomplete="list"
         aria-activedescendant={showList && highlight >= 0 ? `${listId}-${highlight}` : undefined}
-        aria-label="Rechercher"
+        aria-label={t('search.box.label')}
         value={text}
         onChange={(e) => { setText(e.target.value); setOpen(true); }}
         onFocus={() => setOpen(true)}
         onKeyDown={onKeyDown}
-        placeholder="Ville, quartier, bien, métier, service…"
+        placeholder={t('search.box.placeholder')}
         className="w-full h-11 rounded-full border border-slate-200 bg-white pl-10 pr-10 text-sm text-navy outline-none focus:border-brand focus:ring-2 focus:ring-brand-100"
       />
       {text && (
         <button
           type="button"
-          aria-label="Effacer la recherche"
+          aria-label={t('search.box.clear')}
           onClick={() => { setText(''); if (value) onSubmit(''); }}
           className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 flex items-center justify-center rounded-full text-slate-400 hover:bg-slate-100"
         >

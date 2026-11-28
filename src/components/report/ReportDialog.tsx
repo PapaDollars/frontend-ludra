@@ -1,19 +1,13 @@
 'use client';
 
 import { FormEvent, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/utilis/utils';
 import { reportService } from '@/services/report.service';
 import type { ReportReason, ReportTargetType } from '@/types';
 import { Modal } from '@/components/ui/Modal';
 
-const REASONS: { value: ReportReason; label: string }[] = [
-  { value: 'arnaque', label: 'Arnaque ou demande d’avance' },
-  { value: 'fausse_annonce', label: 'Fausse annonce / photos trompeuses' },
-  { value: 'deja_loue', label: 'Déjà loué ou vendu' },
-  { value: 'doublon', label: 'Doublon' },
-  { value: 'contenu_inapproprie', label: 'Contenu inapproprié' },
-  { value: 'autre', label: 'Autre' },
-];
+const REASONS: ReportReason[] = ['arnaque', 'fausse_annonce', 'deja_loue', 'doublon', 'contenu_inapproprie', 'autre'];
 
 interface ReportDialogProps {
   open: boolean;
@@ -25,6 +19,7 @@ interface ReportDialogProps {
 
 /** Signalement transverse (annonce, profil, message, avis) → file de modération M16. */
 export function ReportDialog({ open, onOpenChange, targetType, targetId, onDone }: ReportDialogProps) {
+  const { t } = useTranslation();
   const [reason, setReason] = useState<ReportReason | null>(null);
   const [details, setDetails] = useState('');
   const [sending, setSending] = useState(false);
@@ -36,8 +31,8 @@ export function ReportDialog({ open, onOpenChange, targetType, targetId, onDone 
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!reason) return setError('Choisissez un motif.');
-    if (reason === 'autre' && !details.trim()) return setError('Décrivez le problème.');
+    if (!reason) return setError(t('ui.report.reasonRequired'));
+    if (reason === 'autre' && !details.trim()) return setError(t('ui.report.detailsRequired'));
     setSending(true);
     setError(null);
     try {
@@ -45,7 +40,7 @@ export function ReportDialog({ open, onOpenChange, targetType, targetId, onDone 
       onOpenChange(false);
       onDone();
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Échec de l'envoi");
+      setError(err instanceof Error ? err.message : t('ui.report.failed'));
     } finally {
       setSending(false);
     }
@@ -55,31 +50,31 @@ export function ReportDialog({ open, onOpenChange, targetType, targetId, onDone 
     <Modal
       open={open}
       onOpenChange={onOpenChange}
-      title="Signaler"
-      description="Votre signalement est confidentiel et traité par l'équipe de modération."
+      title={t('listing.report')}
+      description={t('ui.report.description')}
       footer={
         <button form="report-form" type="submit" disabled={sending} className="w-full h-11 rounded-lg bg-red-600 text-white text-sm font-semibold hover:bg-red-700 disabled:opacity-60">
-          {sending ? 'Envoi…' : 'Envoyer le signalement'}
+          {sending ? t('reviews.sending') : t('ui.report.send')}
         </button>
       }
     >
       <form id="report-form" onSubmit={submit} className="flex flex-col gap-2">
         <fieldset className="flex flex-col gap-2">
-          <legend className="sr-only">Motif</legend>
+          <legend className="sr-only">{t('ui.report.reason')}</legend>
           {REASONS.map((r) => (
             <label
-              key={r.value}
+              key={r}
               className={cn(
                 'flex items-center gap-3 rounded-lg border px-3 py-2.5 text-sm cursor-pointer',
-                reason === r.value ? 'border-red-400 bg-red-50 text-red-700' : 'border-slate-200 text-navy',
+                reason === r ? 'border-red-400 bg-red-50 text-red-700' : 'border-slate-200 text-navy',
               )}
             >
-              <input type="radio" name="reason" value={r.value} checked={reason === r.value} onChange={() => setReason(r.value)} className="accent-red-600" />
-              {r.label}
+              <input type="radio" name="reason" value={r} checked={reason === r} onChange={() => setReason(r)} className="accent-red-600" />
+              {t(`ui.report.reasons.${r}`)}
             </label>
           ))}
         </fieldset>
-        <label htmlFor="report-details" className="text-xs font-medium text-slate-500 mt-2">Précisions (facultatif)</label>
+        <label htmlFor="report-details" className="text-xs font-medium text-slate-500 mt-2">{t('ui.report.details')}</label>
         <textarea
           id="report-details"
           rows={3}

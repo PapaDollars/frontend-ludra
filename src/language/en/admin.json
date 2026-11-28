@@ -1,0 +1,78 @@
+{
+  "denied": "This section is reserved for administrators with the matching permission.",
+  "decide": "Decide", "reject": "Reject", "decisionSaved": "Decision saved and logged",
+  "decision": { "reasonRequired": "A reason is required (at least 5 characters): it is sent to the user and logged.", "failed": "Unable to record the decision.", "confirm": "Confirm decision", "legend": "Decision", "reason": "Reason (required)", "note": "Internal note (optional)", "logged": "Logged with your name and the date." },
+  "perm": {
+    "manage_users": "Users (view, edit, disable)", "add_admin": "Create administrators and assign permissions", "manage_properties": "Listing moderation",
+    "add_property": "Post on behalf of a user", "review_kyc": "KYC checks and proofs (training, licences)", "moderate_reviews": "Review moderation",
+    "handle_reports": "Report handling", "view_payments": "View payments", "manage_payments": "Payment reconciliation",
+    "manage_settings": "Product settings (prices, plans, ranking, categories)", "view_audit": "Audit log"
+  },
+  "role": { "user": "User", "landlord": "Owner / agent", "admin": "Administrator", "proprietaire": "Main account" },
+  "users": {
+    "suspended": "Account suspended", "reactivated": "Account reactivated", "roleSaved": "Role and permissions updated", "subtitle": "Suspension with a reason; roles and permissions require the “add_admin” permission.",
+    "searchPlaceholder": "Name or email…", "role": "Role", "allRoles": "All roles", "none": "No users.", "suspendedPill": "Suspended", "joined": "joined {{date}}",
+    "permissions": "Permissions", "publishFor": "Post for", "suspend": "Suspend", "reactivate": "Reactivate", "suspendTitle": "Suspend {{name}}",
+    "suspendText": "The user is logged out and can no longer post or send messages.", "suspendAccount": "Suspend account"
+  },
+  "queue": { "high": "High priority", "valide": "Approved", "a_revoir": "To review again", "a_verifier": "To check" },
+  "dashboard": {
+    "subtitle": "Make business rules and trust manageable without redeploying.", "paymentsToday": "Today's payments", "reports": "Reports",
+    "queue": "Moderation queue", "queueEmpty": "Nothing to moderate. 🎉", "productSettings": "Product settings", "contactUnlock": "Contact unlock",
+    "plan": "{{name}} plan", "candidatePlan": "Candidate {{name}}", "recruiterPlan": "Recruiter {{name}}"
+  },
+  "audit": {
+    "title": "Audit log", "subtitle": "Entries can't be edited and are kept under the retention policy.", "searchPlaceholder": "Admin, target, reason…", "actionType": "Action type",
+    "domain": { "all": "All actions", "kyc": "Verifications", "document": "Document views", "listing": "Listings", "review": "Reviews", "report": "Reports", "payment": "Payments", "proof": "Proofs", "settings": "Settings", "user": "Users" },
+    "none": "No entries.", "by": "by {{name}} ({{role}})", "reason": "reason: “{{reason}}”", "more": "More entries",
+    "action": {
+      "kyc_start_review": "KYC file taken on", "kyc_approve": "KYC approved", "kyc_reject": "KYC rejected", "document_view": "Document viewed",
+      "listing_approve": "Listing approved", "listing_reject": "Listing rejected", "listing_suspend": "Listing suspended", "listing_restore": "Listing restored",
+      "listing_sponsor": "Promotion turned on", "listing_unsponsor": "Promotion removed", "review_keep": "Review kept", "review_remove": "Review removed",
+      "report_dismiss": "Report dismissed", "report_warn_user": "User warned", "report_remove_content": "Content removed", "report_suspend_user": "Account suspended (report)",
+      "payment_reconcile": "Payment reconciled", "proof_approve": "Proof approved", "proof_reject": "Proof rejected", "settings_update": "Settings changed",
+      "user_update": "User updated", "user_suspend": "User suspended", "user_restore": "User reactivated"
+    }
+  },
+  "settings": {
+    "audience": { "owner_agent": "Owner / Agent", "candidate": "Candidates", "recruiter": "Recruiters" },
+    "unavailable": "Settings unavailable.", "saved": "Settings saved (logged). Applied without redeploying.", "subtitle": "Prices, plans, ranking and categories: applied immediately on the site.",
+    "save": "Save settings", "pricePerListing": "Price per listing (FCFA)", "range": "Allowed range: {{min}}–{{max}} FCFA", "ranking": "Ranking & visibility (§11)",
+    "organic": "Organic results quota (%)", "boost": "Max plan boost (%)", "boostNote": "A paid plan stays a capped bonus: it never pushes irrelevant content ahead.",
+    "plans": "Plans & subscriptions", "col": { "plan": "Plan", "price": "Price (FCFA)", "duration": "Duration", "active": "Active" }, "always": "Always", "activeLower": "active",
+    "planActive": "{{name}} active", "planPrice": "{{name}} price, {{audience}}", "monthly": "Monthly", "planRecommended": "{{name}} recommended",
+    "categories": "“Other services” categories", "regulated": "regulated", "categoryActive": "{{name}} category active"
+  },
+  "proofs": { "subtitle": "The “Trained” and “Licensed professional” badges only appear after a proof is approved.", "approved": "Approved", "rejected": "Rejected", "none": "No proofs.", "training": "Trained badge", "license": "Professional licence", "approve": "Proof is valid: turn on the badge" },
+  "kyc": {
+    "doc": { "identity": "ID card", "property_proof": "Proof related to the property", "professional_card": "Professional card", "mandate": "Mandate" },
+    "approved": "File approved: badge turned on", "rejected": "File rejected, reason sent", "started": "File taken on", "docUnavailable": "Document unavailable",
+    "subtitle": "Documents can only be viewed here, through a temporary link; every view is logged.", "tabsLabel": "File status",
+    "tab": { "soumis": "Submitted", "en_revue": "Under review", "verifie": "Verified", "rejete": "Rejected" }, "none": "No files.",
+    "docsCount_one": "{{count}} document", "docsCount_other": "{{count}} documents", "documents": "Documents", "docRejected": "Rejected", "docAccepted": "Accepted", "view": "View",
+    "locations": "Declared properties / places", "history": "Check history", "take": "Take on", "approve": "Approve", "select": "Select a file.",
+    "approveTitle": "Approve verification", "rejectTitle": "Reject the file", "approveOption": "Identity and documents are valid", "rejectOption": "Reject (reason sent to the user)",
+    "redo": "Documents to redo", "tempLink": "Temporary link — expires at {{time}}. View logged.", "docAlt": "Document {{name}}"
+  },
+  "listings": {
+    "status": { "active": "Live", "pending_review": "To check", "pending_kyc": "Waiting for KYC", "paused": "Paused", "rented": "Rented", "archived": "Archived", "suspended": "Suspended", "rejected": "Rejected" },
+    "approve": "Approve and publish", "suspend": "Suspend (hide from the public)", "restore": "Restore", "subtitle": "Approval, suspension and promotion. Every decision is logged.",
+    "filter": "Filter listings", "tab": { "moderer": "To moderate", "signalees": "Reported", "active": "Live", "suspended": "Suspended", "all": "All" },
+    "searchPlaceholder": "Title, publisher, city…", "none": "No listings in this queue.", "unsponsor": "Remove promotion", "sponsor": "Promote",
+    "current": "{{name}} — current status: {{status}}"
+  },
+  "reports": {
+    "reason": { "arnaque": "Scam / advance", "fausse_annonce": "Fake listing", "doublon": "Duplicate / spam", "contenu_inapproprie": "Inappropriate content", "deja_loue": "Already rented", "autre": "Other" },
+    "target": { "listing": "Listing", "user": "User", "message": "Message", "review": "Review" },
+    "reportedReviews": "Reported reviews", "subtitle": "A review can only be removed by moderators, with a reason and an audit trail.", "queues": "Queues",
+    "none": "No open reports.", "onTarget_one": "{{count}} report on this target", "onTarget_other": "{{count}} reports on this target", "by": "By {{name}}",
+    "handle": "Handle", "noReviews": "No reported reviews.", "on": "about", "count_one": "{{count}} report", "count_other": "{{count}} reports",
+    "reportTitle": "Report — {{label}}", "dismiss": "Dismiss", "warn": "Warn the user", "removeContent": "Remove the content", "about": "About {{name}}",
+    "keep": "Keep the review (report unfounded)", "remove": "Remove the review", "removed": "Review removed (audit logged)", "kept": "Review kept"
+  },
+  "payments": {
+    "reconciled": "Payment confirmed with the operator", "reconcileFailed": "Unable to reconcile", "subtitle": "Access is only granted on a verified “paid” webhook. Anomalies are reconciled here.",
+    "allStatuses": "All statuses", "allPurposes": "All items", "subscriptions": "Subscriptions", "total": "Total paid (filter):", "none": "No payments.",
+    "webhook": { "received": "Webhook received", "missing": "Webhook missing", "invalid_signature": "Invalid signature" }, "ref": "ref. {{ref}}", "reconcile": "Reconcile"
+  }
+}

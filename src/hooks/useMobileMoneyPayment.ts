@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { paymentService } from '@/services/payment.service';
 import type { MobileMoneyInput, MobileMoneyOperator, Payment } from '@/types';
+import { tr } from '@/language/i18n';
 
 const POLL_MS = 3000;
 const TIMEOUT_MS = 120_000;
@@ -43,7 +44,7 @@ export function useMobileMoneyPayment(
       await onPaidRef.current(p);
       setError(null);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Action momentanément indisponible.');
+      setError(e instanceof Error ? e.message : tr('errors.status.503'));
     }
   }, []);
 
@@ -52,7 +53,7 @@ export function useMobileMoneyPayment(
     if (p.status === 'paid') runOnPaid(p);
     else if (p.status === 'pending') setPhase('pending');
     else {
-      setError(p.failureReason ?? 'Le paiement n’a pas abouti. Aucun montant n’a été débité.');
+      setError(p.failureReason ?? tr('errors.paymentFailed'));
       setPhase('failed');
       keyRef.current = newKey();
     }
@@ -64,7 +65,7 @@ export function useMobileMoneyPayment(
     try {
       handle(await createRef.current({ operator, payerPhone, idempotencyKey: keyRef.current }));
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Impossible de lancer le paiement.');
+      setError(e instanceof Error ? e.message : tr('errors.paymentStart'));
       setPhase('form');
     }
   }, [handle]);

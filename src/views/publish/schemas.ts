@@ -1,90 +1,95 @@
 // Validation champ par champ du wizard (M06). Le serveur revalide tout à la publication.
 import { z } from 'zod';
 import type { PublishDraft, Universe } from '@/types';
+import { tr } from '@/language/i18n';
 
-const text = (label: string, min: number, max: number) =>
-  z.string({ error: `${label} : champ requis.` })
+// Messages traduits au moment de la validation (fonctions), jamais au chargement du module.
+const m = (key: string, options?: Record<string, unknown>) => () => tr(`publish.v.${key}`, options);
+const label = (key: string) => tr(`publish.v.label.${key}`);
+
+const text = (key: string, min: number, max: number) =>
+  z.string({ error: () => tr('publish.v.required', { label: label(key) }) })
     .trim()
-    .min(min, { error: `${label} : ${min} caractères minimum.` })
-    .max(max, { error: `${label} : ${max} caractères maximum.` });
+    .min(min, { error: () => tr('publish.v.min', { label: label(key), count: min }) })
+    .max(max, { error: () => tr('publish.v.max', { label: label(key), count: max }) });
 
-const amount = (label: string) =>
-  z.number({ error: `Indiquez ${label}.` }).int({ error: 'Montant entier attendu.' }).positive({ error: 'Le montant doit être positif.' });
+const amount = (key: string) =>
+  z.number({ error: m(`amount.${key}`) }).int({ error: m('integer') }).positive({ error: m('positive') });
 
-const optAmount = z.number().int().positive({ error: 'Le montant doit être positif.' }).optional();
-const city = z.string({ error: 'Choisissez une ville.' }).min(1, { error: 'Choisissez une ville.' });
+const optAmount = z.number().int().positive({ error: m('positive') }).optional();
+const city = z.string({ error: m('city') }).min(1, { error: m('city') });
 
 const NO_BEDROOMS = ['terrain', 'bureau', 'commerce'];
 
 // ── Immobilier ──
 const listingProfile = z.object({
-  publisherRole: z.enum(['owner', 'agent'], { error: 'Choisissez votre statut.' }),
+  publisherRole: z.enum(['owner', 'agent'], { error: m('publisherRole') }),
   agencyName: z.string().trim().max(80).optional(),
 }).superRefine((v, ctx) => {
   if (v.publisherRole === 'agent' && !v.agencyName) {
-    ctx.addIssue({ code: 'custom', path: ['agencyName'], message: "Indiquez le nom de l'agence ou du mandant." });
+    ctx.addIssue({ code: 'custom', path: ['agencyName'], message: tr('publish.v.agencyName') });
   }
 });
 
 const listingDetails = z.object({
-  transaction: z.enum(['location', 'vente'], { error: 'Location ou vente ?' }),
-  propertyKind: z.enum(['appartement', 'studio', 'chambre', 'maison', 'villa', 'terrain', 'bureau', 'commerce'], { error: 'Choisissez le type de bien.' }),
-  title: text('Titre', 10, 90),
-  description: text('Description', 30, 3000),
+  transaction: z.enum(['location', 'vente'], { error: m('transaction') }),
+  propertyKind: z.enum(['appartement', 'studio', 'chambre', 'maison', 'villa', 'terrain', 'bureau', 'commerce'], { error: m('propertyKind') }),
+  title: text('title', 10, 90),
+  description: text('description', 30, 3000),
   city,
   district: z.string().optional(),
-  price: amount('le prix'),
-  priceUnit: z.enum(['mois', 'nuit', 'total'], { error: 'Choisissez la périodicité.' }),
-  bedrooms: z.number().int().min(0).max(50, { error: '50 maximum.' }).optional(),
-  bathrooms: z.number().int().min(0).max(50, { error: '50 maximum.' }).optional(),
-  surface: z.number().positive({ error: 'Surface invalide.' }).max(1_000_000).optional(),
+  price: amount('price'),
+  priceUnit: z.enum(['mois', 'nuit', 'total'], { error: m('priceUnit') }),
+  bedrooms: z.number().int().min(0).max(50, { error: m('max50') }).optional(),
+  bathrooms: z.number().int().min(0).max(50, { error: m('max50') }).optional(),
+  surface: z.number().positive({ error: m('surfaceInvalid') }).max(1_000_000).optional(),
   amenities: z.array(z.string()).optional(),
   availableNow: z.boolean().optional(),
 }).superRefine((v, ctx) => {
   if (v.propertyKind === 'terrain' && v.surface === undefined) {
-    ctx.addIssue({ code: 'custom', path: ['surface'], message: 'Indiquez la surface du terrain.' });
+    ctx.addIssue({ code: 'custom', path: ['surface'], message: tr('publish.v.landSurface') });
   }
   if (v.propertyKind && !NO_BEDROOMS.includes(v.propertyKind) && v.bedrooms === undefined) {
-    ctx.addIssue({ code: 'custom', path: ['bedrooms'], message: 'Indiquez le nombre de chambres.' });
+    ctx.addIssue({ code: 'custom', path: ['bedrooms'], message: tr('publish.v.bedrooms') });
   }
 });
 
 // ── Personnel (profil candidat) ──
 const candidateProfile = z.object({
-  job: z.string({ error: 'Choisissez votre métier.' }).min(1, { error: 'Choisissez votre métier.' }),
+  job: z.string({ error: m('job') }).min(1, { error: m('job') }),
 });
 
 const candidateDetails = z.object({
-  title: text('Titre du profil', 10, 90),
-  summary: text('Présentation', 30, 1500),
+  title: text('profileTitle', 10, 90),
+  summary: text('summary', 30, 1500),
   city,
   district: z.string().optional(),
-  experienceYears: z.number({ error: "Indiquez vos années d'expérience." }).int().min(0).max(60, { error: '60 ans maximum.' }),
-  availability: z.enum(['immediate', 'sous_15_jours', 'a_convenir'], { error: 'Indiquez votre disponibilité.' }),
+  experienceYears: z.number({ error: m('experience') }).int().min(0).max(60, { error: m('max60') }),
+  availability: z.enum(['immediate', 'sous_15_jours', 'a_convenir'], { error: m('availability') }),
   salaryMin: optAmount,
   salaryMax: optAmount,
-  skills: z.array(z.string().max(30)).max(10, { error: '10 compétences maximum.' }).optional(),
-  training: z.string().trim().max(300, { error: '300 caractères maximum.' }).optional(),
+  skills: z.array(z.string().max(30)).max(10, { error: m('skills') }).optional(),
+  training: z.string().trim().max(300, { error: m('max300') }).optional(),
 }).superRefine((v, ctx) => {
   if (v.salaryMin !== undefined && v.salaryMax !== undefined && v.salaryMin > v.salaryMax) {
-    ctx.addIssue({ code: 'custom', path: ['salaryMax'], message: 'Le maximum doit être supérieur au minimum.' });
+    ctx.addIssue({ code: 'custom', path: ['salaryMax'], message: tr('publish.v.salaryRange') });
   }
 });
 
 // ── Autres services ──
 const serviceProfile = z.object({
-  category: z.string({ error: 'Choisissez une catégorie.' }).min(1, { error: 'Choisissez une catégorie.' }),
-  structure: z.enum(['independant', 'entreprise'], { error: 'Indépendant ou entreprise ?' }),
+  category: z.string({ error: m('category') }).min(1, { error: m('category') }),
+  structure: z.enum(['independant', 'entreprise'], { error: m('structure') }),
   businessName: z.string().trim().max(80).optional(),
 }).superRefine((v, ctx) => {
   if (v.structure === 'entreprise' && !v.businessName) {
-    ctx.addIssue({ code: 'custom', path: ['businessName'], message: "Indiquez le nom de l'entreprise." });
+    ctx.addIssue({ code: 'custom', path: ['businessName'], message: tr('publish.v.businessName') });
   }
 });
 
 const serviceDetails = z.object({
-  title: text('Titre', 10, 90),
-  description: text('Description', 30, 2000),
+  title: text('title', 10, 90),
+  description: text('description', 30, 2000),
   city,
   priceFrom: optAmount,
 });
@@ -95,11 +100,18 @@ const SCHEMAS = {
   services: { profile: serviceProfile, details: serviceDetails },
 } as const;
 
-export const MEDIA_RULES: Record<Universe, { min: number; max: number; label: string }> = {
-  immobilier: { min: 1, max: 10, label: 'Photos du bien (1 minimum, 10 maximum). La première est la couverture.' },
-  personnel: { min: 0, max: 1, label: 'Photo de profil (facultative). Visage net, sans document d’identité.' },
-  services: { min: 0, max: 6, label: 'Photos de réalisations (facultatives, 6 maximum).' },
-};
+/** Nombre de photos par publication : 4 sans forfait, 8 avec un forfait actif (miroir du backend, drafts.service.js). */
+export const MEDIA_MAX_FREE = 4;
+export const MEDIA_MAX_PLAN = 8;
+
+/** Règles photos d'une publication selon que le compte a un forfait actif (`hasPlan`). Profil candidat : 1 photo. */
+export function mediaRules(type: Universe, hasPlan: boolean): { min: number; max: number; label: string } {
+  const max = hasPlan ? MEDIA_MAX_PLAN : MEDIA_MAX_FREE;
+  const more = hasPlan ? '' : tr('publish.media.withPlan', { count: MEDIA_MAX_PLAN });
+  if (type === 'personnel') return { min: 0, max: 1, label: tr('publish.media.rulePersonnel') };
+  if (type === 'immobilier') return { min: 1, max, label: tr('publish.media.ruleListing', { max, more }) };
+  return { min: 0, max, label: tr('publish.media.ruleService', { max, more }) };
+}
 
 export type FieldErrors = Record<string, string>;
 
@@ -108,12 +120,15 @@ export const dataOf = (d: PublishDraft) =>
   d.type === 'immobilier' ? d.listing : d.type === 'personnel' ? d.candidate : d.service;
 
 /** Erreurs d'une étape (1 profil · 2 détails · 3 médias), indexées par nom de champ. */
-export function validateStep(d: PublishDraft, step: number): FieldErrors {
-  if (!d.type) return step === 0 ? {} : { type: 'Choisissez un type de publication.' };
+export function validateStep(d: PublishDraft, step: number, hasPlan = false): FieldErrors {
+  if (!d.type) return step === 0 ? {} : { type: tr('publish.v.type') };
   if (step === 3) {
-    const { min, max } = MEDIA_RULES[d.type];
-    if (d.media.length < min) return { media: `Ajoutez au moins ${min} photo${min > 1 ? 's' : ''}.` };
-    if (d.media.length > max) return { media: `${max} photo${max > 1 ? 's' : ''} maximum.` };
+    const { min, max } = mediaRules(d.type, hasPlan);
+    if (d.media.length < min) return { media: tr('publish.v.mediaMin', { count: min }) };
+    if (d.media.length > max) {
+      const plan = !hasPlan && d.type !== 'personnel' ? tr('publish.v.mediaNoPlan', { count: MEDIA_MAX_PLAN }) : '';
+      return { media: tr('publish.v.mediaMax', { count: max, plan, remove: d.media.length - max }) };
+    }
     return {};
   }
   const schema = step === 1 ? SCHEMAS[d.type].profile : step === 2 ? SCHEMAS[d.type].details : null;
@@ -129,8 +144,8 @@ export function validateStep(d: PublishDraft, step: number): FieldErrors {
 }
 
 /** Première étape invalide (pour la validation finale), ou null. */
-export function firstInvalidStep(d: PublishDraft): number | null {
-  for (const step of [1, 2, 3]) if (Object.keys(validateStep(d, step)).length) return step;
+export function firstInvalidStep(d: PublishDraft, hasPlan = false): number | null {
+  for (const step of [1, 2, 3]) if (Object.keys(validateStep(d, step, hasPlan)).length) return step;
   return null;
 }
 

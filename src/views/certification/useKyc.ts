@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { ApiError } from '@/lib/api';
+import { tr } from '@/language/i18n';
 import { kycService } from '@/services/kyc.service';
 import type { KycDocumentType, KycDossier, KycLocation, KycProfile } from '@/types';
 
@@ -15,7 +16,7 @@ export function useKyc(enabled: boolean) {
       setDossier(await kycService.get());
       setError(null);
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Impossible de charger votre dossier.');
+      setError(e instanceof Error ? e.message : tr('certification.loadFailed'));
     }
   }, []);
 
@@ -55,7 +56,7 @@ export function useKyc(enabled: boolean) {
       return [];
     } catch (e) {
       if (e instanceof ApiError && e.errors?.length) return e.errors.map((x) => x.message ?? x.msg ?? '').filter(Boolean);
-      return [e instanceof Error ? e.message : 'Soumission impossible.'];
+      return [e instanceof Error ? e.message : tr('certification.submitFailed')];
     }
   }, []);
 
