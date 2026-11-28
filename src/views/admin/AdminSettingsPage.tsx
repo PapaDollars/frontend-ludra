@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { Info } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { refLabel, planLabel } from '@/language/i18n';
 
 import { cn } from '@/utilis/utils';
 import { adminService } from '@/services/admin.service';
@@ -10,7 +12,7 @@ import { NumberInput } from '@/components/ui/Form';
 import { useToast } from '@/components/ui/Toast';
 import { AdminCard, AdminGate, AdminHeader, EmptyRow, useAdminGuard } from '@/components/admin/AdminParts';
 
-const AUDIENCE: Record<PlanAudience, string> = { owner_agent: 'Propriétaire / Agent', candidate: 'Candidats', recruiter: 'Recruteurs' };
+const AUDIENCES: PlanAudience[] = ['owner_agent', 'candidate', 'recruiter'];
 
 function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
   return (
@@ -23,6 +25,8 @@ function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: 
 
 /** Paramètres produit (M16) : aucun prix critique codé en dur côté front. */
 export default function AdminSettingsPage() {
+  const { t } = useTranslation();
+  const audienceLabel = (a: PlanAudience) => t(`admin.settings.audience.${a}`);
   const guard = useAdminGuard(['manage_settings']);
   const [s, setS] = useState<AdminSettings | null>(null);
   const [saved, setSaved] = useState<string>('');
@@ -31,10 +35,10 @@ export default function AdminSettingsPage() {
   const { show: showToast, node: toastNode } = useToast();
 
   useEffect(() => {
-    if (guard.allowed) adminService.settings().then((x) => { setS(x); setSaved(JSON.stringify(x)); }).catch(() => setError('Paramètres indisponibles.'));
+    if (guard.allowed) adminService.settings().then((x) => { setS(x); setSaved(JSON.stringify(x)); }).catch(() => setError(t('admin.settings.unavailable')));
   }, [guard.allowed]);
 
-  if (!s) return <AdminGate guard={guard}><AdminHeader title="Paramètres" /><AdminCard><EmptyRow>{error ?? 'Chargement…'}</EmptyRow></AdminCard></AdminGate>;
+  if (!s) return <AdminGate guard={guard}><AdminHeader title={t('shell.admin.settings')} /><AdminCard><EmptyRow>{error ?? t('shell.bell.loading')}</EmptyRow></AdminCard></AdminGate>;
 
   const dirty = JSON.stringify(s) !== saved;
   const unlockOut = s.contactUnlock.price < s.contactUnlock.min || s.contactUnlock.price > s.contactUnlock.max;
@@ -52,82 +56,88 @@ export default function AdminSettingsPage() {
       const next = await adminService.saveSettings(guard.actor, s);
       setS(next);
       setSaved(JSON.stringify(next));
-      showToast('Paramètres enregistrés (journalisés). Appliqués sans redéploiement.');
-    } catch (e) { setError(e instanceof Error ? e.message : 'Enregistrement impossible.'); }
+      showToast(t('admin.settings.saved'));
+    } catch (e) { setError(e instanceof Error ? e.message : t('account.s.saveFailed')); }
     finally { setSaving(false); }
   };
 
-  const audiences = Object.keys(AUDIENCE) as PlanAudience[];
+  const audiences = AUDIENCES;
 
   return (
     <AdminGate guard={guard}>
       <AdminHeader
-        title="Paramètres produit"
-        subtitle="Prix, plans, classement et catégories : appliqués immédiatement côté site."
-        actions={<button type="button" onClick={save} disabled={!dirty || saving || unlockOut} className="h-10 px-5 rounded-lg bg-brand text-white text-sm font-semibold disabled:opacity-40">{saving ? 'Enregistrement…' : 'Enregistrer les paramètres'}</button>}
+        title={t('admin.dashboard.productSettings')}
+        subtitle={t('admin.settings.subtitle')}
+        actions={<button type="button" onClick={save} disabled={!dirty || saving || unlockOut} className="h-10 px-5 rounded-lg bg-brand text-white text-sm font-semibold disabled:opacity-40">{saving ? t('common.saving') : t('admin.settings.save')}</button>}
       />
       {error && <p role="alert" className="mb-4 rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700">{error}</p>}
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <AdminCard title="Déblocage contact">
-          <label htmlFor="unlock-price" className="text-xs font-medium text-slate-500">Prix par annonce (FCFA)</label>
+        <AdminCard title={t('admin.dashboard.contactUnlock')}>
+          <label htmlFor="unlock-price" className="text-xs font-medium text-slate-500">{t('admin.settings.pricePerListing')}</label>
           <div className="mt-1 flex items-center gap-3">
             <NumberInput id="unlock-price" value={s.contactUnlock.price} step={50} onValueChange={(v) => setS({ ...s, contactUnlock: { ...s.contactUnlock, price: v ?? 0 } })}
               aria-invalid={unlockOut || undefined} aria-describedby="unlock-help" className="!w-32" />
-            <span id="unlock-help" className={cn('text-xs', unlockOut ? 'text-red-600' : 'text-slate-500')}>Fourchette autorisée : {s.contactUnlock.min}–{s.contactUnlock.max} FCFA</span>
+            <span id="unlock-help" className={cn('text-xs', unlockOut ? 'text-red-600' : 'text-slate-500')}>{t('admin.settings.range', { min: s.contactUnlock.min, max: s.contactUnlock.max })}</span>
           </div>
         </AdminCard>
 
-        <AdminCard title="Classement & visibilité (§11)">
+        <AdminCard title={t('admin.settings.ranking')}>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label htmlFor="organic" className="text-xs font-medium text-slate-500">Quota de résultats organiques (%)</label>
+              <label htmlFor="organic" className="text-xs font-medium text-slate-500">{t('admin.settings.organic')}</label>
               <NumberInput id="organic" value={s.ranking.organicQuotaPercent} min={50} max={100} onValueChange={(v) => setS({ ...s, ranking: { ...s.ranking, organicQuotaPercent: v ?? 0 } })} />
             </div>
             <div>
-              <label htmlFor="boost" className="text-xs font-medium text-slate-500">Bonus max d&apos;un plan (%)</label>
+              <label htmlFor="boost" className="text-xs font-medium text-slate-500">{t('admin.settings.boost')}</label>
               <NumberInput id="boost" value={s.ranking.maxPlanBoostPercent} min={0} max={50} onValueChange={(v) => setS({ ...s, ranking: { ...s.ranking, maxPlanBoostPercent: v ?? 0 } })} />
             </div>
           </div>
-          <p className="mt-2 flex gap-1.5 text-[11px] text-slate-500"><Info className="w-3.5 h-3.5 shrink-0" /> Un plan payant reste un bonus borné : il ne fait jamais passer un contenu non pertinent devant.</p>
+          <p className="mt-2 flex gap-1.5 text-[11px] text-slate-500"><Info className="w-3.5 h-3.5 shrink-0" /> {t('admin.settings.boostNote')}</p>
         </AdminCard>
 
-        <AdminCard title="Plans & abonnements" className="lg:col-span-2">
+        <AdminCard title={t('admin.settings.plans')} className="lg:col-span-2">
           <div className="flex flex-col gap-5">
             {audiences.map((aud) => (
               <div key={aud}>
-                <h3 className="mb-2 text-sm font-semibold text-navy">{AUDIENCE[aud]}</h3>
-                <div className="overflow-x-auto">
-                  <table className="w-full min-w-[520px] text-sm">
-                    <thead><tr className="text-left text-xs text-slate-500"><th className="py-1 font-medium">Plan</th><th className="font-medium">Prix (FCFA)</th><th className="font-medium">Durée</th><th className="font-medium">Conseillé</th><th className="font-medium">Actif</th></tr></thead>
-                    <tbody className="divide-y divide-slate-100">
-                      {s.plans.filter((p) => p.audience === aud).map((p) => (
-                        <tr key={p.code}>
-                          <td className="py-2 font-medium text-navy">{p.name}</td>
-                          <td>
-                            {p.rank === 0 ? <span className="text-slate-400">Gratuit</span> : (
-                              <NumberInput aria-label={`Prix ${p.name} ${AUDIENCE[aud]}`} value={p.price} step={500} onValueChange={(v) => setPlan(p.code, { price: v ?? 0 })} className="!w-28 h-9" />
-                            )}
-                          </td>
-                          <td className="text-slate-500">{p.rank === 0 ? '—' : p.period === 'month' ? 'Mensuel' : `${p.durationDays} jours`}</td>
-                          <td><input type="radio" name={`reco-${aud}`} aria-label={`${p.name} conseillé`} checked={p.recommended} onChange={() => setRecommended(aud, p.code)} /></td>
-                          <td>{p.rank === 0 ? <span className="text-xs text-slate-400">Toujours</span> : <Switch label={`${p.name} actif`} checked={p.active} onChange={(v) => setPlan(p.code, { active: v })} />}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                <h3 className="mb-2 text-sm font-semibold text-navy">{audienceLabel(aud)}</h3>
+                {/* Grille : colonnes alignées dès sm ; sur mobile chaque plan devient une carte (nom + actif, puis prix, durée, conseillé). */}
+                <div className="hidden sm:grid grid-cols-[minmax(0,1fr)_8rem_7rem_5.5rem_4rem] gap-x-3 py-1 text-xs font-medium text-slate-500">
+                  <span>{t('admin.settings.col.plan')}</span><span>{t('admin.settings.col.price')}</span><span>{t('admin.settings.col.duration')}</span><span>{t('plans.card.recommended')}</span><span>{t('admin.settings.col.active')}</span>
                 </div>
+                <ul className="divide-y divide-slate-100 text-sm">
+                  {s.plans.filter((p) => p.audience === aud).map((p) => (
+                    <li key={p.code} className="grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_8rem_7rem_5.5rem_4rem] items-center gap-x-3 gap-y-2 py-2.5 sm:py-2">
+                      <span className="font-medium text-navy">{planLabel(p.name, p.code)}</span>
+                      <span className="justify-self-end sm:justify-self-start sm:order-last">
+                        {p.rank === 0 ? <span className="text-xs text-slate-400">{t('admin.settings.always')}<span className="sm:hidden"> {t('admin.settings.activeLower')}</span></span> : <Switch label={t('admin.settings.planActive', { name: planLabel(p.name, p.code) })} checked={p.active} onChange={(v) => setPlan(p.code, { active: v })} />}
+                      </span>
+                      <span className="col-span-2 sm:col-span-1 flex flex-wrap items-center gap-x-4 gap-y-2 sm:contents">
+                        <span>
+                          {p.rank === 0 ? <span className="text-slate-400">{t('account.free')}</span> : (
+                            <NumberInput aria-label={t('admin.settings.planPrice', { name: planLabel(p.name, p.code), audience: audienceLabel(aud) })} value={p.price} step={500} onValueChange={(v) => setPlan(p.code, { price: v ?? 0 })} className="!w-28 h-9" />
+                          )}
+                        </span>
+                        <span className="text-slate-500">{p.rank === 0 ? '—' : p.period === 'month' ? t('admin.settings.monthly') : t('plans.card.days', { count: p.durationDays })}</span>
+                        <label className="inline-flex items-center gap-1.5 text-xs text-slate-500">
+                          <input type="radio" name={`reco-${aud}`} aria-label={t('admin.settings.planRecommended', { name: planLabel(p.name, p.code) })} checked={p.recommended} onChange={() => setRecommended(aud, p.code)} />
+                          <span className="sm:sr-only">{t('plans.card.recommended')}</span>
+                        </label>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
         </AdminCard>
 
-        <AdminCard title="Catégories « Autres services »" className="lg:col-span-2">
+        <AdminCard title={t('admin.settings.categories')} className="lg:col-span-2">
           <ul className="grid gap-2 sm:grid-cols-2">
             {s.serviceCategories.map((c) => (
               <li key={c.code} className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 px-3 py-2 text-sm">
-                <span className="text-navy">{c.label} <span className="text-xs text-slate-400">· {c.providerCount} prestataire(s){c.regulated && ' · réglementé'}</span></span>
-                <Switch label={`Catégorie ${c.label} active`} checked={c.active} onChange={(v) => setS({ ...s, serviceCategories: s.serviceCategories.map((x) => (x.code === c.code ? { ...x, active: v } : x)) })} />
+                <span className="text-navy">{refLabel('serviceCategory', c.code, c.label)} <span className="text-xs text-slate-400">· {t('services.providers', { count: c.providerCount })}{c.regulated && ` · ${t('admin.settings.regulated')}`}</span></span>
+                <Switch label={t('admin.settings.categoryActive', { name: refLabel('serviceCategory', c.code, c.label) })} checked={c.active} onChange={(v) => setS({ ...s, serviceCategories: s.serviceCategories.map((x) => (x.code === c.code ? { ...x, active: v } : x)) })} />
               </li>
             ))}
           </ul>

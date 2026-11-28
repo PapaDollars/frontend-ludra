@@ -1,0 +1,28 @@
+{
+  "recruiter": { "title": "Pour recruteurs", "active": "Forfait {{plan}} actif : contact et présélection ouverts.", "shortlist": "Ma shortlist ({{count}})", "activate": "Activez un forfait pour accéder aux meilleurs profils et aux outils de présélection.", "seePlans": "Voir les forfaits", "free": "Consultez les profils et écrivez gratuitement aux candidats depuis leur fiche." },
+  "quickFilters": "Filtres rapides", "intro": "Chauffeurs, ménagères, cuisiniers, auxiliaires de vie — profils classés par pertinence puis visibilité.",
+  "jobSeeker": "Vous cherchez un emploi ? Votre profil est gratuit.", "createProfile": "Créer mon profil", "candidatePlans": "Plans candidats", "jobs": "Métiers",
+  "count_one": "{{count}} profil", "count_other": "{{count}} profils", "candidates": "Candidats", "empty": "Aucun profil ne correspond. Élargissez les filtres.",
+  "seeProfiles_one": "Voir le profil", "seeProfiles_other": "Voir les {{count}} profils", "seeProfile": "Voir le profil",
+  "sort": { "pertinence": "Pertinence", "pertinence_pure": "Pertinence seule (sans bonus de plan)", "recent": "Plus récents" },
+  "plan": { "premium": "Premium", "standard": "Standard", "gratuit": "Basique" },
+  "availabilityShort": { "immediate": "disponible", "sous_15_jours": "sous 15 jours", "a_convenir": "à convenir" },
+  "f": { "allF": "Toutes", "allM": "Tous", "experience": "Expérience", "yearsPlus_one": "{{count}} an et +", "yearsPlus_other": "{{count}} ans et +", "salary": "Salaire visé (budget)", "salaryHint": "Attente du candidat, jamais une garantie.", "upTo": "Jusqu'à {{amount}} F", "trainingVerification": "Formation et vérification", "trained": "Formés" },
+  "c": {
+    "notSpecified": "Non précisé", "upTo": "Jusqu'à {{amount}}", "loadFailed": "Impossible de charger le profil.", "notFound": "Profil introuvable", "notFoundText": "Ce profil n'existe plus ou a été masqué.",
+    "seeProfiles": "Voir les profils", "removedShortlist": "Retiré de la shortlist", "addedShortlist": "Ajouté à la shortlist", "license": "Permis", "training": "Formation", "references": "Références",
+    "referencesChecked_one": "{{count}} contrôlée sur {{total}}", "referencesChecked_other": "{{count}} contrôlées sur {{total}}",
+    "boost": "Booster mon profil", "contact": "Contacter", "inShortlist": "Dans ma shortlist", "shortlist": "Présélectionner", "proProfile": "Profil professionnel",
+    "salaryNote": "Le salaire visé est une attente du candidat, jamais une promesse de LUDRA.", "summary": "Résumé",
+    "privacy": "Documents privés : seuls les badges vérifiés sont publics. Aucune donnée personnelle sensible n'est affichée.",
+    "gateTitlePaid": "Réservé aux recruteurs", "gateTitle": "Connectez-vous pour continuer", "gateDescPaid": "Le contact et la présélection sont ouverts avec un forfait recruteur.", "gateDesc": "Un compte LUDRA gratuit suffit pour écrire aux candidats.",
+    "seeRecruiterPlans": "Voir les forfaits recruteurs", "gateTextPaid": "Les profils restent consultables gratuitement. Un forfait (à partir de 5 000 F) ouvre l’accès aux meilleurs profils, à la shortlist et au contact.",
+    "gateText": "Les profils restent consultables sans compte. La connexion protège les candidats des messages anonymes."
+  },
+  "sl": {
+    "unavailable": "Shortlist indisponible", "exportFailed": "Export impossible", "title": "Ma shortlist", "plan": "Forfait {{plan}}", "export": "Exporter (CSV)", "exportLocked": "Export avec le forfait Formé",
+    "reserved": "La shortlist est réservée aux forfaits recruteurs", "activate": "Activez un forfait pour présélectionner et contacter les candidats.", "soon": "La shortlist arrive bientôt",
+    "soonText": "En attendant, écrivez gratuitement aux candidats depuis leur fiche.", "empty": "Aucun candidat présélectionné.", "browse": "Parcourir les profils", "label": "Candidats présélectionnés",
+    "contact": "Contacter {{name}}", "remove": "Retirer {{name}}"
+  }
+}

@@ -77,5 +77,335 @@
       "mainAccount": "Main account",
       "administrator": "Administrator"
     }
+  },
+  "common": {
+    "loading": "Loading...",
+    "add_favorite": "Add to favorites",
+    "remove_favorite": "Remove from favorites",
+    "share": "Share",
+    "cancel": "Cancel",
+    "back": "Back",
+    "creating": "Creating...",
+    "edit": "Edit",
+    "delete": "Delete",
+    "saving": "Saving...",
+    "save_changes": "Save changes",
+    "save": "Save",
+    "confirm": "Confirm",
+    "unit": {
+      "month": "month",
+      "night": "night"
+    },
+    "time": {
+      "justNow": "just now",
+      "today": "Today",
+      "yesterday": "Yesterday"
+    },
+    "retry": "Try again",
+    "verified": "Verified",
+    "sponsored": "Sponsored",
+    "trained": "Trained",
+    "regulatedPro": "Licensed professional",
+    "priceFrom": "From {{price}}",
+    "publisherKind": {
+      "owner": "Owner",
+      "ownerVerified": "Verified owner",
+      "agent": "Real estate agent",
+      "agentVerified": "Verified agent",
+      "candidate": "Candidate",
+      "candidateVerified": "Verified candidate",
+      "recruiter": "Recruiter",
+      "recruiterVerified": "Verified recruiter",
+      "provider": "Service provider",
+      "providerVerified": "Verified provider",
+      "user": "Member",
+      "userVerified": "Verified member"
+    },
+    "availability": {
+      "immediate": "Available immediately",
+      "sous_15_jours": "Available within 15 days",
+      "a_convenir": "Availability to be agreed"
+    },
+    "plan": {
+      "premium": "premium",
+      "standard": "standard",
+      "gratuit": "free"
+    },
+    "attr": {
+      "bedrooms_one": "{{count}} bedroom",
+      "bedrooms_other": "{{count}} bedrooms",
+      "bathrooms_one": "{{count}} bathroom",
+      "bathrooms_other": "{{count}} bathrooms",
+      "experience_one": "{{count}} year of experience",
+      "experience_other": "{{count}} years of experience"
+    },
+    "transaction": {
+      "location": "Rent",
+      "vente": "Sale"
+    },
+    "paymentStatus": {
+      "paid": "Paid",
+      "pending": "Pending",
+      "failed": "Failed",
+      "expired": "Expired",
+      "cancelled": "Cancelled"
+    },
+    "audience": {
+      "owner_agent": "Owner / Agent",
+      "candidate": "Candidate",
+      "recruiter": "Recruiter"
+    },
+    "visitor": "Visitor"
+  },
+  "translate": {
+    "translate": "Translate",
+    "loading": "Translating…",
+    "failed": "Translation failed, try again",
+    "showOriginal": "See original",
+    "showTranslation": "See translation",
+    "translatedBy": "Translated by Google"
+  },
+  "auth": {
+    "login": {
+      "title": "Log in to your account",
+      "subtitle": "Access your personal space",
+      "emailOrPhone": "Email or phone number",
+      "password": "Password",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "forgotPassword": "Forgot password?",
+      "submit": "Log in",
+      "loading": "Logging in...",
+      "success": "Logged in!",
+      "noAccount": "Don't have an account?",
+      "signup": "Sign up"
+    },
+    "register": {
+      "title": "Create an account",
+      "subtitle": "Join our community",
+      "name": "Full name",
+      "email": "Email address",
+      "phone": "Phone number",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "role": {
+        "label": "Account type",
+        "tenant": "Tenant",
+        "landlord": "Owner"
+      },
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "submit": "Create account",
+      "loading": "Creating account...",
+      "success": "Account created!",
+      "hasAccount": "Already have an account?",
+      "signin": "Log in",
+      "failed": "Something went wrong during sign-up",
+      "passwordHint": "At least 8 characters, 1 uppercase, 1 lowercase, 1 number"
+    },
+    "placeholder": {
+      "emailOrPhone": "email@example.com or 6 77 12 34 56",
+      "name": "Daniel Dollar",
+      "email": "email@example.com",
+      "phone": "+237 6 77 12 34 56",
+      "password": "********",
+      "confirmPassword": "********"
+    },
+    "validation": {
+      "name_required": "Full name is required",
+      "name_min": "Name must be at least 2 characters",
+      "email_required": "Email is required",
+      "email_invalid": "Invalid email",
+      "phone_required": "Phone number is required",
+      "phone_invalid": "Invalid phone number",
+      "password_required": "Password is required",
+      "password_min": "Password must be at least 8 characters",
+      "confirmPassword_required": "Please confirm your password",
+      "passwords_match": "Passwords do not match",
+      "emailOrPhone_required": "Email or phone number is required",
+      "password_complexity": "Password must be at least 8 characters with an uppercase letter, a lowercase letter and a number",
+      "invalid_credentials": "Incorrect email/phone or password",
+      "signin_error": "Unable to log in right now. Please try again."
+    },
+    "sending": "Sending…",
+    "registeredNotice": "Account created. Please log in.",
+    "serverUnavailable": "The server isn't responding right now (it can take up to a minute to start). Please try again in a moment.",
+    "steps": {
+      "label": "Sign-up steps",
+      "email": "Email",
+      "verification": "Verification",
+      "details": "Details"
+    },
+    "code": {
+      "sendFailed": "Unable to send the code",
+      "resendFailed": "Unable to resend",
+      "sixDigits": "Enter the 6-digit code",
+      "invalid": "Invalid code",
+      "intro": "Enter your email to receive a verification code.",
+      "get": "Get the code",
+      "sentTo": "6-digit code sent to",
+      "label": "Verification code",
+      "digit": "Digit {{n}}",
+      "verifying": "Verifying…",
+      "verify": "Verify code",
+      "changeEmail": "Change email",
+      "resendIn": "Resend ({{s}}s)",
+      "resend": "Resend code",
+      "verified": "Email verified:"
+    },
+    "forgot": {
+      "back": "Back to login",
+      "sentTitle": "Email sent!",
+      "sentBefore": "If an account exists for",
+      "sentAfter": ", you'll receive a reset link within a few minutes.",
+      "spam": "Check your spam folder if you don't see it.",
+      "title": "Forgot password",
+      "subtitle": "Enter your email and we'll send you a link to reset your password.",
+      "send": "Send link"
+    },
+    "reset": {
+      "invalidTitle": "Invalid link",
+      "newRequest": "Make a new request",
+      "invalidText": "This reset link is invalid or has expired.",
+      "expired": "Link expired or invalid. Please make a new request.",
+      "doneTitle": "Password updated!",
+      "loginNow": "Log in now",
+      "doneText": "Your password has been reset. You'll be redirected to the login page…",
+      "subtitle": "Choose a secure password of at least 8 characters.",
+      "minPlaceholder": "At least 8 characters",
+      "repeatPlaceholder": "Repeat the password",
+      "updating": "Updating…",
+      "submit": "Reset password"
+    }
+  },
+  "ref": {
+    "propertyKind": {
+      "appartement": "Apartment",
+      "studio": "Studio",
+      "chambre": "Room",
+      "maison": "House",
+      "villa": "Villa",
+      "terrain": "Land",
+      "bureau": "Office",
+      "commerce": "Commercial space"
+    },
+    "amenity": {
+      "meuble": "Furnished",
+      "parking": "Parking",
+      "eau_24_7": "24/7 water",
+      "jardin": "Garden",
+      "groupe_electrogene": "Generator",
+      "wifi": "Wi-Fi",
+      "climatisation": "Air conditioning",
+      "piscine": "Swimming pool",
+      "securite": "Security"
+    },
+    "job": {
+      "chauffeur": "Driver",
+      "menagere": "Housekeeper",
+      "cuisinier": "Cook",
+      "auxiliaire_de_vie": "Caregiver"
+    },
+    "serviceCategory": {
+      "demenagement": "Moving",
+      "plomberie": "Plumbing",
+      "electricite": "Electrical work",
+      "peinture": "Painting",
+      "menage": "Cleaning",
+      "gardiennage": "Security guarding",
+      "travaux": "Building work",
+      "professionnels_habilites": "Licensed professionals"
+    },
+    "serviceCategoryDesc": {
+      "demenagement": "Handling & transport",
+      "plomberie": "Repairs & installation",
+      "electricite": "Installation & repair",
+      "peinture": "Renovation & finishing",
+      "menage": "Home cleaning",
+      "gardiennage": "Security & surveillance",
+      "travaux": "Masonry & repairs",
+      "professionnels_habilites": "Notaries, surveyors…"
+    }
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "sessionExpired": "Session expired. Reconnecting…",
+    "paymentFailed": "The payment didn't go through. You haven't been charged.",
+    "paymentStart": "Unable to start the payment.",
+    "loadListings": "Unable to load listings.",
+    "status": {
+      "400": "Invalid request.",
+      "401": "Log in to continue.",
+      "403": "Access denied.",
+      "404": "Content not found.",
+      "409": "This action conflicts with another one. Refresh the page.",
+      "413": "File too large.",
+      "422": "Some fields need correcting.",
+      "429": "Too many attempts. Please try again in a moment.",
+      "500": "Server error. Please try again later.",
+      "501": "This feature is coming soon.",
+      "502": "Service temporarily unavailable.",
+      "503": "Service temporarily unavailable."
+    },
+    "code": {
+      "NOT_AVAILABLE": "This feature is coming soon.",
+      "NOT_FOUND": "Content not found.",
+      "VALIDATION_ERROR": "Some fields need correcting.",
+      "RATE_LIMITED": "Too many attempts. Please try again in a moment.",
+      "NOT_IMPLEMENTED": "This feature is coming soon.",
+      "ACCOUNT_DISABLED": "Your account has been restricted. Logging out…",
+      "PLAN_REQUIRED": "A package is required for this action.",
+      "FORBIDDEN": "Access denied.",
+      "FILE_TOO_LARGE": "File too large.",
+      "LIMIT_FILE_SIZE": "File too large.",
+      "UNSUPPORTED_FORMAT": "File format not accepted.",
+      "IMAGE_REJECTED": "Image rejected by moderation.",
+      "SELF_MESSAGE": "You can't message yourself.",
+      "BLOCKED": "This conversation is blocked.",
+      "SHORTLIST_FULL": "Your shortlist is full.",
+      "DRAFT_LIMIT": "You have too many drafts. Delete one to continue.",
+      "PAYMENT_UNAVAILABLE": "Payment is temporarily unavailable.",
+      "NOT_CONFIGURED": "Translation isn't available yet.",
+      "TRANSLATION_QUOTA": "Translation is paused until next month.",
+      "TRANSLATION_FAILED": "Translation is temporarily unavailable."
+    }
+  },
+  "titles": {
+    "home": "LUDRA — Property, staff and services",
+    "subscriptions": "Subscriptions",
+    "candidatePlans": "Candidate plans",
+    "help": "Help & contact",
+    "listing": "Listing",
+    "about": "About",
+    "services": "Other services",
+    "reviews": "Reviews & reputation",
+    "adminReports": "Reviews & reports",
+    "backoffice": "Back office",
+    "certification": "Verification",
+    "favorites": "Favorites",
+    "recruiterPlans": "Recruiter packages",
+    "realEstate": "Real estate",
+    "shortlist": "My shortlist",
+    "myItems": "My listings",
+    "myReviews": "My reviews",
+    "messages": "Messages",
+    "adminListings": "Listing moderation",
+    "account": "My account",
+    "notifications": "Notifications",
+    "notFound": "Page not found",
+    "payments": "Payments",
+    "adminPayments": "Payments (admin)",
+    "settings": "Settings",
+    "adminSettings": "Product settings",
+    "personnel": "Staff placement",
+    "provider": "Service provider",
+    "providers": "Service providers",
+    "proofs": "Proofs",
+    "candidate": "Candidate profile",
+    "publish": "Post a listing",
+    "search": "Search",
+    "receipt": "Payment receipt",
+    "users": "Users",
+    "verifications": "Verifications"
   }
 }

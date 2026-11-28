@@ -1,6 +1,5 @@
 import api from '@/lib/api';
-import { API_MODE, toQuery, withMock } from '@/lib/mock';
-import { searchService } from './search.service';
+import { toQuery, withMock } from '@/lib/mock';
 import { mockFeed, mockSuggestedAccounts } from '@/mocks/feed.mock';
 import { applySaved } from '@/mocks/saved.mock';
 import { isPubliclyVisible } from '@/mocks/account.mock';
@@ -10,16 +9,10 @@ import type { ApiResponse, FeedPage, FeedQuery, Publisher, Universe } from '@/ty
 export const feedService = {
   /** GET /feed?universe=&city=&cursor=&limit= — public (token optionnel pour isFavorite). */
   getFeed(query: FeedQuery = {}) {
-    // Mode mixte, tant que GET /feed n'existe pas : les profils candidats viennent du backend (recherche personnel),
-    // les autres univers restent en démo — un candidat de démo ne renverrait vers aucun profil réel.
-    if (API_MODE === 'mixed' && query.universe === 'personnel') {
-      return searchService.search({ universe: 'personnel', ...(query.city && { city: query.city }), sort: 'recent' }, query.cursor ?? null, query.limit);
-    }
-    const mixedWithoutPersonnel = API_MODE === 'mixed' && !query.universe;
     return withMock(
       () => {
         const page = mockFeed(query);
-        const items = page.items.filter(isPubliclyVisible).filter(isModerationVisible).filter((i) => !mixedWithoutPersonnel || i.universe !== 'personnel');
+        const items = page.items.filter(isPubliclyVisible).filter(isModerationVisible);
         return { ...page, items: items.map(applySaved) };
       },
       async () => {

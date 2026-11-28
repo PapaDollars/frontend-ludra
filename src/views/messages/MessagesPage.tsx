@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { MessageCircle } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/utilis/utils';
 import URL from '@/utilis/url/url_front';
@@ -17,6 +18,7 @@ import { ConversationView } from './components/ConversationView';
  * Desktop : liste + conversation côte à côte. Mobile : liste OU conversation plein écran.
  */
 export default function MessagesPage({ conversationId }: { conversationId?: string }) {
+  const { t } = useTranslation();
   const router = useRouter();
   const searchParams = useSearchParams();
   const { ready } = useRequireAuth();
@@ -32,12 +34,12 @@ export default function MessagesPage({ conversationId }: { conversationId?: stri
     let cancelled = false;
     messagingService.open({ recipientId: to, itemId: item })
       .then((c) => { if (!cancelled) router.replace(URL.v2.conversation(c.id)); })
-      .catch((e) => { if (!cancelled) setOpenError(e instanceof Error ? e.message : "Impossible d'ouvrir la conversation."); });
+      .catch((e) => { if (!cancelled) setOpenError(e instanceof Error ? e.message : t('messages.errors.open')); });
     return () => { cancelled = true; };
   }, [ready, to, item, router]);
 
   if (!ready || (to && !openError)) {
-    return <div className="flex h-[60vh] items-center justify-center text-sm text-slate-400">Chargement…</div>;
+    return <div className="flex h-[60vh] items-center justify-center text-sm text-slate-400">{t('shell.bell.loading')}</div>;
   }
 
   return (
@@ -60,14 +62,14 @@ export default function MessagesPage({ conversationId }: { conversationId?: stri
             onRetry={refresh}
           />
         </aside>
-        <section className={cn('flex-1 min-w-0 flex-col', conversationId ? 'flex' : 'hidden md:flex')} aria-label="Conversation">
+        <section className={cn('flex-1 min-w-0 flex-col', conversationId ? 'flex' : 'hidden md:flex')} aria-label={t('messages.conversation')}>
           {conversationId ? (
             <ConversationView key={conversationId} id={conversationId} onActivity={patch} />
           ) : (
             <div className="flex-1 flex flex-col items-center justify-center gap-2 text-center p-8 bg-surface">
               <MessageCircle className="w-10 h-10 text-brand-200" />
-              <p className="font-semibold text-navy">Sélectionnez une conversation</p>
-              <p className="text-sm text-slate-500 max-w-xs">Échangez gratuitement avec les publieurs. Aucune coordonnée n&apos;est partagée automatiquement.</p>
+              <p className="font-semibold text-navy">{t('messages.select')}</p>
+              <p className="text-sm text-slate-500 max-w-xs">{t('messages.selectHint')}</p>
             </div>
           )}
         </section>

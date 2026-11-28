@@ -1,0 +1,43 @@
+{
+  "errors": { "alert": "Unable to update the alert", "remove": "Unable to delete the search" },
+  "toast": { "optionsFailed": "Filters are unavailable right now", "saved": "Search saved", "savedWithAlert": "Search saved — alert on" },
+  "panel": { "immobilier": "Find a property", "personnel": "Find a candidate", "services": "Find a service provider" },
+  "showResults": "Show results",
+  "show": {
+    "immobilier_one": "Show {{n}} listing", "immobilier_other": "Show {{n}} listings",
+    "personnel_one": "Show {{n}} profile", "personnel_other": "Show {{n}} profiles",
+    "services_one": "Show {{n}} provider", "services_other": "Show {{n}} providers"
+  },
+  "results_one": "{{n}} result", "results_other": "{{n}} results",
+  "searching": "Searching…",
+  "reset": "Reset",
+  "universes": "Search categories",
+  "panelHint": "Quick filters, instant results, searches you can save.",
+  "filters": "Filters",
+  "sortBy": "Sort by",
+  "sort": { "pertinence": "Relevance", "recent": "Newest", "prix_asc": "Price: low to high", "prix_desc": "Price: high to low" },
+  "save": "Save",
+  "saveSearch": "Save search",
+  "resultsLabel": "Search results",
+  "empty": "No listings match these criteria. Widen the area or budget, or save the search to get alerts.",
+  "box": { "label": "Search", "placeholder": "City, area, property, job, service…", "clear": "Clear search" },
+  "f": {
+    "city": "City", "allCities": "All cities", "district": "Area", "allDistricts": "All areas", "cityFirst": "Choose a city first",
+    "transaction": "Transaction", "rentOrSale": "Rent or sale", "propertyKind": "Property type", "allKinds": "All types",
+    "budget": "Budget (FCFA)", "budgetMin": "Minimum budget", "budgetMax": "Maximum budget", "min": "Min", "max": "Max",
+    "surface": "Minimum size (m²)", "surfaceExample": "e.g. 80", "bedrooms": "Bedrooms", "options": "Features", "availableNow": "Available now",
+    "job": "Job", "allJobs": "All jobs", "availability": "Availability", "any": "Any",
+    "avail": { "immediate": "Immediate", "sous_15_jours": "Within 15 days" },
+    "experience": "Minimum experience", "years_one": "{{count}} yr", "years_other": "{{count}} yrs", "trainedOnly": "Trained only",
+    "category": "Category", "allCategories": "All categories", "account": "Account", "verifiedOnly": "Verified only"
+  },
+  "saved": {
+    "title": "My searches", "newResults_one": "{{count}} new listing", "newResults_other": "{{count}} new listings",
+    "alertOff": "Turn off alert for “{{name}}”", "alertOn": "Turn on alert for “{{name}}”", "remove": "Delete “{{name}}”"
+  },
+  "saveDialog": {
+    "nameRequired": "Give this search a name.", "failed": "Saving failed",
+    "description": "Find it in “My searches” and get alerts for new listings.", "name": "Name",
+    "alert": "Alert me about new matching listings"
+  }
+}

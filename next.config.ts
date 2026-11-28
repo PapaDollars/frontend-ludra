@@ -28,7 +28,8 @@ const LEGACY_REDIRECTS = [
 ];
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Dossier de compilation séparé pour un second serveur de test (ex. NEXT_DIST_DIR=.next-e2e) : ne touche pas au `.next` de `npm run dev`.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   eslint: {
     // Les erreurs ESLint n'empêcheront plus le build de production
     ignoreDuringBuilds: true,

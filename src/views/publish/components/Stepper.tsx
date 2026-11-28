@@ -1,7 +1,10 @@
+'use client';
+
 import { Check } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/utilis/utils';
 
-export const STEPS = ['Type', 'Profil', 'Détails', 'Médias', 'Validation'] as const;
+export const STEPS = ['type', 'profile', 'details', 'media', 'review'] as const;
 
 interface StepperProps {
   current: number;
@@ -11,11 +14,12 @@ interface StepperProps {
 }
 
 export function Stepper({ current, reached, onGo }: StepperProps) {
+  const { t } = useTranslation();
   return (
-    <nav aria-label="Étapes de publication">
+    <nav aria-label={t('publish.stepper.label')}>
       {/* Mobile : compact */}
       <div className="md:hidden flex items-center justify-between">
-        <p className="text-xs font-medium text-slate-500">Étape {current + 1}/{STEPS.length} · <span className="text-navy">{STEPS[current]}</span></p>
+        <p className="text-xs font-medium text-slate-500">{t('publish.stepper.step', { n: current + 1, total: STEPS.length })} · <span className="text-navy">{t(`publish.stepper.${STEPS[current]}`)}</span></p>
         <div className="flex gap-1" aria-hidden="true">
           {STEPS.map((s, i) => (
             <span key={s} className={cn('h-1.5 rounded-full', i === current ? 'w-5 bg-brand' : i < current ? 'w-1.5 bg-brand' : 'w-1.5 bg-slate-200')} />
@@ -25,12 +29,12 @@ export function Stepper({ current, reached, onGo }: StepperProps) {
 
       {/* Desktop : étapes reliées */}
       <ol className="hidden md:flex items-start">
-        {STEPS.map((label, i) => {
+        {STEPS.map((step, i) => {
           const done = i < current;
           const active = i === current;
           const clickable = i <= reached && i !== current;
           return (
-            <li key={label} className="flex-1 flex flex-col items-center relative">
+            <li key={step} className="flex-1 flex flex-col items-center relative">
               {i > 0 && <span className={cn('absolute top-3.5 right-1/2 w-full h-0.5 -z-0', i <= current ? 'bg-brand' : 'bg-slate-200')} aria-hidden="true" />}
               <button
                 type="button"
@@ -45,7 +49,7 @@ export function Stepper({ current, reached, onGo }: StepperProps) {
               >
                 {done ? <Check className="w-3.5 h-3.5" /> : i + 1}
               </button>
-              <span className={cn('mt-1.5 text-[11px]', active ? 'font-semibold text-brand' : 'text-slate-500')}>{label}</span>
+              <span className={cn('mt-1.5 text-[11px]', active ? 'font-semibold text-brand' : 'text-slate-500')}>{t(`publish.stepper.${step}`)}</span>
             </li>
           );
         })}

@@ -1,0 +1,132 @@
+{
+  "unavailable": "Plans unavailable.",
+  "activeUntil": "<b>{{plan}}</b> plan active until {{date}}.",
+  "card": {
+    "label": "{{name}} plan",
+    "recommended": "Recommended",
+    "current": "Current plan",
+    "validDays_one": "Valid for {{count}} day",
+    "validDays_other": "Valid for {{count}} days",
+    "choose": "Choose",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days"
+  },
+  "checkout": {
+    "subscription": "{{name}} subscription",
+    "plan": "{{name}} plan",
+    "description": "Mobile Money payment. Activated as soon as the operator confirms.",
+    "oneMonth": "1 month",
+    "replaces": "Replaces your {{plan}} plan once activated.",
+    "activated": "{{name}} activated",
+    "thanks_one": "Thank you! Benefits active for {{count}} day ({{price}}).",
+    "thanks_other": "Thank you! Benefits active for {{count}} days ({{price}})."
+  },
+  "candidate": {
+    "paidExtra": "Your profile moves up in results. Your skills stay the same.",
+    "keepCurrent": "Your current plan stays active until it expires, then your profile goes back to Free.",
+    "alreadyFree": "You're already on the Free plan.",
+    "createFirst": "First create your candidate profile (free).",
+    "title": "Candidate plans",
+    "intro": "Creating an account is free. Plans increase visibility and targeting.",
+    "noProfile": "You don't have a candidate profile yet.",
+    "createFree": "Create my free profile",
+    "noGuarantee": "Salary is never guaranteed.",
+    "noGuaranteeText": "Ranges help target offers; they don't promise any pay.",
+    "ranking": "Paying changes your ranking, not your skills or badges (“Trained” and “Identity verified” are based on proof).",
+    "visible": "Plan and expiry date are shown in My account."
+  },
+  "recruiter": {
+    "search": "Search profiles",
+    "title": "Packages for recruiters / employers",
+    "intro": "Tiered access to profiles, advanced filters and shortlisting.",
+    "active": "<b>{{plan}}</b> package active until {{date}}. Access ends when it expires.",
+    "sortNote": "You can always sort by <b>relevance only</b>, regardless of candidates' plans.",
+    "history": "Subscription history and invoices:",
+    "historyLink": "My account › Payments"
+  },
+  "owner": {
+    "finishCertif": "Remember to <a>complete your verification</a> to show the badge.",
+    "intro": "Monthly verification + visibility benefits.",
+    "kyc": "Verification: <b>{{status}}</b>. The badge appears once your identity is verified.",
+    "completeCertif": "Complete my verification",
+    "note": "A paid plan increases visibility but never replaces relevance: an irrelevant listing doesn't jump ahead. Any paid promotion is labelled “Sponsored”. Prices and benefits are set by LUDRA and may change."
+  },
+  "data": {
+    "cand_gratuit": {
+      "name": "Free",
+      "features": [
+        "Free profile",
+        "Organic visibility",
+        "In-app messaging"
+      ]
+    },
+    "oa_verifie": {
+      "name": "Verified",
+      "features": [
+        "Verified identity badge",
+        "Reassuring public profile",
+        "Messaging & reviews"
+      ]
+    },
+    "oa_pro": {
+      "name": "Pro",
+      "features": [
+        "Everything in Verified",
+        "Regular promotion",
+        "Advanced statistics",
+        "Priority in results"
+      ]
+    },
+    "oa_premium": {
+      "name": "Premium",
+      "features": [
+        "Everything in Pro",
+        "More sponsored boosts",
+        "Priority support",
+        "Performance report + reporting"
+      ]
+    },
+    "cand_standard": {
+      "name": "Standard",
+      "features": [
+        "Moderate priority",
+        "Targets jobs ~50–80k",
+        "Standard badge"
+      ]
+    },
+    "cand_premium": {
+      "name": "Premium",
+      "features": [
+        "Highest priority",
+        "Targets jobs ~100–200k+",
+        "Premium badge + stats"
+      ]
+    },
+    "rec_essentiel": {
+      "name": "Essential",
+      "features": [
+        "Access to the best profiles",
+        "Advanced filters",
+        "Candidate shortlist"
+      ]
+    },
+    "rec_forme": {
+      "name": "Trained",
+      "features": [
+        "Everything in Essential",
+        "Priority to trained profiles",
+        "Verified training badges",
+        "Shortlist export"
+      ]
+    },
+    "rec_premium": {
+      "name": "Premium",
+      "features": [
+        "Everything in Trained",
+        "Assisted shortlisting",
+        "Premium profiles first",
+        "Priority support"
+      ]
+    }
+  }
+}

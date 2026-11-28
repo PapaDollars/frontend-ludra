@@ -1,0 +1,7 @@
+{
+  "toast": { "saved": "Ajouté aux favoris", "unsaved": "Retiré des favoris", "favoritesSoon": "Les favoris arrivent bientôt.", "saveFailed": "Impossible d'enregistrer pour le moment", "linkCopied": "Lien copié" },
+  "card": { "save": "Enregistrer", "saved": "Enregistré", "message": "Message", "tip": "Conseil : visitez le bien avant tout paiement." },
+  "list": { "label": "Offres", "empty": "Aucune offre pour le moment dans cette rubrique.", "end": "Vous avez tout vu 👋" },
+  "safety": { "title": "Sécurité avant tout", "visit": "Visitez le bien avant paiement", "identity": "Vérifiez l'identité du publieur", "land": "Terrain : vérifiez le titre foncier" },
+  "verifiedAccounts": "Comptes vérifiés"
+}

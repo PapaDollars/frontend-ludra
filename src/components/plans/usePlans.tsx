@@ -2,6 +2,7 @@
 
 import { ReactNode, useCallback, useEffect, useState } from 'react';
 import { formatAmount } from '@/utilis/format';
+import { tr, planLabel } from '@/language/i18n';
 import { useMobileMoneyPayment } from '@/hooks/useMobileMoneyPayment';
 import { subscriptionService } from '@/services/subscription.service';
 import type { MobileMoneyInput, Plan, PlanAudience, Subscription } from '@/types';
@@ -37,7 +38,7 @@ export function usePlans(audience: PlanAudience, { enabled, defaultPhone, onActi
     if (!enabled) return;
     subscriptionService.plans(audience)
       .then((p) => setPlans([...p].sort((a, b) => a.rank - b.rank)))
-      .catch((e) => setError(e instanceof Error ? e.message : 'Plans indisponibles.'));
+      .catch((e) => setError(e instanceof Error ? e.message : tr('plans.unavailable')));
     refresh().catch(() => undefined);
   }, [enabled, audience, refresh]);
 
@@ -60,17 +61,17 @@ export function usePlans(audience: PlanAudience, { enabled, defaultPhone, onActi
       open
       onOpenChange={(o) => { if (!o) setSelected(null); }}
       payment={payment}
-      title={`${selected.period === 'month' ? 'Abonnement' : 'Plan'} ${selected.name}`}
-      description="Paiement par Mobile Money. Activation dès confirmation de l'opérateur."
-      itemLabel={`${selected.name} · ${selected.period === 'month' ? '1 mois' : `${selected.durationDays} jours`}`}
+      title={tr(selected.period === 'month' ? 'plans.checkout.subscription' : 'plans.checkout.plan', { name: planLabel(selected.name, selected.code) })}
+      description={tr('plans.checkout.description')}
+      itemLabel={`${planLabel(selected.name, selected.code)} · ${selected.period === 'month' ? tr('plans.checkout.oneMonth') : tr('plans.card.days', { count: selected.durationDays })}`}
       amount={selected.price}
-      amountSuffix={selected.period === 'month' ? ' / mois' : ''}
+      amountSuffix={selected.period === 'month' ? ` / ${tr('common.unit.month')}` : ''}
       defaultPhone={defaultPhone}
-      footnote={footnote?.(selected, current) ?? (current && current.planCode !== selected.code ? `Remplace votre plan ${current.planName} dès l'activation.` : undefined)}
-      paidTitle={`${selected.name} activé`}
+      footnote={footnote?.(selected, current) ?? (current && current.planCode !== selected.code ? tr('plans.checkout.replaces', { plan: planLabel(current.planName, current.planCode) }) : undefined)}
+      paidTitle={tr('plans.checkout.activated', { name: planLabel(selected.name, selected.code) })}
       paidContent={(
         <div className="text-center text-sm text-slate-600">
-          <p>Merci ! Avantages actifs pour {selected.durationDays} jours ({formatAmount(selected.price)}).</p>
+          <p>{tr('plans.checkout.thanks', { count: selected.durationDays, price: formatAmount(selected.price) })}</p>
           {paidExtra?.(selected)}
         </div>
       )}

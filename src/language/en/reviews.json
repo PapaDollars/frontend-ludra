@@ -1,0 +1,21 @@
+{
+  "toGive": "To give", "received": "Received", "nonePending": "No pending reviews. You can rate a publisher after a conversation, a direct contact or a viewing.",
+  "kind": { "conversation": "Conversation", "contact_unlock": "Direct contact", "visit": "Viewing" },
+  "after": { "conversation": "After a conversation", "contact_unlock": "After direct contact", "visit": "After a viewing" },
+  "noListing": "No listing", "rate": "Rate", "noneReceived": "You haven't received any reviews yet.", "loadFailed": "Unable to load reviews.",
+  "replyPublished": "Reply published", "filterByRating": "Filter by rating", "more": "See more reviews", "reportThanks": "Thank you, the review will be checked by moderators",
+  "updated": "Review updated", "title": "Reviews & reputation", "noneForRating": "No reviews with this rating.",
+  "policy": "Reviews are published after a verifiable interaction (conversation, direct contact or viewing). One review per interaction; only moderators can delete one.",
+  "sending": "Sending…", "distribution": "Rating breakdown", "countAtStars_one": "{{count}} review with {{n}} stars", "countAtStars_other": "{{count}} reviews with {{n}} stars",
+  "yourRating": "Your rating", "stars": { "1": "Very disappointing", "2": "Disappointing", "3": "OK", "4": "Very good", "5": "Excellent" },
+  "card": {
+    "writeReply": "Write your reply.", "by": "Review by {{name}}", "yours": "(your review)", "outOf5": "{{n}} out of 5", "edited": "edited", "edit": "Edit my review",
+    "report": "Report {{name}}'s review", "replyFrom": "Reply from {{name}}", "replyPublicly": "Reply publicly", "replyLabel": "Your reply (public, one time only)", "publishReply": "Publish reply"
+  },
+  "dialog": {
+    "ratingRequired": "Choose a rating from 1 to 5.", "title": "Rate your experience", "description": "Reviews are allowed after a verifiable interaction", "update": "Update my review",
+    "publish": "Publish my review", "interaction": "Interaction rated", "comment": "Your comment (optional)", "commentHint": "Stay factual and polite. Abusive reviews are removed by moderators.",
+    "commentPlaceholder": "On time, well-organised viewing and clear information.", "masked": "Phone numbers, emails and links will be hidden.",
+    "editNote": "One review per interaction: you're editing your existing review. Only moderators can delete a review."
+  }
+}

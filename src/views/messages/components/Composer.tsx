@@ -2,6 +2,7 @@
 
 import { ChangeEvent, FormEvent, KeyboardEvent, useEffect, useRef, useState } from 'react';
 import { ImagePlus, Send, ShieldAlert, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import {
   IMAGE_TYPES, MESSAGE_MAX_LENGTH, detectContactInfo, hasContactInfo, validateImage,
@@ -14,6 +15,7 @@ interface ComposerProps {
 
 /** Zone de saisie : texte + image contrôlée ; avertit avant d'envoyer des coordonnées. */
 export function Composer({ onSend }: ComposerProps) {
+  const { t } = useTranslation();
   const [text, setText] = useState('');
   const [image, setImage] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
@@ -44,12 +46,12 @@ export function Composer({ onSend }: ComposerProps) {
   const submit = async (e?: FormEvent) => {
     e?.preventDefault();
     if (!canSend) return;
-    const t = text.trim();
+    const body = text.trim();
     const img = image ?? undefined;
     setText('');
     setImage(null);
     setError(null);
-    const err = await onSend(t, img);
+    const err = await onSend(body, img);
     if (err) setError(err);
     textarea.current?.focus();
   };
@@ -78,14 +80,14 @@ export function Composer({ onSend }: ComposerProps) {
         <p className="mb-2 flex items-start gap-1.5 rounded-lg bg-caution-50 px-3 py-2 text-xs text-amber-900">
           <ShieldAlert className="w-3.5 h-3.5 shrink-0 mt-0.5" />
           {found.link
-            ? 'Les liens sont retirés automatiquement pour votre sécurité.'
-            : 'Les numéros et e-mails sont masqués dans la messagerie. Utilisez le contact direct sécurisé de l’annonce.'}
+            ? t('messages.composer.linkWarning')
+            : t('messages.composer.contactWarning')}
         </p>
       )}
       {preview && (
         <div className="relative mb-2 inline-block">
-          <img src={preview} alt="Image à envoyer" className="h-20 rounded-lg object-cover" />
-          <button type="button" onClick={() => setImage(null)} aria-label="Retirer l'image" className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-navy text-white flex items-center justify-center">
+          <img src={preview} alt={t('messages.composer.imagePreview')} className="h-20 rounded-lg object-cover" />
+          <button type="button" onClick={() => setImage(null)} aria-label={t('messages.composer.removeImage')} className="absolute -top-2 -right-2 w-6 h-6 rounded-full bg-navy text-white flex items-center justify-center">
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -96,14 +98,14 @@ export function Composer({ onSend }: ComposerProps) {
         <button
           type="button"
           onClick={() => fileInput.current?.click()}
-          aria-label="Joindre une image"
+          aria-label={t('messages.composer.attach')}
           className="w-10 h-10 shrink-0 flex items-center justify-center rounded-full text-slate-500 hover:bg-surface"
         >
           <ImagePlus className="w-5 h-5" />
         </button>
         <input ref={fileInput} type="file" accept={IMAGE_TYPES.join(',')} onChange={onPick} className="hidden" />
         <label className="flex-1">
-          <span className="sr-only">Écrire un message</span>
+          <span className="sr-only">{t('messages.composer.write')}</span>
           <textarea
             ref={textarea}
             rows={1}
@@ -111,7 +113,7 @@ export function Composer({ onSend }: ComposerProps) {
             maxLength={MESSAGE_MAX_LENGTH}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={onKeyDown}
-            placeholder="Écrire un message…"
+            placeholder={t('messages.composer.placeholder')}
             className="w-full resize-none rounded-2xl border border-slate-200 bg-surface px-4 py-2.5 text-sm text-navy outline-none focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand-100"
           />
         </label>
@@ -121,8 +123,8 @@ export function Composer({ onSend }: ComposerProps) {
           className="h-10 shrink-0 inline-flex items-center gap-1.5 rounded-full bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-40"
         >
           <Send className="w-4 h-4" />
-          <span className="hidden md:inline">Envoyer</span>
-          <span className="sr-only md:hidden">Envoyer</span>
+          <span className="hidden md:inline">{t('messages.composer.send')}</span>
+          <span className="sr-only md:hidden">{t('messages.composer.send')}</span>
         </button>
       </div>
     </form>

@@ -1,0 +1,50 @@
+{
+  "about": {
+    "kicker": "ABOUT", "title": "LUDRA, trust comes first",
+    "intro": "A social platform to find a home, household staff or a service provider in Cameroon — as simple as a news feed, as safe as an agency.",
+    "universesTitle": "Three categories, one approach",
+    "universes": {
+      "realEstate": { "title": "Real estate", "text": "Homes, land and commercial spaces for rent or sale, posted by owners and agents." },
+      "staff": { "title": "Staff placement", "text": "Drivers, housekeepers, cooks, caregivers: verified profiles for families and businesses." },
+      "services": { "title": "Other services", "text": "Moving, plumbing, electrical work, building work… and a directory of licensed professionals." }
+    },
+    "trustTitle": "Our safety commitments",
+    "trust": {
+      "verified": { "title": "Verified accounts", "text": "ID and supporting documents checked by our team. The public only sees the badge, never the documents." },
+      "messaging": { "title": "Free messaging", "text": "Chat without sharing your contact details: numbers and links are hidden automatically." },
+      "contact": { "title": "Secure direct contact", "text": "The phone number is only revealed after a Mobile Money micro-payment confirmed by the operator." },
+      "ranking": { "title": "Transparent ranking", "text": "Relevance comes first. Paid promotion is always labelled “Sponsored”." }
+    },
+    "rolesTitle": "Who is it for?",
+    "roles": {
+      "visitors": { "title": "Visitors", "text": "Browse listings freely, without an account." },
+      "clients": { "title": "Clients", "text": "Save favorites, message publishers and leave reviews." },
+      "owners": { "title": "Owners & agents", "text": "Post several properties and places, get verified, choose a visibility plan." },
+      "candidates": { "title": "Candidates", "text": "Create a free professional profile and can promote it." },
+      "recruiters": { "title": "Recruiters", "text": "Find the best profiles, filter and contact candidates." },
+      "providers": { "title": "Service providers", "text": "Showcase their services and receive quote requests." }
+    },
+    "reminderTitle": "Reminder:",
+    "reminder": "always visit a property before paying and never pay a “viewing fee”. For land, have the land title checked by a notary. LUDRA connects people and does not guarantee transactions between users.",
+    "discover": "Browse listings"
+  },
+  "notFound": { "title": "Page not found", "text": "The link may be old or the listing has been removed." },
+  "notifications": { "older": "Older", "hint": "Choose what you receive in My account › Settings › Notifications." },
+  "help": {
+    "subjectRequired": "Choose a subject.", "messageMin": "At least 20 characters.", "sendFailed": "Unable to send right now.",
+    "scam": "Scam or advance payment request? Use the <b>“Report”</b> button on the listing, profile or conversation: it's the fastest way.",
+    "faqTitle": "Frequently asked questions",
+    "faq": {
+      "messagingPaid": { "q": "Is messaging paid?", "a": "No. Messaging a publisher is free. Only showing a listing's phone / WhatsApp number is paid (Mobile Money micro-payment)." },
+      "paidNoNumber": { "q": "I paid but the number isn't showing", "a": "The number appears as soon as the operator confirms the payment. If you approved it on your phone, wait a few minutes then reopen the listing: you'll never be charged twice. Otherwise, contact us with your receipt reference (My account › Payments)." },
+      "messagingFree": { "q": "Is messaging paid?", "a": "No. Messaging a publisher or a candidate is free." },
+      "badge": { "q": "How do I get the “Verified” badge?", "a": "In My account › Verification, upload your ID and the requested documents. Your documents stay private; only the badge is public." },
+      "advance": { "q": "A publisher is asking for an advance before the viewing", "a": "Don't pay. Report the listing or the account (“Report” button): our moderation team acts quickly." },
+      "salary": { "q": "Is a candidate's displayed salary guaranteed?", "a": "No. It's the candidate's expectation, used for matching. LUDRA does not guarantee any salary." },
+      "deleteAccount": { "q": "How do I delete my account?", "a": "My account › Settings › My data. You can cancel the request until it has been processed." }
+    },
+    "contactTitle": "Contact support", "sent": "Message sent", "sentText": "We reply by email, usually within 24 business hours.",
+    "subject": "Subject", "subjects": { "info": "Information request", "annonce": "Problem with a listing", "paiement": "Payment / receipt", "compte": "My account / verification", "probleme": "Report a technical problem", "autre": "Other" },
+    "message": "Message", "paymentHint": "For a payment, include the receipt reference.", "reachUs": "Reach us", "hours": "Mon – Sat, 8 am – 6 pm", "location": "Douala, Cameroon"
+  }
+}

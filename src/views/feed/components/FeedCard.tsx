@@ -1,31 +1,23 @@
 'use client';
 
 import { memo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Link from 'next/link';
 import { Briefcase, Building2, Heart, Lightbulb, MessageCircle, Share2, Wrench } from 'lucide-react';
 
 import { cn } from '@/utilis/utils';
 import URL from '@/utilis/url/url_front';
+import { PAYMENTS_ENABLED } from '@/lib/features';
 import { formatAmount, formatPrice, timeAgo } from '@/utilis/format';
 import type { CandidateFeedItem, FeedItem, ListingFeedItem, PublisherKind, ServiceFeedItem } from '@/types';
 import { UserAvatar } from '@/components/ui/UserAvatar';
+import { useTranslatedText } from '@/components/ui/TranslatedText';
+import { refLabel, tr } from '@/language/i18n';
 import { Pill } from '@/components/ui/Pill';
 
-export const KIND_LABEL: Record<PublisherKind, [string, string]> = {
-  // [non vérifié, vérifié]
-  owner: ['Propriétaire', 'Propriétaire vérifié(e)'],
-  agent: ['Agent immobilier', 'Agent vérifié'],
-  candidate: ['Candidat', 'Candidat vérifié'],
-  recruiter: ['Recruteur', 'Recruteur vérifié'],
-  provider: ['Prestataire', 'Prestataire vérifié'],
-  user: ['Membre', 'Membre vérifié'],
-};
-
-const AVAILABILITY: Record<CandidateFeedItem['availability'], string> = {
-  immediate: 'Disponible immédiatement',
-  sous_15_jours: 'Disponible sous 15 jours',
-  a_convenir: 'Disponibilité à convenir',
-};
+/** Libellé du type de publieur (« Propriétaire », « Agent vérifié »…), dans la langue de l'interface. */
+export const publisherKindLabel = (kind: PublisherKind, verified: boolean) =>
+  tr(`common.publisherKind.${kind}${verified ? 'Verified' : ''}`);
 
 const PLAN_TONE = { premium: 'perso', standard: 'brand', gratuit: 'neutral-soft' } as const;
 
@@ -61,11 +53,12 @@ function CardMedia({ item, href }: { item: FeedItem; href: string }) {
 }
 
 function ListingBody({ item }: { item: ListingFeedItem }) {
+  const { t } = useTranslation();
   const attrs = [
-    item.bedrooms !== undefined && `${item.bedrooms} chambre${item.bedrooms > 1 ? 's' : ''}`,
-    item.bathrooms !== undefined && `${item.bathrooms} douche${item.bathrooms > 1 ? 's' : ''}`,
+    item.bedrooms !== undefined && t('common.attr.bedrooms', { count: item.bedrooms }),
+    item.bathrooms !== undefined && t('common.attr.bathrooms', { count: item.bathrooms }),
     item.surface !== undefined && `${item.surface} m²`,
-    ...item.amenities,
+    ...item.amenities.map((a) => refLabel('amenity', a)),
   ].filter(Boolean) as string[];
 
   return (
@@ -77,27 +70,30 @@ function ListingBody({ item }: { item: ListingFeedItem }) {
 }
 
 function CandidateBody({ item }: { item: CandidateFeedItem }) {
+  const { t } = useTranslation();
   return (
     <>
       <p className="text-sm text-slate-600">
-        {item.job} · {item.experienceYears} an{item.experienceYears > 1 ? 's' : ''} d&apos;expérience · {AVAILABILITY[item.availability]}
+        {refLabel('job', item.job)} · {t('common.attr.experience', { count: item.experienceYears })} · {t(`common.availability.${item.availability}`)}
       </p>
       <div className="flex flex-wrap gap-1.5 pt-1">
-        {item.plan !== 'gratuit' && <Pill tone={PLAN_TONE[item.plan]}>{item.plan}</Pill>}
-        {item.trained && <Pill tone="trust-soft">Formé</Pill>}
+        {item.plan !== 'gratuit' && <Pill tone={PLAN_TONE[item.plan]}>{t(`common.plan.${item.plan}`)}</Pill>}
+        {item.trained && <Pill tone="trust-soft">{t('common.trained')}</Pill>}
       </div>
     </>
   );
 }
 
 function ServiceBody({ item }: { item: ServiceFeedItem }) {
+  const { t } = useTranslation();
+  const summary = useTranslatedText(item.summary);
   return (
     <>
-      <p className="text-sm text-slate-600">{item.summary}</p>
+      <p className="text-sm text-slate-600">{summary.text}</p>
       <div className="flex flex-wrap items-center gap-2 pt-1">
-        <Pill tone="service-soft">{item.categoryLabel}</Pill>
-        {item.regulated && <Pill tone="neutral-soft">Professionnel habilité</Pill>}
-        {item.priceFrom !== undefined && <span className="text-sm font-semibold text-navy">À partir de {formatAmount(item.priceFrom)}</span>}
+        <Pill tone="service-soft">{refLabel('serviceCategory', item.categoryLabel)}</Pill>
+        {item.regulated && <Pill tone="neutral-soft">{t('common.regulatedPro')}</Pill>}
+        {item.priceFrom !== undefined && <span className="text-sm font-semibold text-navy">{t('common.priceFrom', { price: formatAmount(item.priceFrom) })}</span>}
       </div>
     </>
   );
@@ -134,6 +130,8 @@ interface FeedCardProps {
  * Même carte et mêmes actions essentielles sur desktop et mobile.
  */
 export const FeedCard = memo(({ item, onToggleSave, onShare }: FeedCardProps) => {
+  const { t } = useTranslation();
+  const title = useTranslatedText(item.title);
   const href = itemHref(item);
   const { publisher } = item;
   const place = [item.district, item.city].filter(Boolean).join(', ');
@@ -147,15 +145,15 @@ export const FeedCard = memo(({ item, onToggleSave, onShare }: FeedCardProps) =>
         <UserAvatar name={publisher.name} src={publisher.avatar} />
         <div className="min-w-0 flex-1">
           <p className="text-sm font-semibold text-navy truncate">
-            {publisher.name} <span className="font-normal text-slate-500">· {KIND_LABEL[publisher.kind][publisher.verified ? 1 : 0]}</span>
+            {publisher.name} <span className="font-normal text-slate-500">· {publisherKindLabel(publisher.kind, publisher.verified)}</span>
           </p>
           <p className="text-xs text-slate-500 truncate">
             {place} · <time dateTime={item.createdAt}>{timeAgo(item.createdAt)}</time>
           </p>
         </div>
         <div className="flex flex-col items-end gap-1">
-          {publisher.verified && <Pill tone="trust">Vérifié</Pill>}
-          {item.sponsored && <span className="text-[11px] text-slate-400">Sponsorisé</span>}
+          {publisher.verified && <Pill tone="trust">{t('common.verified')}</Pill>}
+          {item.sponsored && <span className="text-[11px] text-slate-400">{t('common.sponsored')}</span>}
         </div>
       </header>
 
@@ -163,7 +161,7 @@ export const FeedCard = memo(({ item, onToggleSave, onShare }: FeedCardProps) =>
 
       <div className="p-4 space-y-1">
         <h3 className="font-semibold text-navy leading-snug">
-          <Link href={href} className="hover:underline">{item.title}</Link>
+          <Link href={href} className="hover:underline">{title.text}</Link>
         </h3>
         {item.universe === 'immobilier' && <ListingBody item={item} />}
         {item.universe === 'personnel' && <CandidateBody item={item} />}
@@ -173,16 +171,16 @@ export const FeedCard = memo(({ item, onToggleSave, onShare }: FeedCardProps) =>
       {/* Actions */}
       <footer className="px-2 pb-2 md:px-4 md:pb-3">
         <div className="flex items-center gap-1 md:gap-2 border-t border-slate-100 pt-2">
-          <ActionButton icon={Heart} label={item.isFavorite ? 'Enregistré' : 'Enregistrer'} active={item.isFavorite} onClick={() => onToggleSave(item)} />
-          <ActionButton icon={Share2} label="Partager" onClick={() => onShare(item)} className="hidden sm:inline-flex" />
+          <ActionButton icon={Heart} label={item.isFavorite ? t('feed.card.saved') : t('feed.card.save')} active={item.isFavorite} onClick={() => onToggleSave(item)} />
+          <ActionButton icon={Share2} label={t('common.share')} onClick={() => onShare(item)} className="hidden sm:inline-flex" />
           <div className="flex-1 flex justify-end gap-2">
             <Link
               href={`${URL.v2.messages}?to=${publisher.id}&item=${item.id}`}
               className="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg border border-brand text-brand text-sm font-semibold hover:bg-brand-50"
             >
-              <MessageCircle className="w-4 h-4" /> Message
+              <MessageCircle className="w-4 h-4" /> {t('feed.card.message')}
             </Link>
-            {isListing && (
+            {isListing && PAYMENTS_ENABLED && (
               // Contact direct payant (M04) : le numéro n'est jamais dans le feed.
               <Link
                 href={`${href}?contact=1`}
@@ -195,7 +193,7 @@ export const FeedCard = memo(({ item, onToggleSave, onShare }: FeedCardProps) =>
         </div>
         {isListing && (
           <p className="md:hidden mt-2 flex items-center gap-1.5 rounded-lg bg-caution-50 px-3 py-2 text-xs text-caution">
-            <Lightbulb className="w-3.5 h-3.5 shrink-0" /> Conseil : visitez le bien avant tout paiement.
+            <Lightbulb className="w-3.5 h-3.5 shrink-0" /> {t('feed.card.tip')}
           </p>
         )}
       </footer>

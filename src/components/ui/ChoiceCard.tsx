@@ -11,18 +11,21 @@ interface ChoiceCardProps {
   icon?: ReactNode;
   name: string;
   value: string;
+  /** Choix indisponible (affiché grisé, non sélectionnable). */
+  disabled?: boolean;
 }
 
 /** Carte de choix unique (radio accessible). */
-export function ChoiceCard({ selected, onSelect, title, description, badge, icon, name, value }: ChoiceCardProps) {
+export function ChoiceCard({ selected, onSelect, title, description, badge, icon, name, value, disabled }: ChoiceCardProps) {
   return (
     <label
       className={cn(
-        'relative flex cursor-pointer flex-col gap-2 rounded-xl border p-4 transition',
-        selected ? 'border-brand bg-brand-50/50 ring-2 ring-brand-100' : 'border-slate-200 bg-white hover:border-slate-300',
+        'relative flex flex-col gap-2 rounded-xl border p-4 transition',
+        disabled ? 'cursor-not-allowed border-slate-200 bg-slate-50 opacity-60'
+          : selected ? 'cursor-pointer border-brand bg-brand-50/50 ring-2 ring-brand-100' : 'cursor-pointer border-slate-200 bg-white hover:border-slate-300',
       )}
     >
-      <input type="radio" name={name} value={value} checked={selected} onChange={onSelect} className="sr-only" />
+      <input type="radio" name={name} value={value} checked={selected} onChange={onSelect} disabled={disabled} className="sr-only" />
       <span className="flex items-center gap-2">
         {icon}
         <span className="text-sm font-semibold text-navy">{title}</span>

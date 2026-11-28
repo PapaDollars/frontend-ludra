@@ -8,8 +8,9 @@ import {
 
 import { cn } from '@/utilis/utils';
 import URL from '@/utilis/url/url_front';
-import { formatAmount } from '@/utilis/format';
-import { KYC_STATUS_LABEL } from '@/lib/kycRequirements';
+import { PAYMENTS_ENABLED } from '@/lib/features';
+import { formatAmount, formatDate } from '@/utilis/format';
+import { kycStatusLabel } from '@/lib/kycRequirements';
 import { useRequireAuth } from '@/hooks/useRequireAuth';
 import { useLogout } from '@/hooks/useLogout';
 import { useTranslation } from 'react-i18next';
@@ -20,6 +21,7 @@ import type { AccountOverview } from '@/types';
 import { ShellColumns } from '@/components/shell/ShellColumns';
 import { UserAvatar } from '@/components/ui/UserAvatar';
 import { Pill } from '@/components/ui/Pill';
+import { planLabel } from '@/language/i18n';
 
 function Tile({ href, label, value, hint, tone }: { href: string; label: string; value: string; hint: string; tone: string }) {
   return (
@@ -59,7 +61,7 @@ export default function AccountPage() {
   useEffect(() => {
     if (!ready) return;
     accountService.overview({ name: user?.name ?? undefined, email: user?.email ?? undefined, phone: user?.phone, city: user?.city })
-      .then(setO).catch((e) => setError(e instanceof Error ? e.message : 'Compte indisponible.'));
+      .then(setO).catch((e) => setError(e instanceof Error ? e.message : t('account.unavailable')));
   }, [ready, user?.name, user?.email, user?.phone, user?.city]);
 
   if (!ready || !o) {
@@ -76,39 +78,43 @@ export default function AccountPage() {
           <div className="flex-1 min-w-0">
             <h1 className="text-lg font-bold text-navy truncate">{o.user.name}</h1>
             {o.user.status === 'deletion_requested'
-              ? <Pill tone="danger-soft">Suppression demandée</Pill>
-              : <Pill tone="trust">Compte actif</Pill>}
-            <p className="mt-1 text-xs text-slate-500">Mes annonces, favoris, paiements, vérification et paramètres.</p>
+              ? <Pill tone="danger-soft">{t('account.deletionRequested')}</Pill>
+              : <Pill tone="trust">{t('account.active')}</Pill>}
+            <p className="mt-1 text-xs text-slate-500">{PAYMENTS_ENABLED ? t('account.introPaid') : t('account.intro')}</p>
           </div>
           <Link href={URL.v2.settings} className="h-9 px-4 inline-flex items-center justify-center rounded-lg border border-brand text-brand text-sm font-semibold hover:bg-brand-50">
-            Modifier le profil
+            {t('account.editProfile')}
           </Link>
         </section>
 
-        <div className="mx-4 md:mx-0 grid grid-cols-2 gap-3">
-          <Tile href={URL.v2.myItems} label="Mes annonces" value={String(o.items.total)} hint={`${o.items.active} active${o.items.active > 1 ? 's' : ''} · ${o.items.archived} archivée${o.items.archived > 1 ? 's' : ''}`} tone="text-brand" />
-          <Tile href={URL.v2.favorites} label="Favoris" value={String(o.favorites)} hint="Biens et profils sauvegardés" tone="text-perso" />
-          <Tile href={URL.v2.messages} label="Messages" value={String(o.messages.total)} hint={`${o.messages.unread} non lu${o.messages.unread > 1 ? 's' : ''}`} tone="text-trust" />
-          <Tile href={URL.v2.payments} label="Paiements" value={formatAmount(o.payments.totalSpent).replace('FCFA', 'F')} hint="Historique & reçus" tone="text-caution" />
+        <div className={cn('mx-4 md:mx-0 grid grid-cols-2 gap-3', !PAYMENTS_ENABLED && 'sm:grid-cols-3 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1')}>
+          <Tile href={URL.v2.myItems} label={t('account.myItems')} value={String(o.items.total)} hint={`${t('account.activeCount', { count: o.items.active })} · ${t('account.archivedCount', { count: o.items.archived })}`} tone="text-brand" />
+          <Tile href={URL.v2.favorites} label={t('shell.nav.favorites')} value={String(o.favorites)} hint={t('account.favoritesHint')} tone="text-perso" />
+          <Tile href={URL.v2.messages} label={t('shell.nav.messages')} value={String(o.messages.total)} hint={t('messages.list.unread', { count: o.messages.unread })} tone="text-trust" />
+          {PAYMENTS_ENABLED && <Tile href={URL.v2.payments} label={t('shell.nav.payments')} value={formatAmount(o.payments.totalSpent).replace('FCFA', 'F')} hint={t('account.paymentsHint')} tone="text-caution" />}
         </div>
 
         <ul className="mx-4 md:mx-0 divide-y divide-slate-100 overflow-hidden rounded-2xl border border-slate-200 bg-white">
-          <Row href={URL.v2.certification} icon={BadgeCheck} label="Vérification" value={KYC_STATUS_LABEL[o.kycStatus]} />
-          <Row href={URL.v2.subscriptions} icon={Sparkles} label="Abonnement Propriétaire / Agent" value={sub('owner_agent')?.planName ?? 'Aucun'} />
-          <Row href={URL.v2.candidatePlans} icon={Briefcase} label="Plan candidat" value={sub('candidate') ? `${sub('candidate')!.planName} · jusqu'au ${new Date(sub('candidate')!.expiresAt).toLocaleDateString('fr-FR')}` : 'Gratuit'} />
-          <Row href={URL.v2.recruiterPlans} icon={ListChecks} label="Forfait recruteur" value={sub('recruiter')?.planName ?? 'Aucun'} />
-          <Row href={URL.v2.myReviews} icon={Star} label="Mes avis" value={o.pendingReviews ? `${o.pendingReviews} à donner` : undefined} />
-          <Row href={URL.v2.messages} icon={MessageCircle} label="Messages" value={o.messages.unread ? `${o.messages.unread} non lus` : undefined} />
-          <Row href={URL.v2.payments} icon={CreditCard} label="Paiements & reçus" />
-          <Row href={URL.v2.favorites} icon={Heart} label="Favoris" />
-          <Row href={URL.v2.settings} icon={Settings} label="Paramètres" value="Compte & sécurité" />
-          <Row href={URL.v2.help} icon={FileText} label="Aide & contact" />
+          <Row href={URL.v2.certification} icon={BadgeCheck} label={t('account.verification')} value={kycStatusLabel(o.kycStatus)} />
+          {PAYMENTS_ENABLED && (
+            <>
+              <Row href={URL.v2.subscriptions} icon={Sparkles} label={t('account.ownerPlan')} value={sub('owner_agent') ? planLabel(sub('owner_agent')!.planName, sub('owner_agent')!.planCode) : t('account.none')} />
+              <Row href={URL.v2.candidatePlans} icon={Briefcase} label={t('account.candidatePlan')} value={sub('candidate') ? `${planLabel(sub('candidate')!.planName, sub('candidate')!.planCode)} · ${t('account.until', { date: formatDate(sub('candidate')!.expiresAt) })}` : t('account.free')} />
+              <Row href={URL.v2.recruiterPlans} icon={ListChecks} label={t('account.recruiterPlan')} value={sub('recruiter') ? planLabel(sub('recruiter')!.planName, sub('recruiter')!.planCode) : t('account.none')} />
+            </>
+          )}
+          <Row href={URL.v2.myReviews} icon={Star} label={t('account.myReviews')} value={o.pendingReviews ? t('account.reviewsToGive', { count: o.pendingReviews }) : undefined} />
+          <Row href={URL.v2.messages} icon={MessageCircle} label={t('shell.nav.messages')} value={o.messages.unread ? t('messages.list.unread', { count: o.messages.unread }) : undefined} />
+          {PAYMENTS_ENABLED && <Row href={URL.v2.payments} icon={CreditCard} label={t('account.paymentsReceipts')} />}
+          <Row href={URL.v2.favorites} icon={Heart} label={t('shell.nav.favorites')} />
+          <Row href={URL.v2.settings} icon={Settings} label={t('account.settings')} value={t('account.settingsHint')} />
+          <Row href={URL.v2.help} icon={FileText} label={t('shell.footer.help')} />
           <li className="flex items-center gap-3 px-4 py-3">
             <Globe className="w-5 h-5 text-slate-400" />
             <span className="flex-1 text-sm font-medium text-navy">{t('shell.lang.label')}</span>
             <LanguageSwitcher />
           </li>
-          <Row icon={LogOut} label="Se déconnecter" onClick={logout} danger />
+          <Row icon={LogOut} label={t('shell.menu.logout')} onClick={logout} danger />
         </ul>
       </div>
     </ShellColumns>

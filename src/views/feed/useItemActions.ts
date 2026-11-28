@@ -2,7 +2,9 @@ import { useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 
 import URL from '@/utilis/url/url_front';
+import { tr } from '@/language/i18n';
 import { useRole } from '@/hooks/useRole';
+import { ApiError } from '@/lib/api';
 import { savedService } from '@/services/saved.service';
 import type { FeedItem } from '@/types';
 import { itemHref } from './components/FeedCard';
@@ -24,10 +26,10 @@ export function useItemActions(
     try {
       const res = await savedService.toggle(item.id, item.universe, item.isFavorite);
       updateItem(item.id, { isFavorite: res.isFavorite });
-      showToast(res.isFavorite ? 'Ajouté aux favoris' : 'Retiré des favoris');
-    } catch {
+      showToast(res.isFavorite ? tr('feed.toast.saved') : tr('feed.toast.unsaved'));
+    } catch (e) {
       updateItem(item.id, { isFavorite: item.isFavorite });
-      showToast("Impossible d'enregistrer pour le moment");
+      showToast(e instanceof ApiError && e.code === 'NOT_AVAILABLE' ? tr('feed.toast.favoritesSoon') : tr('feed.toast.saveFailed'));
     }
   }, [isAuthenticated, router, updateItem, showToast]);
 
@@ -38,7 +40,7 @@ export function useItemActions(
         await navigator.share({ title: item.title, url });
       } else {
         await navigator.clipboard.writeText(url);
-        showToast('Lien copié');
+        showToast(tr('feed.toast.linkCopied'));
       }
     } catch { /* partage annulé */ }
   }, [showToast]);

@@ -1,0 +1,51 @@
+{
+  "close": "Fermer",
+  "backToTop": "Remonter en haut de la page",
+  "rating": {
+    "none": "Pas encore d'avis",
+    "aria_one": "Note {{value}} sur 5, {{count}} avis",
+    "aria_other": "Note {{value}} sur 5, {{count}} avis",
+    "count_one": "{{count}} avis",
+    "count_other": "{{count}} avis"
+  },
+  "report": {
+    "reasonRequired": "Choisissez un motif.",
+    "detailsRequired": "Décrivez le problème.",
+    "failed": "Échec de l'envoi",
+    "description": "Votre signalement est confidentiel et traité par l'équipe de modération.",
+    "send": "Envoyer le signalement",
+    "reason": "Motif",
+    "details": "Précisions (facultatif)",
+    "reasons": {
+      "arnaque": "Arnaque ou demande d’avance",
+      "fausse_annonce": "Fausse annonce / photos trompeuses",
+      "deja_loue": "Déjà loué ou vendu",
+      "doublon": "Doublon",
+      "contenu_inapproprie": "Contenu inapproprié",
+      "autre": "Autre"
+    }
+  },
+  "momo": {
+    "phoneInvalid": "Numéro Mobile Money invalide (ex. 6 77 12 34 56).",
+    "sending": "Envoi de la demande…",
+    "pay": "Payer {{price}}",
+    "checkAgain": "Vérifier à nouveau",
+    "phone": "Numéro Mobile Money à débiter",
+    "pendingTitle": "Validez le paiement sur votre téléphone",
+    "pendingText": "Une demande de {{price}} vient d'être envoyée. Confirmez-la avec votre code secret Mobile Money. Ne communiquez jamais ce code à personne.",
+    "timeoutTitle": "Confirmation pas encore reçue",
+    "timeoutText": "Rien n'est activé tant que l'opérateur n'a pas confirmé. Si vous avez validé, vérifiez à nouveau dans un instant : vous ne serez pas débité deux fois.",
+    "failedTitle": "Paiement non abouti"
+  },
+  "authLayout": {
+    "title": "Immobilier, personnel et services.",
+    "subtitle": "En confiance.",
+    "verified": "Publieurs vérifiés : identité contrôlée, documents jamais publics.",
+    "messaging": "Messagerie gratuite, sans partager vos coordonnées.",
+    "contact": "Contact direct sécurisé par Mobile Money, après confirmation.",
+    "footer": "Ne payez jamais avant une visite."
+  },
+  "district": {
+    "placeholder": "Choisissez ou tapez votre quartier"
+  }
+}

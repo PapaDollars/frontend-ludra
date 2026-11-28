@@ -3,6 +3,7 @@
 import { ReactNode } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/utilis/utils';
 
 interface ModalProps {
@@ -21,6 +22,7 @@ interface ModalProps {
  * Focus piégé, Échap et clic extérieur gérés par Radix.
  */
 export function Modal({ open, onOpenChange, title, description, children, footer, className }: ModalProps) {
+  const { t } = useTranslation();
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
@@ -41,7 +43,7 @@ export function Modal({ open, onOpenChange, title, description, children, footer
               <Dialog.Title className="text-base font-semibold text-navy">{title}</Dialog.Title>
               {description && <Dialog.Description className="text-xs text-slate-500 mt-0.5">{description}</Dialog.Description>}
             </div>
-            <Dialog.Close className="w-8 h-8 -mr-2 flex items-center justify-center rounded-full text-slate-500 hover:bg-surface" aria-label="Fermer">
+            <Dialog.Close className="w-8 h-8 -mr-2 flex items-center justify-center rounded-full text-slate-500 hover:bg-surface" aria-label={t('ui.close')}>
               <X className="w-4 h-4" />
             </Dialog.Close>
           </div>

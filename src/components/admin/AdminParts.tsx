@@ -3,6 +3,7 @@
 import { FormEvent, ReactNode, useEffect, useState } from 'react';
 import Link from 'next/link';
 import { Loader2, ShieldOff } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/utilis/utils';
 import URL from '@/utilis/url/url_front';
@@ -28,14 +29,15 @@ export function useAdminGuard(perms: AdminPermission[] = []) {
 }
 
 export function AdminGate({ guard, children }: { guard: ReturnType<typeof useAdminGuard>; children: ReactNode }) {
+  const { t } = useTranslation();
   if (!guard.ready) return <div className="flex h-[50vh] items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-brand" /></div>;
   if (!guard.allowed) {
     return (
       <div className="mx-auto mt-10 max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center">
         <ShieldOff className="mx-auto mb-3 w-10 h-10 text-slate-300" />
-        <h1 className="font-bold text-navy mb-1">Accès refusé</h1>
-        <p className="text-sm text-slate-500 mb-4">Cette section est réservée aux administrateurs disposant de la permission correspondante.</p>
-        <Link href={URL.v2.feed} className="text-sm font-semibold text-brand underline">Retour au site</Link>
+        <h1 className="font-bold text-navy mb-1">{t('errors.status.403')}</h1>
+        <p className="text-sm text-slate-500 mb-4">{t('admin.denied')}</p>
+        <Link href={URL.v2.feed} className="text-sm font-semibold text-brand underline">{t('shell.admin.backToSite')}</Link>
       </div>
     );
   }
@@ -71,10 +73,10 @@ export function AdminCard({ title, children, className, actions }: { title?: str
 export function TabBar<T extends string>({ tabs, value, onChange, label }: { tabs: { value: T; label: string; count?: number }[]; value: T; onChange: (v: T) => void; label: string }) {
   return (
     <div role="tablist" aria-label={label} className="mb-4 flex gap-1 overflow-x-auto no-scrollbar border-b border-slate-200">
-      {tabs.map((t) => (
-        <button key={t.value} role="tab" type="button" aria-selected={value === t.value} onClick={() => onChange(t.value)}
-          className={cn('shrink-0 px-3 py-2 text-sm border-b-2 -mb-px', value === t.value ? 'border-brand text-brand font-semibold' : 'border-transparent text-slate-500 hover:text-navy')}>
-          {t.label}{t.count !== undefined && <span className="ml-1 rounded-full bg-slate-100 px-1.5 text-[10px] text-slate-600">{t.count}</span>}
+      {tabs.map((tab) => (
+        <button key={tab.value} role="tab" type="button" aria-selected={value === tab.value} onClick={() => onChange(tab.value)}
+          className={cn('shrink-0 px-3 py-2 text-sm border-b-2 -mb-px', value === tab.value ? 'border-brand text-brand font-semibold' : 'border-transparent text-slate-500 hover:text-navy')}>
+          {tab.label}{tab.count !== undefined && <span className="ml-1 rounded-full bg-slate-100 px-1.5 text-[10px] text-slate-600">{tab.count}</span>}
         </button>
       ))}
     </div>
@@ -101,6 +103,7 @@ interface DecisionDialogProps<D extends string> {
 
 /** Décision de modération : choix + motif (obligatoire si négative) — journalisée côté serveur. */
 export function DecisionDialog<D extends string>({ open, onOpenChange, title, description, options, initial, onConfirm, extra }: DecisionDialogProps<D>) {
+  const { t } = useTranslation();
   const [decision, setDecision] = useState<D>(initial ?? options[0].value);
   const [reason, setReason] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -112,20 +115,20 @@ export function DecisionDialog<D extends string>({ open, onOpenChange, title, de
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    if (negative && reason.trim().length < 5) return setError('Motif obligatoire (5 caractères minimum) : il est communiqué à l’utilisateur et journalisé.');
+    if (negative && reason.trim().length < 5) return setError(t('admin.decision.reasonRequired'));
     setBusy(true);
     setError(null);
     try { await onConfirm(decision, reason.trim() || undefined); onOpenChange(false); }
-    catch (err) { setError(err instanceof Error ? err.message : 'Décision impossible.'); }
+    catch (err) { setError(err instanceof Error ? err.message : t('admin.decision.failed')); }
     finally { setBusy(false); }
   };
 
   return (
     <Modal open={open} onOpenChange={onOpenChange} title={title} description={description}
-      footer={<button form="decision-form" type="submit" disabled={busy} className={cn('w-full h-11 rounded-lg text-white text-sm font-semibold disabled:opacity-60', negative ? 'bg-red-600' : 'bg-brand')}>{busy ? 'Enregistrement…' : 'Confirmer la décision'}</button>}>
+      footer={<button form="decision-form" type="submit" disabled={busy} className={cn('w-full h-11 rounded-lg text-white text-sm font-semibold disabled:opacity-60', negative ? 'bg-red-600' : 'bg-brand')}>{busy ? t('common.saving') : t('admin.decision.confirm')}</button>}>
       <form id="decision-form" onSubmit={submit} className="flex flex-col gap-3">
         <fieldset className="flex flex-col gap-2">
-          <legend className="sr-only">Décision</legend>
+          <legend className="sr-only">{t('admin.decision.legend')}</legend>
           {options.map((o) => (
             <label key={o.value} className={cn('flex items-center gap-3 rounded-lg border px-3 py-2.5 text-sm cursor-pointer', decision === o.value ? (o.negative ? 'border-red-400 bg-red-50 text-red-700' : 'border-brand bg-brand-50 text-brand-700') : 'border-slate-200 text-navy')}>
               <input type="radio" name="decision" value={o.value} checked={decision === o.value} onChange={() => setDecision(o.value)} />
@@ -134,7 +137,7 @@ export function DecisionDialog<D extends string>({ open, onOpenChange, title, de
           ))}
         </fieldset>
         {extra}
-        <Field label={negative ? 'Motif (obligatoire)' : 'Note interne (facultative)'} htmlFor="decision-reason" hint="Journalisé avec votre nom et la date.">
+        <Field label={negative ? t('admin.decision.reason') : t('admin.decision.note')} htmlFor="decision-reason" hint={t('admin.decision.logged')}>
           <TextArea id="decision-reason" value={reason} maxLength={500} onChange={(e) => setReason(e.target.value)} className="min-h-[80px]" />
         </Field>
         {error && <p role="alert" className="text-sm text-red-600">{error}</p>}

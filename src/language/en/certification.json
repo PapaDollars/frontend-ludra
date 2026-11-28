@@ -1,0 +1,22 @@
+{
+  "status": { "a_completer": "To complete", "soumis": "Submitted", "en_revue": "Under review", "verifie": "Verified", "rejete": "Rejected", "expire": "Expired" },
+  "req": {
+    "identity": { "label": "ID card", "hint": "Front / back readable and valid" },
+    "propertyProof": { "label": "Proof related to the property", "hint": "Land title, certificate or other proof as applicable" },
+    "ownerLocation": { "label": "Property location", "hint": "Area + map point" },
+    "professional": { "label": "Professional card or mandate", "hint": "Proof of status: professional card, management or sales mandate" },
+    "agentLocation": { "label": "Properties / locations", "hint": "At least one place where you work" }
+  },
+  "loadFailed": "Unable to load your file.", "submitFailed": "Unable to submit.", "statusPill": "Status: {{status}}",
+  "side": { "recto": "Front", "verso": "Back" }, "doc": { "professional_card": "Pro card", "mandate": "Mandate", "property_proof": "Proof", "identity": "ID card" },
+  "oneEnough": "Any one of these documents is enough.", "sent": "File sent for verification", "title": "Account verification",
+  "intro": "Documents stay private. The public only sees the badge and status.", "rejected": "File rejected:", "rejectedHint": "Fix the document concerned, then submit again.",
+  "youAre": "You are…", "profileLegend": "Profile to verify", "ownerDesc": "ID card + proof related to the property + location", "agentDesc": "ID card + pro card / mandate + properties and places",
+  "requiredDocs": "Required documents", "fileRules": "JPG, PNG, WebP or PDF · 10 MB max per file.", "badge": "LUDRA Verified badge", "badgeHint": "Identity + proof checks",
+  "badgeVisible": "The badge is shown on your listings and profile.", "activateSub": "Activate a subscription to show the badge publicly.", "seeSubs": "See subscriptions",
+  "badgeSoon": "The public badge is coming soon.", "provided": "Items provided", "providedCount": "{{done}} / {{total}} items provided",
+  "submit": "Submit for verification", "resubmit": "Submit again", "inReview": "Verification in progress (usually within 24 hours). Your file is locked during the check.",
+  "privacyTitle": "KYC privacy", "privacyText": "Your documents are encrypted and only viewed by the verification team. They are never shown publicly: only the badge is.",
+  "loc": { "unavailable": "Location isn't available on this device.", "denied": "Location denied or unavailable. The area is enough for now.", "required": "Choose the city and area.", "withPoint": "Map point ✓", "noPoint": "No map point", "savePosition": "Save my position as the map point", "point": "Point ✓", "myPosition": "My position" },
+  "slot": { "formats": "Accepted formats: JPG, PNG, WebP or PDF.", "tooBig": "File too large (10 MB maximum).", "failed": "Upload failed.", "noFile": "No file", "replace": "Replace", "delete": "Delete {{label}}" }
+}

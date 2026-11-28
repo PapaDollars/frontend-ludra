@@ -1,19 +1,24 @@
+'use client';
+
 import { ReactNode } from 'react';
+import { useTranslation } from 'react-i18next';
 import { BadgeCheck, Lock, MessageCircle } from 'lucide-react';
 import { Logo } from '@/components/shell/Logo';
+import { PAYMENTS_ENABLED } from '@/lib/features';
 
 interface AuthLayoutProps {
   children: ReactNode;
 }
 
 const PROMISES = [
-  { icon: BadgeCheck, text: 'Publieurs vérifiés : identité contrôlée, documents jamais publics.' },
-  { icon: MessageCircle, text: 'Messagerie gratuite, sans partager vos coordonnées.' },
-  { icon: Lock, text: 'Contact direct sécurisé par Mobile Money, après confirmation.' },
-];
+  { icon: BadgeCheck, key: 'verified' },
+  { icon: MessageCircle, key: 'messaging' },
+  { icon: Lock, key: 'contact' },
+] as const;
 
 /** Cadre V2.1 des écrans d'authentification : panneau d'identité (desktop) + formulaire. */
 export default function AuthLayout({ children }: AuthLayoutProps) {
+  const { t } = useTranslation();
   return (
     <div className="min-h-screen bg-surface lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <aside className="hidden lg:flex flex-col justify-between bg-navy p-10 text-white relative overflow-hidden">
@@ -23,17 +28,17 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
           <Logo variant="light" imageClassName="md:h-8" />
         </div>
         <div className="relative">
-          <h2 className="text-3xl font-bold leading-tight">Immobilier, personnel et services.<br />En confiance.</h2>
+          <h2 className="text-3xl font-bold leading-tight">{t('ui.authLayout.title')}<br />{t('ui.authLayout.subtitle')}</h2>
           <ul className="mt-8 flex flex-col gap-4">
-            {PROMISES.map(({ icon: Icon, text }) => (
-              <li key={text} className="flex items-start gap-3 text-slate-200">
+            {PROMISES.filter((p) => p.key !== 'contact' || PAYMENTS_ENABLED).map(({ icon: Icon, key }) => (
+              <li key={key} className="flex items-start gap-3 text-slate-200">
                 <span className="mt-0.5 w-8 h-8 shrink-0 rounded-full bg-white/10 flex items-center justify-center"><Icon className="w-4 h-4 text-brand-200" /></span>
-                {text}
+                {t(`ui.authLayout.${key}`)}
               </li>
             ))}
           </ul>
         </div>
-        <p className="relative text-xs text-slate-400">© {new Date().getFullYear()} LUDRA · Ne payez jamais avant une visite.</p>
+        <p className="relative text-xs text-slate-400">© {new Date().getFullYear()} LUDRA · {t('ui.authLayout.footer')}</p>
       </aside>
 
       <main className="flex min-h-screen flex-col">

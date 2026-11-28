@@ -1,0 +1,7 @@
+{
+  "toast": { "saved": "Added to favorites", "unsaved": "Removed from favorites", "favoritesSoon": "Favorites are coming soon.", "saveFailed": "Unable to save right now", "linkCopied": "Link copied" },
+  "card": { "save": "Save", "saved": "Saved", "message": "Message", "tip": "Tip: visit the property before paying anything." },
+  "list": { "label": "Listings", "empty": "No listings in this section yet.", "end": "You're all caught up 👋" },
+  "safety": { "title": "Safety first", "visit": "Visit the property before paying", "identity": "Check the publisher's identity", "land": "Land: check the land title" },
+  "verifiedAccounts": "Verified accounts"
+}

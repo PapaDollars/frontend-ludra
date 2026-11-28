@@ -128,7 +128,7 @@ export function TopBar() {
           {isAuthenticated && user && (
             <div className="relative hidden md:block" ref={menuRef}>
               <button type="button" onClick={() => setMenuOpen((o) => !o)} aria-haspopup="menu" aria-expanded={menuOpen} className="rounded-full focus:outline-none focus:ring-2 focus:ring-brand-200">
-                <UserAvatar name={user.name || 'Moi'} src={user.avatar} size="sm" />
+                <UserAvatar name={user.name || t('publish.review.you')} src={user.avatar} size="sm" />
               </button>
               {menuOpen && (
                 <div role="menu" className="absolute right-0 mt-2 w-56 rounded-xl bg-white shadow-lg border border-slate-100 py-2 text-sm">

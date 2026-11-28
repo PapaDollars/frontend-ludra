@@ -1,6 +1,8 @@
 // lib/messageSafety.ts — Détection des coordonnées / liens dans un message (M05).
 // Côté front : simple avertissement avant envoi. Le serveur reste seul juge (masquage réel).
 
+import { tr } from '@/language/i18n';
+
 const PHONE = /(?:\+?\d[\d\s.-]{7,}\d)/;
 const EMAIL = /[^\s@]+@[^\s@]+\.[a-z]{2,}/i;
 const LINK = /(?:https?:\/\/|www\.)\S+/i;
@@ -23,8 +25,8 @@ export const MESSAGE_MAX_LENGTH = 2000;
 
 /** Erreur lisible si l'image n'est pas acceptée, sinon null. */
 export function validateImage(file: File): string | null {
-  if (!IMAGE_TYPES.includes(file.type)) return 'Formats acceptés : JPG, PNG ou WebP.';
-  if (file.size > IMAGE_MAX_BYTES) return 'Image trop lourde (5 Mo maximum).';
+  if (!IMAGE_TYPES.includes(file.type)) return tr('messages.image.formats');
+  if (file.size > IMAGE_MAX_BYTES) return tr('messages.image.tooBig');
   return null;
 }
 

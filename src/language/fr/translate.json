@@ -12,7 +12,71 @@
     "saving": "Enregistrement...",
     "save_changes": "Enregistrer les modifications",
     "save": "Sauvegarder",
-    "confirm": "Confirmer"
+    "confirm": "Confirmer",
+    "unit": {
+      "month": "mois",
+      "night": "nuit"
+    },
+    "time": {
+      "justNow": "à l'instant",
+      "today": "Aujourd'hui",
+      "yesterday": "Hier"
+    },
+    "retry": "Réessayer",
+    "verified": "Vérifié",
+    "sponsored": "Sponsorisé",
+    "trained": "Formé",
+    "regulatedPro": "Professionnel habilité",
+    "priceFrom": "À partir de {{price}}",
+    "publisherKind": {
+      "owner": "Propriétaire",
+      "ownerVerified": "Propriétaire vérifié(e)",
+      "agent": "Agent immobilier",
+      "agentVerified": "Agent vérifié",
+      "candidate": "Candidat",
+      "candidateVerified": "Candidat vérifié",
+      "recruiter": "Recruteur",
+      "recruiterVerified": "Recruteur vérifié",
+      "provider": "Prestataire",
+      "providerVerified": "Prestataire vérifié",
+      "user": "Membre",
+      "userVerified": "Membre vérifié"
+    },
+    "availability": {
+      "immediate": "Disponible immédiatement",
+      "sous_15_jours": "Disponible sous 15 jours",
+      "a_convenir": "Disponibilité à convenir"
+    },
+    "plan": {
+      "premium": "premium",
+      "standard": "standard",
+      "gratuit": "gratuit"
+    },
+    "attr": {
+      "bedrooms_one": "{{count}} chambre",
+      "bedrooms_other": "{{count}} chambres",
+      "bathrooms_one": "{{count}} douche",
+      "bathrooms_other": "{{count}} douches",
+      "experience_one": "{{count}} an d'expérience",
+      "experience_other": "{{count}} ans d'expérience"
+    },
+    "transaction": {
+      "location": "Location",
+      "vente": "Vente"
+    },
+    "paymentStatus": {
+      "paid": "Payé",
+      "pending": "En attente",
+      "failed": "Échec",
+      "expired": "Expiré",
+      "cancelled": "Annulé"
+    },
+    "audience": {
+      "owner_agent": "Propriétaire / Agent",
+      "candidate": "Candidat",
+      "recruiter": "Recruteur"
+    },
+    "visitor": "Visiteur"
   },
   "auth": {
     "login": {
@@ -48,7 +112,9 @@
       "loading": "Création en cours...",
       "success": "Compte créé avec succès !",
       "hasAccount": "Vous avez déjà un compte ?",
-      "signin": "Se connecter"
+      "signin": "Se connecter",
+      "failed": "Une erreur est survenue lors de l'inscription",
+      "passwordHint": "Min. 8 caractères, 1 majuscule, 1 minuscule, 1 chiffre"
     },
     "placeholder": {
       "emailOrPhone": "email@exemple.com ou 6 77 12 34 56",
@@ -73,6 +139,56 @@
       "password_complexity": "Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule et un chiffre",
       "invalid_credentials": "Email/téléphone ou mot de passe incorrect",
       "signin_error": "Connexion impossible pour le moment. Réessayez."
+    },
+    "sending": "Envoi en cours…",
+    "registeredNotice": "Compte créé. Connectez-vous.",
+    "serverUnavailable": "Le serveur ne répond pas pour le moment (il peut mettre jusqu'à une minute à démarrer). Réessayez dans un instant.",
+    "steps": {
+      "label": "Étapes de l'inscription",
+      "email": "Email",
+      "verification": "Vérification",
+      "details": "Informations"
+    },
+    "code": {
+      "sendFailed": "Impossible d'envoyer le code",
+      "resendFailed": "Erreur lors du renvoi",
+      "sixDigits": "Entrez les 6 chiffres du code",
+      "invalid": "Code invalide",
+      "intro": "Entrez votre email pour recevoir un code de vérification.",
+      "get": "Recevoir le code",
+      "sentTo": "Code à 6 chiffres envoyé à",
+      "label": "Code de vérification",
+      "digit": "Chiffre {{n}}",
+      "verifying": "Vérification…",
+      "verify": "Vérifier le code",
+      "changeEmail": "Changer l'email",
+      "resendIn": "Renvoyer ({{s}}s)",
+      "resend": "Renvoyer le code",
+      "verified": "Email vérifié :"
+    },
+    "forgot": {
+      "back": "Retour à la connexion",
+      "sentTitle": "Email envoyé !",
+      "sentBefore": "Si un compte existe avec l'adresse",
+      "sentAfter": ", vous recevrez un lien de réinitialisation dans quelques minutes.",
+      "spam": "Pensez à vérifier vos spams si vous ne voyez rien.",
+      "title": "Mot de passe oublié",
+      "subtitle": "Entrez votre email et nous vous enverrons un lien pour réinitialiser votre mot de passe.",
+      "send": "Envoyer le lien"
+    },
+    "reset": {
+      "invalidTitle": "Lien invalide",
+      "newRequest": "Faire une nouvelle demande",
+      "invalidText": "Ce lien de réinitialisation est invalide ou a expiré.",
+      "expired": "Lien expiré ou invalide. Veuillez faire une nouvelle demande.",
+      "doneTitle": "Mot de passe mis à jour !",
+      "loginNow": "Se connecter maintenant",
+      "doneText": "Votre mot de passe a été réinitialisé avec succès. Vous allez être redirigé vers la page de connexion…",
+      "subtitle": "Choisissez un mot de passe sécurisé d'au moins 8 caractères.",
+      "minPlaceholder": "Minimum 8 caractères",
+      "repeatPlaceholder": "Répétez le mot de passe",
+      "updating": "Mise à jour…",
+      "submit": "Réinitialiser le mot de passe"
     }
   },
   "shell": {
@@ -153,5 +269,143 @@
       "mainAccount": "Compte principal",
       "administrator": "Administrateur"
     }
+  },
+  "translate": {
+    "translate": "Traduire",
+    "loading": "Traduction…",
+    "failed": "Traduction impossible, réessayer",
+    "showOriginal": "Voir l'original",
+    "showTranslation": "Voir la traduction",
+    "translatedBy": "Traduit par Google"
+  },
+  "ref": {
+    "propertyKind": {
+      "appartement": "Appartement",
+      "studio": "Studio",
+      "chambre": "Chambre",
+      "maison": "Maison",
+      "villa": "Villa",
+      "terrain": "Terrain",
+      "bureau": "Bureau",
+      "commerce": "Local commercial"
+    },
+    "amenity": {
+      "meuble": "Meublé",
+      "parking": "Parking",
+      "eau_24_7": "Eau 24/7",
+      "jardin": "Jardin",
+      "groupe_electrogene": "Groupe électrogène",
+      "wifi": "Wifi",
+      "climatisation": "Climatisation",
+      "piscine": "Piscine",
+      "securite": "Sécurité"
+    },
+    "job": {
+      "chauffeur": "Chauffeur",
+      "menagere": "Ménagère",
+      "cuisinier": "Cuisinier / cuisinière",
+      "auxiliaire_de_vie": "Auxiliaire de vie"
+    },
+    "serviceCategory": {
+      "demenagement": "Déménagement",
+      "plomberie": "Plomberie",
+      "electricite": "Électricité",
+      "peinture": "Peinture",
+      "menage": "Ménage",
+      "gardiennage": "Gardiennage",
+      "travaux": "Travaux",
+      "professionnels_habilites": "Professionnels habilités"
+    },
+    "serviceCategoryDesc": {
+      "demenagement": "Manutention & transport",
+      "plomberie": "Dépannage & installation",
+      "electricite": "Installation & réparation",
+      "peinture": "Rénovation & finition",
+      "menage": "Entretien logement",
+      "gardiennage": "Sécurité & surveillance",
+      "travaux": "Maçonnerie & réparation",
+      "professionnels_habilites": "Notaires, géomètres…"
+    }
+  },
+  "errors": {
+    "generic": "Une erreur est survenue. Réessayez.",
+    "sessionExpired": "Session expirée. Reconnexion en cours…",
+    "paymentFailed": "Le paiement n’a pas abouti. Aucun montant n’a été débité.",
+    "paymentStart": "Impossible de lancer le paiement.",
+    "loadListings": "Impossible de charger les offres.",
+    "status": {
+      "400": "Requête invalide.",
+      "401": "Connectez-vous pour continuer.",
+      "403": "Accès refusé.",
+      "404": "Contenu introuvable.",
+      "409": "Cette action est en conflit avec une autre. Actualisez la page.",
+      "413": "Fichier trop lourd.",
+      "422": "Certains champs sont à corriger.",
+      "429": "Trop de tentatives. Réessayez dans un instant.",
+      "500": "Erreur du serveur. Réessayez plus tard.",
+      "501": "Cette fonctionnalité arrive bientôt.",
+      "502": "Service momentanément indisponible.",
+      "503": "Service momentanément indisponible."
+    },
+    "code": {
+      "NOT_AVAILABLE": "Cette fonctionnalité arrive bientôt.",
+      "NOT_FOUND": "Contenu introuvable.",
+      "VALIDATION_ERROR": "Certains champs sont à corriger.",
+      "RATE_LIMITED": "Trop de tentatives. Réessayez dans un instant.",
+      "NOT_IMPLEMENTED": "Cette fonctionnalité arrive bientôt.",
+      "ACCOUNT_DISABLED": "Votre compte a été restreint. Déconnexion en cours…",
+      "PLAN_REQUIRED": "Un forfait est nécessaire pour cette action.",
+      "FORBIDDEN": "Accès refusé.",
+      "FILE_TOO_LARGE": "Fichier trop lourd.",
+      "LIMIT_FILE_SIZE": "Fichier trop lourd.",
+      "UNSUPPORTED_FORMAT": "Format de fichier non accepté.",
+      "IMAGE_REJECTED": "Image refusée par le contrôle.",
+      "SELF_MESSAGE": "Vous ne pouvez pas vous écrire à vous-même.",
+      "BLOCKED": "Cette conversation est bloquée.",
+      "SHORTLIST_FULL": "Votre shortlist est pleine.",
+      "DRAFT_LIMIT": "Vous avez trop de brouillons. Supprimez-en un pour continuer.",
+      "PAYMENT_UNAVAILABLE": "Le paiement est momentanément indisponible.",
+      "NOT_CONFIGURED": "La traduction n’est pas encore disponible.",
+      "TRANSLATION_QUOTA": "La traduction est en pause jusqu’au mois prochain.",
+      "TRANSLATION_FAILED": "La traduction est momentanément indisponible."
+    }
+  },
+  "titles": {
+    "home": "LUDRA — Immobilier, personnel et services",
+    "subscriptions": "Abonnements",
+    "candidatePlans": "Abonnements candidats",
+    "help": "Aide & contact",
+    "listing": "Annonce",
+    "about": "À propos",
+    "services": "Autres services",
+    "reviews": "Avis & réputation",
+    "adminReports": "Avis & signalements",
+    "backoffice": "Back-office",
+    "certification": "Certification",
+    "favorites": "Favoris",
+    "recruiterPlans": "Forfaits recruteurs",
+    "realEstate": "Immobilier",
+    "shortlist": "Ma shortlist",
+    "myItems": "Mes annonces",
+    "myReviews": "Mes avis",
+    "messages": "Messages",
+    "adminListings": "Modération des annonces",
+    "account": "Mon compte",
+    "notifications": "Notifications",
+    "notFound": "Page introuvable",
+    "payments": "Paiements",
+    "adminPayments": "Paiements (admin)",
+    "settings": "Paramètres",
+    "adminSettings": "Paramètres produit",
+    "personnel": "Placement du personnel",
+    "provider": "Prestataire",
+    "providers": "Prestataires",
+    "proofs": "Preuves",
+    "candidate": "Profil candidat",
+    "publish": "Publier une offre",
+    "search": "Recherche",
+    "receipt": "Reçu de paiement",
+    "users": "Utilisateurs",
+    "verifications": "Vérifications"
   }
 }
