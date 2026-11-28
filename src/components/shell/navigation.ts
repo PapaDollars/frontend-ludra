@@ -1,6 +1,7 @@
 // Navigation V2.1 (dossier §3.1) — source unique pour top bar, rail gauche et nav basse.
 import { Briefcase, Building2, CreditCard, Heart, Home, MessageCircle, PlusCircle, Search, User, Wrench, type LucideIcon } from 'lucide-react';
 import URL from '@/utilis/url/url_front';
+import { PAYMENTS_ENABLED } from '@/lib/features';
 
 export interface NavItem {
   /** Clé i18n du libellé (namespace shell.nav). */
@@ -27,7 +28,7 @@ export const RAIL_ITEMS: NavItem[] = [
   { labelKey: 'shell.nav.otherServices', href: URL.v2.services, icon: Wrench, match: ['/services'] },
   { labelKey: 'shell.nav.favorites', href: URL.v2.favorites, icon: Heart, match: ['/compte/favoris'] },
   { labelKey: 'shell.nav.messages', href: URL.v2.messages, icon: MessageCircle, match: ['/messages'] },
-  { labelKey: 'shell.nav.payments', href: URL.v2.payments, icon: CreditCard, match: ['/compte/paiements'] },
+  ...(PAYMENTS_ENABLED ? [{ labelKey: 'shell.nav.payments', href: URL.v2.payments, icon: CreditCard, match: ['/compte/paiements'] }] : []),
   { labelKey: 'shell.nav.account', href: URL.v2.account, icon: User, match: ['/compte'], exclude: [URL.v2.favorites, URL.v2.payments] },
 ];
 

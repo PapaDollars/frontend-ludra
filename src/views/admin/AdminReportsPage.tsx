@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { Star } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { formatShortStamp } from '@/utilis/format';
 import { adminService } from '@/services/admin.service';
@@ -10,15 +11,14 @@ import { Pill } from '@/components/ui/Pill';
 import { useToast } from '@/components/ui/Toast';
 import { AdminCard, AdminGate, AdminHeader, DecisionDialog, EmptyRow, TabBar, useAdminGuard } from '@/components/admin/AdminParts';
 
-const REASON: Record<ReportReason, string> = {
-  arnaque: 'Arnaque / avance', fausse_annonce: 'Fausse annonce', doublon: 'Doublon / spam', contenu_inapproprie: 'Contenu inapproprié', deja_loue: 'Déjà loué', autre: 'Autre',
-};
-const TARGET = { listing: 'Annonce', user: 'Utilisateur', message: 'Message', review: 'Avis' } as const;
 
 type Tab = 'reports' | 'reviews';
 
 /** Signalements (annonces, utilisateurs, messages) et avis signalés. */
 export default function AdminReportsPage() {
+  const { t } = useTranslation();
+  const reasonLabel = (r: ReportReason) => t(`admin.reports.reason.${r}`);
+  const targetLabel = (k: string) => t(`admin.reports.target.${k}`);
   const guard = useAdminGuard(['handle_reports', 'moderate_reviews']);
   const [tab, setTab] = useState<Tab>('reports');
   const [reports, setReports] = useState<AdminReport[] | null>(null);
@@ -36,32 +36,32 @@ export default function AdminReportsPage() {
   useEffect(() => { if (guard.allowed) load(); }, [guard.allowed, load]);
 
   const tabs = [
-    ...(guard.can('handle_reports') ? [{ value: 'reports' as Tab, label: 'Signalements', count: reports?.length }] : []),
-    ...(guard.can('moderate_reviews') ? [{ value: 'reviews' as Tab, label: 'Avis signalés', count: reviews?.length }] : []),
+    ...(guard.can('handle_reports') ? [{ value: 'reports' as Tab, label: t('admin.dashboard.reports'), count: reports?.length }] : []),
+    ...(guard.can('moderate_reviews') ? [{ value: 'reviews' as Tab, label: t('admin.reports.reportedReviews'), count: reviews?.length }] : []),
   ];
 
   return (
     <AdminGate guard={guard}>
-      <AdminHeader title="Avis & signalements" subtitle="Un avis ne peut être retiré que par la modération, avec motif et trace d'audit." />
-      <TabBar<Tab> label="Files" value={tab} onChange={setTab} tabs={tabs} />
+      <AdminHeader title={t('shell.admin.reports')} subtitle={t('admin.reports.subtitle')} />
+      <TabBar<Tab> label={t('admin.reports.queues')} value={tab} onChange={setTab} tabs={tabs} />
 
       {tab === 'reports' && (
         <AdminCard>
-          {reports === null ? <EmptyRow>Chargement…</EmptyRow> : reports.length === 0 ? <EmptyRow>Aucun signalement ouvert.</EmptyRow> : (
+          {reports === null ? <EmptyRow>{t('shell.bell.loading')}</EmptyRow> : reports.length === 0 ? <EmptyRow>{t('admin.reports.none')}</EmptyRow> : (
             <ul className="divide-y divide-slate-100">
               {reports.map((r) => (
                 <li key={r.id} className="flex flex-wrap items-center gap-3 py-3">
                   <div className="min-w-[220px] flex-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <Pill tone="neutral-soft">{TARGET[r.targetType]}</Pill>
-                      <Pill tone={r.reason === 'arnaque' ? 'danger' : 'caution-soft'}>{REASON[r.reason]}</Pill>
-                      {r.reportsOnTarget > 1 && <span className="text-xs font-semibold text-red-600">{r.reportsOnTarget} signalements sur cette cible</span>}
+                      <Pill tone="neutral-soft">{targetLabel(r.targetType)}</Pill>
+                      <Pill tone={r.reason === 'arnaque' ? 'danger' : 'caution-soft'}>{reasonLabel(r.reason)}</Pill>
+                      {r.reportsOnTarget > 1 && <span className="text-xs font-semibold text-red-600">{t('admin.reports.onTarget', { count: r.reportsOnTarget })}</span>}
                     </div>
                     <p className="mt-1 text-sm font-medium text-navy">{r.targetLabel}</p>
                     {r.details && <p className="text-xs text-slate-600">« {r.details} »</p>}
-                    <p className="text-xs text-slate-400">Par {r.reporterName} · {formatShortStamp(r.createdAt)}</p>
+                    <p className="text-xs text-slate-400">{t('admin.reports.by', { name: r.reporterName })} · {formatShortStamp(r.createdAt)}</p>
                   </div>
-                  <button type="button" onClick={() => setReport(r)} className="h-8 px-3 rounded-lg bg-brand text-white text-xs font-semibold">Traiter</button>
+                  <button type="button" onClick={() => setReport(r)} className="h-8 px-3 rounded-lg bg-brand text-white text-xs font-semibold">{t('admin.reports.handle')}</button>
                 </li>
               ))}
             </ul>
@@ -71,18 +71,18 @@ export default function AdminReportsPage() {
 
       {tab === 'reviews' && (
         <AdminCard>
-          {reviews === null ? <EmptyRow>Chargement…</EmptyRow> : reviews.length === 0 ? <EmptyRow>Aucun avis signalé.</EmptyRow> : (
+          {reviews === null ? <EmptyRow>{t('shell.bell.loading')}</EmptyRow> : reviews.length === 0 ? <EmptyRow>{t('admin.reports.noReviews')}</EmptyRow> : (
             <ul className="divide-y divide-slate-100">
               {reviews.map((r) => (
                 <li key={r.review.id} className="flex flex-wrap items-center gap-3 py-3">
                   <div className="min-w-[220px] flex-1">
-                    <p className="text-sm text-navy"><strong>{r.review.author.name}</strong> sur <strong>{r.subjectName}</strong>
-                      <span className="ml-2 inline-flex text-amber-400" aria-label={`${r.review.rating} sur 5`}>{Array.from({ length: r.review.rating }, (_, i) => <Star key={i} className="w-3.5 h-3.5 fill-current" />)}</span>
+                    <p className="text-sm text-navy"><strong>{r.review.author.name}</strong> {t('admin.reports.on')} <strong>{r.subjectName}</strong>
+                      <span className="ml-2 inline-flex text-amber-400" aria-label={t('reviews.card.outOf5', { n: r.review.rating })}>{Array.from({ length: r.review.rating }, (_, i) => <Star key={i} className="w-3.5 h-3.5 fill-current" />)}</span>
                     </p>
                     <p className="text-sm text-slate-600">« {r.review.comment} »</p>
-                    <p className="text-xs text-slate-400">{r.reportsCount} signalement(s) : {r.reasons.map((x) => REASON[x]).join(', ')} · {formatShortStamp(r.review.createdAt)}</p>
+                    <p className="text-xs text-slate-400">{t('admin.reports.count', { count: r.reportsCount })} : {r.reasons.map((x) => reasonLabel(x)).join(', ')} · {formatShortStamp(r.review.createdAt)}</p>
                   </div>
-                  <button type="button" onClick={() => setReview(r)} className="h-8 px-3 rounded-lg bg-brand text-white text-xs font-semibold">Décider</button>
+                  <button type="button" onClick={() => setReview(r)} className="h-8 px-3 rounded-lg bg-brand text-white text-xs font-semibold">{t('admin.decide')}</button>
                 </li>
               ))}
             </ul>
@@ -93,24 +93,24 @@ export default function AdminReportsPage() {
       {report && (
         <DecisionDialog<ReportDecision>
           open onOpenChange={(o) => { if (!o) setReport(null); }}
-          title={`Signalement — ${report.targetLabel}`}
-          description={`${REASON[report.reason]} · ${TARGET[report.targetType]}`}
+          title={t('admin.reports.reportTitle', { label: report.targetLabel })}
+          description={`${reasonLabel(report.reason)} · ${targetLabel(report.targetType)}`}
           options={[
-            { value: 'dismiss', label: 'Classer sans suite' },
-            { value: 'warn_user', label: 'Avertir l’utilisateur', negative: true },
-            { value: 'remove_content', label: 'Retirer le contenu', negative: true },
-            { value: 'suspend_user', label: 'Suspendre le compte', negative: true },
+            { value: 'dismiss', label: t('admin.reports.dismiss') },
+            { value: 'warn_user', label: t('admin.reports.warn'), negative: true },
+            { value: 'remove_content', label: t('admin.reports.removeContent'), negative: true },
+            { value: 'suspend_user', label: t('admin.users.suspendAccount'), negative: true },
           ]}
-          onConfirm={async (d, reason) => { await adminService.reportDecision(guard.actor, report.id, d, reason); showToast('Signalement traité et journalisé'); load(); }}
+          onConfirm={async (d, reason) => { await adminService.reportDecision(guard.actor, report.id, d, reason); showToast(t('admin.decisionSaved')); load(); }}
         />
       )}
       {review && (
         <DecisionDialog<ReviewDecision>
           open onOpenChange={(o) => { if (!o) setReview(null); }}
-          title={`Avis de ${review.review.author.name}`}
-          description={`Sur ${review.subjectName}`}
-          options={[{ value: 'keep', label: 'Conserver l’avis (signalement non fondé)' }, { value: 'remove', label: 'Retirer l’avis', negative: true }]}
-          onConfirm={async (d, reason) => { await adminService.reviewDecision(guard.actor, review.review.id, d, reason); showToast(d === 'remove' ? 'Avis retiré (audit enregistré)' : 'Avis conservé'); load(); }}
+          title={t('reviews.card.by', { name: review.review.author.name })}
+          description={t('admin.reports.about', { name: review.subjectName })}
+          options={[{ value: 'keep', label: t('admin.reports.keep') }, { value: 'remove', label: t('admin.reports.remove'), negative: true }]}
+          onConfirm={async (d, reason) => { await adminService.reviewDecision(guard.actor, review.review.id, d, reason); showToast(d === 'remove' ? t('admin.reports.removed') : t('admin.reports.kept')); load(); }}
         />
       )}
       {toastNode}

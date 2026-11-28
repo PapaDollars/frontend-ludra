@@ -1,19 +1,14 @@
 // lib/adminPermissions.ts — Permissions back-office (M16). Le serveur reste seul juge (RBAC §6.1).
 import type { AdminPermission } from '@/types';
+import { tr } from '@/language/i18n';
 
-export const ADMIN_PERMISSIONS: { value: AdminPermission; label: string }[] = [
-  { value: 'manage_users', label: 'Utilisateurs (voir, modifier, désactiver)' },
-  { value: 'add_admin', label: 'Créer des administrateurs et attribuer des permissions' },
-  { value: 'manage_properties', label: 'Modération des annonces' },
-  { value: 'add_property', label: 'Publier pour le compte d’un utilisateur' },
-  { value: 'review_kyc', label: 'Vérifications KYC et preuves (formation, habilitation)' },
-  { value: 'moderate_reviews', label: 'Modération des avis' },
-  { value: 'handle_reports', label: 'Traitement des signalements' },
-  { value: 'view_payments', label: 'Consultation des paiements' },
-  { value: 'manage_payments', label: 'Rapprochement des paiements' },
-  { value: 'manage_settings', label: 'Paramètres produit (prix, plans, classement, catégories)' },
-  { value: 'view_audit', label: 'Journal d’audit' },
+export const ADMIN_PERMISSION_CODES: AdminPermission[] = [
+  'manage_users', 'add_admin', 'manage_properties', 'add_property', 'review_kyc', 'moderate_reviews',
+  'handle_reports', 'view_payments', 'manage_payments', 'manage_settings', 'view_audit',
 ];
+
+/** Permissions avec leur libellé dans la langue courante (à appeler au rendu). */
+export const adminPermissions = () => ADMIN_PERMISSION_CODES.map((value) => ({ value, label: tr(`admin.perm.${value}`) }));
 
 interface AdminLike {
   role?: string;

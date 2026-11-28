@@ -1,4 +1,10 @@
+import { isLiveEndpoint, NotLiveError } from './liveEndpoints';
+import i18n, { currentLanguage, tr } from '@/language/i18n';
+
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+/** Mode mixte : seules les routes livrées par le backend partent sur le réseau (voir lib/mock.ts). */
+// Modes `mixed` et réel : seules les routes livrées (liveEndpoints.ts) partent vers l'API.
+const MIXED = ['mixed', 'false'].includes(process.env.NEXT_PUBLIC_USE_MOCKS ?? '');
 
 /** Erreur HTTP de l'API : conserve le statut et le code métier éventuel. */
 export class ApiError extends Error {
@@ -13,6 +19,20 @@ export class ApiError extends Error {
     this.name = 'ApiError';
   }
 }
+
+/**
+ * Message d'erreur dans la langue de l'interface. Le backend répond en français : en anglais, on affiche
+ * le texte du code métier (errors.code.*) ou, à défaut, celui du statut HTTP (errors.status.*).
+ */
+export function localizeApiMessage(message: string, status: number, code?: string): string {
+  if (currentLanguage() === 'fr') return message;
+  if (code && i18n.exists(`errors.code.${code}`)) return tr(`errors.code.${code}`);
+  if (i18n.exists(`errors.status.${status}`)) return tr(`errors.status.${status}`);
+  return status >= 500 ? tr('errors.status.500') : tr('errors.generic');
+}
+
+const fail = (message: string, status: number, code?: string, errors?: ApiError['errors']) =>
+  new ApiError(localizeApiMessage(message, status, code), status, code, errors);
 
 const getToken = (): string | null => {
   if (typeof window === 'undefined') return null;
@@ -99,6 +119,8 @@ async function request<T = any>(
   options: RequestOptions = {}
 ): Promise<T> {
   const { auth = true, retry = true, ...fetchOptions } = options;
+  const method = (fetchOptions.method ?? 'GET').toUpperCase();
+  if (MIXED && !isLiveEndpoint(method, endpoint, fetchOptions.body)) throw new NotLiveError(method, endpoint);
 
   const headers: Record<string, string> = {
     ...(fetchOptions.body && !(fetchOptions.body instanceof FormData)
@@ -121,9 +143,9 @@ async function request<T = any>(
     const errorData = await response.json();
     if (errorData.code === 'ACCOUNT_DISABLED') {
       forceSignOut();
-      throw new ApiError(errorData.message || 'Votre compte a été restreint. Déconnexion en cours…', 403, errorData.code);
+      throw fail(errorData.message || tr('errors.code.ACCOUNT_DISABLED'), 403, errorData.code);
     }
-    throw new ApiError(errorData.message || 'Accès refusé.', 403, errorData.code);
+    throw fail(errorData.message || tr('errors.status.403'), 403, errorData.code);
   }
 
   if (response.status === 401 && retry && auth) {
@@ -144,7 +166,7 @@ async function request<T = any>(
 
     // Tout a échoué → déconnecter proprement l'utilisateur
     forceSignOut();
-    throw new Error('Session expirée. Reconnexion en cours…');
+    throw new Error(tr('errors.sessionExpired'));
   }
 
   const data = await response.json();
@@ -153,9 +175,9 @@ async function request<T = any>(
     // Si le backend renvoie des erreurs de validation détaillées, les inclure
     if (data.errors && Array.isArray(data.errors) && data.errors.length > 0) {
       const details = data.errors.map((e: any) => e.msg || e.message || '').filter(Boolean).join(' • ');
-      throw new ApiError(details || data.message || `Erreur ${response.status}`, response.status, data.code, data.errors);
+      throw fail(details || data.message || `Erreur ${response.status}`, response.status, data.code, data.errors);
     }
-    throw new ApiError(data.message || `Erreur ${response.status}`, response.status, data.code);
+    throw fail(data.message || `Erreur ${response.status}`, response.status, data.code);
   }
 
   return data;
@@ -163,6 +185,7 @@ async function request<T = any>(
 
 /** Télécharge un fichier authentifié (ex. export CSV) sous forme de Blob. */
 export async function downloadBlob(endpoint: string): Promise<Blob> {
+  if (MIXED && !isLiveEndpoint('GET', endpoint)) throw new NotLiveError('GET', endpoint);
   const token = getToken();
   const res = await fetch(`${BASE_URL}${endpoint}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
   if (!res.ok) {

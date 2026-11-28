@@ -10,7 +10,11 @@ export const feedService = {
   /** GET /feed?universe=&city=&cursor=&limit= — public (token optionnel pour isFavorite). */
   getFeed(query: FeedQuery = {}) {
     return withMock(
-      () => { const page = mockFeed(query); return { ...page, items: page.items.filter(isPubliclyVisible).filter(isModerationVisible).map(applySaved) }; },
+      () => {
+        const page = mockFeed(query);
+        const items = page.items.filter(isPubliclyVisible).filter(isModerationVisible);
+        return { ...page, items: items.map(applySaved) };
+      },
       async () => {
         const qs = toQuery(query);
         const res = await api.get<ApiResponse<FeedPage>>(`/feed${qs ? `?${qs}` : ''}`);

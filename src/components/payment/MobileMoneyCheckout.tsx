@@ -2,6 +2,7 @@
 
 import { FormEvent, ReactNode, useEffect, useState } from 'react';
 import { CheckCircle2, Loader2, XCircle } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/utilis/utils';
 import { formatAmount } from '@/utilis/format';
@@ -45,6 +46,7 @@ export function MobileMoneyCheckout({
   open, onOpenChange, payment, title, description, icon, itemLabel, amount, amountSuffix = '',
   defaultPhone, footnote, paidContent, paidTitle,
 }: MobileMoneyCheckoutProps) {
+  const { t } = useTranslation();
   const { phase, error } = payment;
   const [operator, setOperator] = useState<MobileMoneyOperator>('mtn_momo');
   const [phone, setPhone] = useState(defaultPhone ?? '');
@@ -55,7 +57,7 @@ export function MobileMoneyCheckout({
   const submit = (e: FormEvent) => {
     e.preventDefault();
     const normalized = normalizeCmPhone(phone);
-    if (!normalized) return setPhoneError('Numéro Mobile Money invalide (ex. 6 77 12 34 56).');
+    if (!normalized) return setPhoneError(t('ui.momo.phoneInvalid'));
     setPhoneError(null);
     payment.start(operator, normalized);
   };
@@ -71,15 +73,15 @@ export function MobileMoneyCheckout({
         return (
           <button form="momo-form" type="submit" disabled={busy} className={primary}>
             {busy && <Loader2 className="w-4 h-4 animate-spin" />}
-            {busy ? 'Envoi de la demande…' : `Payer ${priceLabel}`}
+            {busy ? t('ui.momo.sending') : t('ui.momo.pay', { price: priceLabel })}
           </button>
         );
       case 'timeout':
-        return <button type="button" onClick={payment.resume} className={primary}>Vérifier à nouveau</button>;
+        return <button type="button" onClick={payment.resume} className={primary}>{t('ui.momo.checkAgain')}</button>;
       case 'failed':
-        return <button type="button" onClick={payment.retry} className={primary}>Réessayer</button>;
+        return <button type="button" onClick={payment.retry} className={primary}>{t('common.retry')}</button>;
       case 'paid':
-        return <button type="button" onClick={() => onOpenChange(false)} className="w-full h-11 rounded-lg border border-slate-200 text-sm font-semibold text-navy">Fermer</button>;
+        return <button type="button" onClick={() => onOpenChange(false)} className="w-full h-11 rounded-lg border border-slate-200 text-sm font-semibold text-navy">{t('ui.close')}</button>;
       default:
         return null;
     }
@@ -96,7 +98,7 @@ export function MobileMoneyCheckout({
           </div>
 
           <fieldset disabled={busy} className="flex flex-col gap-2">
-            <legend className="text-xs font-medium text-slate-500 mb-1.5">Moyen de paiement</legend>
+            <legend className="text-xs font-medium text-slate-500 mb-1.5">{t('account.receipt.method')}</legend>
             <div className="grid grid-cols-2 gap-2">
               {OPERATORS.map((op) => (
                 <label
@@ -114,7 +116,7 @@ export function MobileMoneyCheckout({
             </div>
           </fieldset>
 
-          <Field label="Numéro Mobile Money à débiter" htmlFor="momo-phone" error={phoneError ?? undefined}>
+          <Field label={t('ui.momo.phone')} htmlFor="momo-phone" error={phoneError ?? undefined}>
             <TextInput
               id="momo-phone"
               type="tel"
@@ -136,10 +138,9 @@ export function MobileMoneyCheckout({
       {phase === 'pending' && (
         <div className="flex flex-col items-center text-center gap-3 py-4" role="status">
           <Loader2 className="w-10 h-10 text-brand animate-spin" />
-          <p className="font-semibold text-navy">Validez le paiement sur votre téléphone</p>
+          <p className="font-semibold text-navy">{t('ui.momo.pendingTitle')}</p>
           <p className="text-sm text-slate-500">
-            Une demande de {priceLabel} vient d&apos;être envoyée. Confirmez-la avec votre code secret Mobile Money.
-            Ne communiquez jamais ce code à personne.
+            {t('ui.momo.pendingText', { price: priceLabel })}
           </p>
         </div>
       )}
@@ -147,10 +148,9 @@ export function MobileMoneyCheckout({
       {phase === 'timeout' && (
         <div className="flex flex-col items-center text-center gap-3 py-4" role="status">
           <Loader2 className="w-10 h-10 text-slate-300" />
-          <p className="font-semibold text-navy">Confirmation pas encore reçue</p>
+          <p className="font-semibold text-navy">{t('ui.momo.timeoutTitle')}</p>
           <p className="text-sm text-slate-500">
-            Rien n&apos;est activé tant que l&apos;opérateur n&apos;a pas confirmé. Si vous avez validé, vérifiez à nouveau
-            dans un instant : vous ne serez pas débité deux fois.
+            {t('ui.momo.timeoutText')}
           </p>
         </div>
       )}
@@ -158,7 +158,7 @@ export function MobileMoneyCheckout({
       {phase === 'failed' && (
         <div className="flex flex-col items-center text-center gap-3 py-4" role="alert">
           <XCircle className="w-10 h-10 text-red-500" />
-          <p className="font-semibold text-navy">Paiement non abouti</p>
+          <p className="font-semibold text-navy">{t('ui.momo.failedTitle')}</p>
           <p className="text-sm text-slate-500">{error}</p>
         </div>
       )}
@@ -172,7 +172,7 @@ export function MobileMoneyCheckout({
           {error ? (
             <div className="text-center">
               <p className="text-sm text-red-600 mb-2">{error}</p>
-              <button type="button" onClick={payment.retryOnPaid} className="text-sm font-semibold text-brand underline">Réessayer</button>
+              <button type="button" onClick={payment.retryOnPaid} className="text-sm font-semibold text-brand underline">{t('common.retry')}</button>
             </div>
           ) : paidContent}
         </div>

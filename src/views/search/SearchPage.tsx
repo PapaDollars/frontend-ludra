@@ -3,20 +3,22 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Bell, SlidersHorizontal } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/utilis/utils';
 import URL from '@/utilis/url/url_front';
+import { formatNumber } from '@/utilis/format';
 import { useRole } from '@/hooks/useRole';
 import { searchService } from '@/services/search.service';
 import {
   activeFilterCount, cleanFilters, filtersFromQuery, filtersToQuery, resetPanel,
 } from '@/lib/searchFilters';
-import type { SavedSearch, SearchFilters, SearchOptions, SearchSort, SearchSuggestion, Universe } from '@/types';
+import type { SavedSearch, SearchFilters, SearchOptions, SearchSort, SearchSuggestion } from '@/types';
 import { ShellColumns } from '@/components/shell/ShellColumns';
 import { Modal } from '@/components/ui/Modal';
 import { SelectInput } from '@/components/ui/Form';
 import { useToast } from '@/components/ui/Toast';
-import { ChipTabs, UNIVERSE_TABS } from '@/views/feed/components/FeedTabs';
+import { ChipTabs, universeTabs } from '@/views/feed/components/FeedTabs';
 
 import { SearchBox } from './components/SearchBox';
 import { FiltersForm } from './components/FiltersForm';
@@ -28,20 +30,7 @@ import { describeFilters } from './describeFilters';
 /** Dernière recherche, restaurée quand on revient sur /recherche sans paramètres. */
 const LAST_SEARCH_KEY = 'ludra.search.last';
 
-const PANEL_TITLE: Record<Universe, [string, string]> = {
-  immobilier: ['Rechercher un bien', 'offre'],
-  personnel: ['Rechercher un profil', 'profil'],
-  services: ['Rechercher un prestataire', 'prestataire'],
-};
-
-const SORTS: { value: SearchSort; label: string }[] = [
-  { value: 'pertinence', label: 'Pertinence' },
-  { value: 'recent', label: 'Plus récents' },
-  { value: 'prix_asc', label: 'Prix croissant' },
-  { value: 'prix_desc', label: 'Prix décroissant' },
-];
-
-const plural = (n: number, word: string) => `${n.toLocaleString('fr-FR')} ${word}${n > 1 ? 's' : ''}`;
+const SORTS: SearchSort[] = ['pertinence', 'recent', 'prix_asc', 'prix_desc'];
 
 /**
  * Module 02 — Recherche & filtres.
@@ -49,6 +38,7 @@ const plural = (n: number, word: string) => `${n.toLocaleString('fr-FR')} ${word
  * le panneau édite un brouillon dont le nombre de résultats est mis à jour en direct.
  */
 export default function SearchPage() {
+  const { t } = useTranslation();
   const router = useRouter();
   const queryString = useSearchParams().toString();
   const { isAuthenticated } = useRole();
@@ -81,7 +71,7 @@ export default function SearchPage() {
   }, [appliedKey, restoring]);
 
   useEffect(() => {
-    searchService.getOptions().then(setOptions).catch(() => showToast('Filtres indisponibles pour le moment'));
+    searchService.getOptions().then(setOptions).catch(() => showToast(t('search.toast.optionsFailed')));
   }, [showToast]);
 
   // Le brouillon suit les filtres appliqués (navigation, recherche sauvegardée…)
@@ -121,10 +111,10 @@ export default function SearchPage() {
   const guard = (fn: (s: SavedSearch) => Promise<void>) => (s: SavedSearch) =>
     fn(s).catch((e: Error) => showToast(e.message));
 
-  const [panelTitle, unit] = PANEL_TITLE[applied.universe];
+  const panelTitle = t(`search.panel.${applied.universe}`);
   const dirty = draftKey !== appliedKey;
   const filterCount = activeFilterCount(applied);
-  const applyLabel = draftCount === null ? 'Afficher les résultats' : `Afficher ${plural(draftCount, unit)}`;
+  const applyLabel = draftCount === null ? t('search.showResults') : t(`search.show.${applied.universe}`, { count: draftCount, n: formatNumber(draftCount) });
 
   const applyButton = (className?: string) => (
     <button
@@ -137,7 +127,7 @@ export default function SearchPage() {
   );
   const resetButton = (
     <button type="button" onClick={onReset} className="h-11 px-4 rounded-lg text-sm font-medium text-slate-600 hover:bg-surface">
-      Réinitialiser
+      {t('search.reset')}
     </button>
   );
 
@@ -145,15 +135,15 @@ export default function SearchPage() {
     <ShellColumns>
       <div className="flex flex-col gap-3 md:gap-4 pt-3 md:pt-0">
         <div className="px-4 md:px-0">
-          <h1 className="hidden md:block text-xl font-bold text-navy mb-3">Recherche</h1>
+          <h1 className="hidden md:block text-xl font-bold text-navy mb-3">{t('shell.nav.search')}</h1>
           <SearchBox value={applied.q ?? ''} onSubmit={(q) => apply({ ...applied, q: q || undefined })} onPickSuggestion={onPickSuggestion} />
         </div>
 
         <ChipTabs
-          tabs={UNIVERSE_TABS}
+          tabs={universeTabs(t)}
           value={applied.universe}
           onChange={(u) => apply(cleanFilters({ ...applied, universe: u }))}
-          label="Univers de recherche"
+          label={t('search.universes')}
         />
 
         <SavedSearchesBar saved={saved} onApply={onApplySaved} onToggleAlert={guard(toggleAlert)} onRemove={guard(remove)} />
@@ -162,7 +152,7 @@ export default function SearchPage() {
         <section aria-labelledby="filters-title" className="hidden md:block bg-white rounded-2xl border border-slate-200 p-5">
           <div className="mb-4">
             <h2 id="filters-title" className="text-lg font-semibold text-navy">{panelTitle}</h2>
-            <p className="text-xs text-slate-500">Filtres rapides, résultats immédiats, recherches sauvegardables.</p>
+            <p className="text-xs text-slate-500">{t('search.panelHint')}</p>
           </div>
           <FiltersForm idPrefix="desk" value={draft} onChange={setDraft} options={options} />
           <div className="flex items-center justify-end gap-2 mt-5">
@@ -179,7 +169,7 @@ export default function SearchPage() {
             className="w-full h-11 flex items-center justify-center gap-2 rounded-lg bg-white border border-slate-200 text-sm font-semibold text-navy"
           >
             <SlidersHorizontal className="w-4 h-4" />
-            Filtres{filterCount > 0 && <span className="rounded-full bg-brand text-white text-[11px] px-1.5">{filterCount}</span>}
+            {t('search.filters')}{filterCount > 0 && <span className="rounded-full bg-brand text-white text-[11px] px-1.5">{filterCount}</span>}
           </button>
         </div>
 
@@ -191,16 +181,16 @@ export default function SearchPage() {
               header={(total) => (
                 <div className="flex items-center gap-2 px-4 md:px-0">
                   <p className="text-sm font-semibold text-navy mr-auto" aria-live="polite">
-                    {total === null ? 'Recherche…' : plural(total, 'résultat')}
+                    {total === null ? t('search.searching') : t('search.results', { count: total, n: formatNumber(total) })}
                   </p>
-                  <label className="sr-only" htmlFor="search-sort">Trier par</label>
+                  <label className="sr-only" htmlFor="search-sort">{t('search.sortBy')}</label>
                   <SelectInput
                     id="search-sort"
                     value={applied.sort ?? 'pertinence'}
                     onChange={(e) => apply({ ...applied, sort: e.target.value as SearchSort })}
                     className="!w-auto h-9"
                   >
-                    {SORTS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+                    {SORTS.map((s) => <option key={s} value={s}>{t(`search.sort.${s}`)}</option>)}
                   </SelectInput>
                   <button
                     type="button"
@@ -208,8 +198,8 @@ export default function SearchPage() {
                     className="h-9 px-3 inline-flex items-center gap-1.5 rounded-lg border border-brand text-brand text-sm font-semibold hover:bg-brand-50"
                   >
                     <Bell className="w-4 h-4" />
-                    <span className="hidden sm:inline">Enregistrer</span>
-                    <span className="sr-only sm:hidden">Enregistrer la recherche</span>
+                    <span className="hidden sm:inline">{t('search.save')}</span>
+                    <span className="sr-only sm:hidden">{t('search.saveSearch')}</span>
                   </button>
                 </div>
               )}
@@ -233,7 +223,7 @@ export default function SearchPage() {
         defaultName={describeFilters(applied, options)}
         onSave={async (name, alertEnabled) => {
           await create({ name, alertEnabled, filters: applied });
-          showToast(alertEnabled ? 'Recherche enregistrée — alerte activée' : 'Recherche enregistrée');
+          showToast(alertEnabled ? t('search.toast.savedWithAlert') : t('search.toast.saved'));
         }}
       />
       {toastNode}

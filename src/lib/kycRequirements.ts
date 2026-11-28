@@ -1,8 +1,10 @@
 // lib/kycRequirements.ts — Pièces requises par profil (M07). Le serveur applique les mêmes règles.
 import type { KycDocumentType, KycDossier, KycProfile, KycStatus } from '@/types';
+import { tr } from '@/language/i18n';
 
 export interface KycRequirement {
   key: string;
+  /** Libellés traduits (calculés à l'appel de requirementsFor). */
   label: string;
   hint: string;
   kind: 'document' | 'location';
@@ -12,21 +14,22 @@ export interface KycRequirement {
   sides?: ('recto' | 'verso')[];
 }
 
-const IDENTITY: KycRequirement = {
-  key: 'identity', kind: 'document', label: "Carte d'identité", hint: 'Recto / verso lisibles, en cours de validité', docTypes: ['identity'], sides: ['recto', 'verso'],
-};
+const req = (key: string, textKey: string, rest: Omit<KycRequirement, 'key' | 'label' | 'hint'>): KycRequirement => ({
+  key, label: tr(`certification.req.${textKey}.label`), hint: tr(`certification.req.${textKey}.hint`), ...rest,
+});
 
 export function requirementsFor(profile: KycProfile): KycRequirement[] {
+  const identity = req('identity', 'identity', { kind: 'document', docTypes: ['identity'], sides: ['recto', 'verso'] });
   return profile === 'owner'
     ? [
-      IDENTITY,
-      { key: 'property_proof', kind: 'document', label: 'Preuve liée au bien', hint: 'Titre foncier, attestation ou justificatif selon le cas', docTypes: ['property_proof'] },
-      { key: 'location', kind: 'location', label: 'Localisation du bien', hint: 'Quartier + point carte' },
+      identity,
+      req('property_proof', 'propertyProof', { kind: 'document', docTypes: ['property_proof'] }),
+      req('location', 'ownerLocation', { kind: 'location' }),
     ]
     : [
-      IDENTITY,
-      { key: 'professional', kind: 'document', label: 'Carte professionnelle ou mandat', hint: 'Preuve de qualité : carte pro, mandat de gestion ou de vente', docTypes: ['professional_card', 'mandate'] },
-      { key: 'location', kind: 'location', label: 'Biens / localisations', hint: 'Au moins un lieu où vous exercez' },
+      identity,
+      req('professional', 'professional', { kind: 'document', docTypes: ['professional_card', 'mandate'] }),
+      req('location', 'agentLocation', { kind: 'location' }),
     ];
 }
 
@@ -42,14 +45,8 @@ export const missingRequirements = (d: KycDossier) =>
 /** Statuts où l'utilisateur peut modifier son dossier. */
 export const KYC_EDITABLE: KycStatus[] = ['a_completer', 'rejete', 'expire'];
 
-export const KYC_STATUS_LABEL: Record<KycStatus, string> = {
-  a_completer: 'À compléter',
-  soumis: 'Soumis',
-  en_revue: 'En revue',
-  verifie: 'Vérifié',
-  rejete: 'Rejeté',
-  expire: 'Expiré',
-};
+/** Libellé d'un statut de vérification, dans la langue de l'interface. */
+export const kycStatusLabel = (status: KycStatus) => tr(`certification.status.${status}`);
 
 export const KYC_FILE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
 export const KYC_MAX_BYTES = 10 * 1024 * 1024;

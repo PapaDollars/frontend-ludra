@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { tr } from '@/language/i18n';
 import { searchService } from '@/services/search.service';
 import type { SavedSearch, SavedSearchInput } from '@/types';
 
@@ -28,7 +29,7 @@ export function useSavedSearches(enabled: boolean) {
       setSaved((prev) => prev.map((x) => (x.id === s.id ? updated : x)));
     } catch {
       setSaved((prev) => prev.map((x) => (x.id === s.id ? s : x)));
-      throw new Error("Impossible de modifier l'alerte");
+      throw new Error(tr('search.errors.alert'));
     }
   }, []);
 
@@ -38,7 +39,7 @@ export function useSavedSearches(enabled: boolean) {
       await searchService.deleteSaved(s.id);
     } catch {
       setSaved((prev) => [s, ...prev]);
-      throw new Error('Impossible de supprimer la recherche');
+      throw new Error(tr('search.errors.remove'));
     }
   }, []);
 

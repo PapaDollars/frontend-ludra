@@ -1,14 +1,14 @@
+'use client';
+
 import { AlertCircle, Check, CheckCheck, Clock, ShieldAlert } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { cn } from '@/utilis/utils';
 import { formatClock } from '@/utilis/format';
 import type { MessageModeration } from '@/types';
 import type { UiMessage } from '../useConversation';
+import { TranslateToggle, useTranslatedText } from '@/components/ui/TranslatedText';
 
-const MODERATION_NOTE: Record<MessageModeration, string> = {
-  contact_masked: 'Coordonnées masquées : utilisez le contact direct sécurisé.',
-  link_blocked: 'Lien retiré par sécurité.',
-  image_rejected: 'Image refusée par le contrôle.',
-};
+const MODERATION: MessageModeration[] = ['contact_masked', 'link_blocked', 'image_rejected'];
 
 interface MessageBubbleProps {
   message: UiMessage;
@@ -17,6 +17,9 @@ interface MessageBubbleProps {
 }
 
 export function MessageBubble({ message: m, read, onRetry }: MessageBubbleProps) {
+  const { t } = useTranslation();
+  // Message reçu : traduction à la demande, jamais enregistrée côté serveur (privé)
+  const translation = useTranslatedText(m.kind !== 'system' && !m.fromMe ? m.text : null, { mode: 'manual', isPrivate: true });
   if (m.kind === 'system') {
     return (
       <p className="mx-auto max-w-sm rounded-lg bg-caution-50 px-3 py-2 text-center text-xs text-amber-900">{m.text}</p>
@@ -34,27 +37,28 @@ export function MessageBubble({ message: m, read, onRetry }: MessageBubbleProps)
         )}
       >
         {m.image && (
-          <img src={m.image.url} alt="Image envoyée" className="mb-1 max-h-64 rounded-lg object-cover" />
+          <img src={m.image.url} alt={t('messages.bubble.image')} className="mb-1 max-h-64 rounded-lg object-cover" />
         )}
-        {m.text}
+        {m.fromMe ? m.text : translation.text}
       </div>
+      {!m.fromMe && <TranslateToggle state={translation} className="mt-0.5 text-[11px]" />}
 
       {m.moderation?.map((flag) => (
         <p key={flag} className="mt-1 inline-flex items-center gap-1 text-[11px] text-caution">
-          <ShieldAlert className="w-3 h-3" /> {MODERATION_NOTE[flag]}
+          <ShieldAlert className="w-3 h-3" /> {MODERATION.includes(flag) ? t(`messages.moderation.${flag}`) : flag}
         </p>
       ))}
 
       <span className="mt-0.5 inline-flex items-center gap-1 text-[10px] text-slate-400">
         {formatClock(m.createdAt)}
-        {mine && m.local === 'sending' && <Clock className="w-3 h-3" aria-label="Envoi en cours" />}
+        {mine && m.local === 'sending' && <Clock className="w-3 h-3" aria-label={t('messages.bubble.sending')} />}
         {mine && !m.local && (read
-          ? <CheckCheck className="w-3.5 h-3.5 text-brand" aria-label="Lu" />
-          : <Check className="w-3.5 h-3.5" aria-label="Envoyé" />)}
+          ? <CheckCheck className="w-3.5 h-3.5 text-brand" aria-label={t('messages.bubble.read')} />
+          : <Check className="w-3.5 h-3.5" aria-label={t('messages.bubble.sent')} />)}
       </span>
       {m.local === 'failed' && (
         <button type="button" onClick={() => onRetry(m)} className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-red-600 font-medium">
-          <AlertCircle className="w-3 h-3" /> Non envoyé · Réessayer
+          <AlertCircle className="w-3 h-3" /> {t('messages.bubble.failed')}
         </button>
       )}
     </div>

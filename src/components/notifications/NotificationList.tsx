@@ -9,6 +9,7 @@ import { cn } from '@/utilis/utils';
 import { timeAgo } from '@/utilis/format';
 import { notificationService } from '@/services/notification.service';
 import type { AppNotification, NotificationKind } from '@/types';
+import { TranslatedText } from '@/components/ui/TranslatedText';
 
 const ICON: Record<NotificationKind, [LucideIcon, string]> = {
   message: [MessageCircle, 'text-trust bg-trust-50'],
@@ -72,8 +73,9 @@ export function NotificationList({ items, onOpen, compact }: NotificationListPro
           <>
             <span className={cn('w-9 h-9 shrink-0 rounded-full flex items-center justify-center', tone)}><Icon className="w-4 h-4" /></span>
             <span className="min-w-0 flex-1">
-              <span className={cn('block text-sm text-navy', !n.read && 'font-semibold')}>{n.title}</span>
-              <span className={cn('block text-xs text-slate-500', compact && 'truncate')}>{n.body}</span>
+              {/* Texte généré par le serveur (en français) : traduit automatiquement si l'interface est en anglais */}
+              <TranslatedText as="span" text={n.title} isPrivate hideToggle className={cn('block text-sm text-navy', !n.read && 'font-semibold')} />
+              <TranslatedText as="span" text={n.body} isPrivate hideToggle className={cn('block text-xs text-slate-500', compact && 'truncate')} />
               <span className="block text-[11px] text-slate-400">{timeAgo(n.createdAt)}</span>
             </span>
             {!n.read && <span className="mt-1.5 w-2 h-2 shrink-0 rounded-full bg-brand" aria-label={t('shell.bell.unread')} />}

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { CursorPage } from '@/types';
+import { tr } from '@/language/i18n';
 
 /**
  * Liste paginée par curseur (scroll infini).
@@ -38,7 +39,7 @@ export function useCursorList<T extends { id: string }>(
       if (page.total !== undefined) setTotal(page.total);
     } catch (e) {
       if (id !== requestId.current) return;
-      setError(e instanceof Error ? e.message : 'Impossible de charger les offres.');
+      setError(e instanceof Error ? e.message : tr('errors.loadListings'));
     } finally {
       if (id === requestId.current) {
         setLoading(false);

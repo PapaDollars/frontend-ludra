@@ -1,0 +1,132 @@
+{
+  "unavailable": "Plans indisponibles.",
+  "activeUntil": "Plan <b>{{plan}}</b> actif jusqu'au {{date}}.",
+  "card": {
+    "label": "Plan {{name}}",
+    "recommended": "Conseillé",
+    "current": "Plan actuel",
+    "validDays_one": "Valable {{count}} jour",
+    "validDays_other": "Valable {{count}} jours",
+    "choose": "Choisir",
+    "days_one": "{{count}} jour",
+    "days_other": "{{count}} jours"
+  },
+  "checkout": {
+    "subscription": "Abonnement {{name}}",
+    "plan": "Plan {{name}}",
+    "description": "Paiement par Mobile Money. Activation dès confirmation de l'opérateur.",
+    "oneMonth": "1 mois",
+    "replaces": "Remplace votre plan {{plan}} dès l'activation.",
+    "activated": "{{name}} activé",
+    "thanks_one": "Merci ! Avantages actifs pour {{count}} jour ({{price}}).",
+    "thanks_other": "Merci ! Avantages actifs pour {{count}} jours ({{price}})."
+  },
+  "candidate": {
+    "paidExtra": "Votre profil remonte dans les résultats. Vos compétences, elles, ne changent pas.",
+    "keepCurrent": "Votre plan actuel reste actif jusqu’à expiration, puis le profil repasse en Gratuit.",
+    "alreadyFree": "Vous êtes déjà sur le plan Gratuit.",
+    "createFirst": "Créez d’abord votre profil candidat (gratuit).",
+    "title": "Abonnements candidats",
+    "intro": "Créer un compte reste gratuit. Les plans augmentent la visibilité et le ciblage.",
+    "noProfile": "Vous n'avez pas encore de profil candidat.",
+    "createFree": "Créer mon profil gratuit",
+    "noGuarantee": "Le salaire n'est jamais garanti.",
+    "noGuaranteeText": "Les fourchettes ciblent des offres, elles ne promettent pas de rémunération.",
+    "ranking": "Le paiement change votre classement, pas vos compétences ni vos badges (« Formé » et « Identité vérifiée » reposent sur des preuves).",
+    "visible": "Plan et date d'expiration visibles dans Mon compte."
+  },
+  "recruiter": {
+    "search": "Rechercher des profils",
+    "title": "Forfaits recruteurs / chefs d'entreprise",
+    "intro": "Accès gradué aux profils, filtres avancés et présélection.",
+    "active": "Forfait <b>{{plan}}</b> actif jusqu'au {{date}}. Les droits sont révoqués à l'expiration.",
+    "sortNote": "Vous pouvez toujours trier par <b>pertinence seule</b>, indépendamment du plan des candidats.",
+    "history": "Historique d'abonnement et factures :",
+    "historyLink": "Mon compte › Paiements"
+  },
+  "owner": {
+    "finishCertif": "Pensez à <a>finaliser votre certification</a> pour afficher le badge.",
+    "intro": "Certification mensuelle + avantages de visibilité.",
+    "kyc": "Certification : <b>{{status}}</b>. Le badge s'affiche quand votre identité est vérifiée.",
+    "completeCertif": "Compléter ma certification",
+    "note": "Un plan payant augmente la visibilité mais ne remplace jamais la pertinence : une annonce non pertinente ne passe pas devant. Toute mise en avant commerciale est signalée « Sponsorisé ». Montants et avantages fixés par LUDRA, susceptibles d'évoluer."
+  },
+  "data": {
+    "cand_gratuit": {
+      "name": "Gratuit",
+      "features": [
+        "Profil créé gratuitement",
+        "Visibilité organique",
+        "Messagerie interne"
+      ]
+    },
+    "oa_verifie": {
+      "name": "Vérifié",
+      "features": [
+        "Badge identité vérifiée",
+        "Profil public rassurant",
+        "Messagerie & avis"
+      ]
+    },
+    "oa_pro": {
+      "name": "Pro",
+      "features": [
+        "Tout Vérifié",
+        "Mise en avant périodique",
+        "Statistiques avancées",
+        "Priorité dans les résultats"
+      ]
+    },
+    "oa_premium": {
+      "name": "Premium",
+      "features": [
+        "Tout Pro",
+        "Plus de boosts sponsorisés",
+        "Support prioritaire",
+        "Rapport performance + reporting"
+      ]
+    },
+    "cand_standard": {
+      "name": "Standard",
+      "features": [
+        "Priorité modérée",
+        "Ciblage postes ~50–80k",
+        "Badge Standard"
+      ]
+    },
+    "cand_premium": {
+      "name": "Premium",
+      "features": [
+        "Priorité la plus forte",
+        "Ciblage postes ~100–200k+",
+        "Badge Premium + stats"
+      ]
+    },
+    "rec_essentiel": {
+      "name": "Essentiel",
+      "features": [
+        "Accès aux meilleurs profils",
+        "Filtres avancés",
+        "Shortlist de candidats"
+      ]
+    },
+    "rec_forme": {
+      "name": "Formé",
+      "features": [
+        "Tout Essentiel",
+        "Priorité aux profils formés",
+        "Badges de formation vérifiée",
+        "Export shortlist"
+      ]
+    },
+    "rec_premium": {
+      "name": "Premium",
+      "features": [
+        "Tout Formé",
+        "Présélection assistée",
+        "Profils premium en tête",
+        "Support prioritaire"
+      ]
+    }
+  }
+}

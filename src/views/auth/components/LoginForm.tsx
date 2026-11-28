@@ -78,7 +78,7 @@ export default function LoginForm({ onSuccess, notice }: LoginFormProps) {
           {t('auth.login.forgotPassword')}
         </Link>
 
-        <AuthButton loading={isLoading}>{isLoading ? 'Connexion en cours…' : t('auth.login.submit')}</AuthButton>
+        <AuthButton loading={isLoading}>{isLoading ? t('auth.login.loading') : t('auth.login.submit')}</AuthButton>
       </form>
     </AuthCard>
   );

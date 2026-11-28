@@ -3,10 +3,12 @@
 import { useEffect } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useSafeSession } from '@/hooks/useSafeSession';
+import { useTranslation } from 'react-i18next';
 import RegisterForm from './components/RegisterForm';
 import URL from '@/utilis/url/url_front';
 
 export default function RegisterPage() {
+  const { t } = useTranslation();
   const { status } = useSafeSession();
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -21,7 +23,7 @@ export default function RegisterPage() {
 
   if (status === 'loading') {
     return (
-      <p className="text-sm text-slate-500">Chargement…</p>
+      <p className="text-sm text-slate-500">{t('shell.bell.loading')}</p>
     );
   }
 

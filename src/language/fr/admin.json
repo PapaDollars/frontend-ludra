@@ -1,0 +1,78 @@
+{
+  "denied": "Cette section est réservée aux administrateurs disposant de la permission correspondante.",
+  "decide": "Décider", "reject": "Rejeter", "decisionSaved": "Décision enregistrée et journalisée",
+  "decision": { "reasonRequired": "Motif obligatoire (5 caractères minimum) : il est communiqué à l’utilisateur et journalisé.", "failed": "Décision impossible.", "confirm": "Confirmer la décision", "legend": "Décision", "reason": "Motif (obligatoire)", "note": "Note interne (facultative)", "logged": "Journalisé avec votre nom et la date." },
+  "perm": {
+    "manage_users": "Utilisateurs (voir, modifier, désactiver)", "add_admin": "Créer des administrateurs et attribuer des permissions", "manage_properties": "Modération des annonces",
+    "add_property": "Publier pour le compte d’un utilisateur", "review_kyc": "Vérifications KYC et preuves (formation, habilitation)", "moderate_reviews": "Modération des avis",
+    "handle_reports": "Traitement des signalements", "view_payments": "Consultation des paiements", "manage_payments": "Rapprochement des paiements",
+    "manage_settings": "Paramètres produit (prix, plans, classement, catégories)", "view_audit": "Journal d’audit"
+  },
+  "role": { "user": "Utilisateur", "landlord": "Propriétaire / agent", "admin": "Administrateur", "proprietaire": "Compte principal" },
+  "users": {
+    "suspended": "Compte suspendu", "reactivated": "Compte réactivé", "roleSaved": "Rôle et permissions mis à jour", "subtitle": "Suspension avec motif ; rôles et permissions réservés à la permission « add_admin ».",
+    "searchPlaceholder": "Nom ou e-mail…", "role": "Rôle", "allRoles": "Tous les rôles", "none": "Aucun utilisateur.", "suspendedPill": "Suspendu", "joined": "inscrit {{date}}",
+    "permissions": "Permissions", "publishFor": "Publier pour", "suspend": "Suspendre", "reactivate": "Réactiver", "suspendTitle": "Suspendre {{name}}",
+    "suspendText": "L'utilisateur est déconnecté et ne peut plus publier ni écrire.", "suspendAccount": "Suspendre le compte"
+  },
+  "queue": { "high": "Priorité élevée", "valide": "Validé", "a_revoir": "À revoir", "a_verifier": "À vérifier" },
+  "dashboard": {
+    "subtitle": "Rendre les règles business et la confiance administrables sans redéploiement.", "paymentsToday": "Paiements du jour", "reports": "Signalements",
+    "queue": "File de modération", "queueEmpty": "Rien à modérer. 🎉", "productSettings": "Paramètres produit", "contactUnlock": "Déblocage contact",
+    "plan": "Plan {{name}}", "candidatePlan": "Candidat {{name}}", "recruiterPlan": "Recruteur {{name}}"
+  },
+  "audit": {
+    "title": "Journal d'audit", "subtitle": "Entrées non modifiables, conservées selon la politique de rétention.", "searchPlaceholder": "Admin, cible, motif…", "actionType": "Type d'action",
+    "domain": { "all": "Toutes les actions", "kyc": "Vérifications", "document": "Consultation de pièces", "listing": "Annonces", "review": "Avis", "report": "Signalements", "payment": "Paiements", "proof": "Preuves", "settings": "Paramètres", "user": "Utilisateurs" },
+    "none": "Aucune entrée.", "by": "par {{name}} ({{role}})", "reason": "motif : « {{reason}} »", "more": "Plus d'entrées",
+    "action": {
+      "kyc_start_review": "Dossier KYC pris en charge", "kyc_approve": "KYC validé", "kyc_reject": "KYC rejeté", "document_view": "Pièce consultée",
+      "listing_approve": "Annonce approuvée", "listing_reject": "Annonce rejetée", "listing_suspend": "Annonce suspendue", "listing_restore": "Annonce rétablie",
+      "listing_sponsor": "Mise en avant activée", "listing_unsponsor": "Mise en avant retirée", "review_keep": "Avis conservé", "review_remove": "Avis retiré",
+      "report_dismiss": "Signalement classé", "report_warn_user": "Utilisateur averti", "report_remove_content": "Contenu retiré", "report_suspend_user": "Compte suspendu (signalement)",
+      "payment_reconcile": "Paiement rapproché", "proof_approve": "Preuve validée", "proof_reject": "Preuve refusée", "settings_update": "Paramètres modifiés",
+      "user_update": "Utilisateur modifié", "user_suspend": "Utilisateur suspendu", "user_restore": "Utilisateur réactivé"
+    }
+  },
+  "settings": {
+    "audience": { "owner_agent": "Propriétaire / Agent", "candidate": "Candidats", "recruiter": "Recruteurs" },
+    "unavailable": "Paramètres indisponibles.", "saved": "Paramètres enregistrés (journalisés). Appliqués sans redéploiement.", "subtitle": "Prix, plans, classement et catégories : appliqués immédiatement côté site.",
+    "save": "Enregistrer les paramètres", "pricePerListing": "Prix par annonce (FCFA)", "range": "Fourchette autorisée : {{min}}–{{max}} FCFA", "ranking": "Classement & visibilité (§11)",
+    "organic": "Quota de résultats organiques (%)", "boost": "Bonus max d'un plan (%)", "boostNote": "Un plan payant reste un bonus borné : il ne fait jamais passer un contenu non pertinent devant.",
+    "plans": "Plans & abonnements", "col": { "plan": "Plan", "price": "Prix (FCFA)", "duration": "Durée", "active": "Actif" }, "always": "Toujours", "activeLower": "actif",
+    "planActive": "{{name}} actif", "planPrice": "Prix {{name}} {{audience}}", "monthly": "Mensuel", "planRecommended": "{{name}} conseillé",
+    "categories": "Catégories « Autres services »", "regulated": "réglementé", "categoryActive": "Catégorie {{name}} active"
+  },
+  "proofs": { "subtitle": "Les badges « Formé » et « Professionnel habilité » ne s'affichent qu'après validation d'une preuve.", "approved": "Validées", "rejected": "Refusées", "none": "Aucune preuve.", "training": "Badge Formé", "license": "Habilitation professionnelle", "approve": "Preuve conforme : activer le badge" },
+  "kyc": {
+    "doc": { "identity": "Carte d'identité", "property_proof": "Preuve liée au bien", "professional_card": "Carte professionnelle", "mandate": "Mandat" },
+    "approved": "Dossier validé : badge activé", "rejected": "Dossier rejeté, motif envoyé", "started": "Dossier pris en charge", "docUnavailable": "Pièce indisponible",
+    "subtitle": "Les pièces ne sont consultables qu'ici, via un lien temporaire ; chaque consultation est journalisée.", "tabsLabel": "Statut des dossiers",
+    "tab": { "soumis": "Soumis", "en_revue": "En revue", "verifie": "Vérifiés", "rejete": "Rejetés" }, "none": "Aucun dossier.",
+    "docsCount_one": "{{count}} pièce", "docsCount_other": "{{count}} pièces", "documents": "Pièces", "docRejected": "Refusée", "docAccepted": "Acceptée", "view": "Consulter",
+    "locations": "Biens / lieux déclarés", "history": "Historique de contrôle", "take": "Prendre en charge", "approve": "Valider", "select": "Sélectionnez un dossier.",
+    "approveTitle": "Valider la certification", "rejectTitle": "Rejeter le dossier", "approveOption": "Identité et justificatifs conformes", "rejectOption": "Rejeter (motif communiqué à l’utilisateur)",
+    "redo": "Pièces à refaire", "tempLink": "Lien temporaire — expire à {{time}}. Consultation journalisée.", "docAlt": "Pièce {{name}}"
+  },
+  "listings": {
+    "status": { "active": "En ligne", "pending_review": "À vérifier", "pending_kyc": "Attente KYC", "paused": "En pause", "rented": "Loué", "archived": "Archivée", "suspended": "Suspendue", "rejected": "Rejetée" },
+    "approve": "Approuver et publier", "suspend": "Suspendre (masquer du public)", "restore": "Rétablir", "subtitle": "Validation, suspension et mise en avant. Toute décision est journalisée.",
+    "filter": "Filtrer les annonces", "tab": { "moderer": "À modérer", "signalees": "Signalées", "active": "En ligne", "suspended": "Suspendues", "all": "Toutes" },
+    "searchPlaceholder": "Titre, publieur, ville…", "none": "Aucune annonce dans cette file.", "unsponsor": "Retirer la mise en avant", "sponsor": "Mettre en avant",
+    "current": "{{name}} — statut actuel : {{status}}"
+  },
+  "reports": {
+    "reason": { "arnaque": "Arnaque / avance", "fausse_annonce": "Fausse annonce", "doublon": "Doublon / spam", "contenu_inapproprie": "Contenu inapproprié", "deja_loue": "Déjà loué", "autre": "Autre" },
+    "target": { "listing": "Annonce", "user": "Utilisateur", "message": "Message", "review": "Avis" },
+    "reportedReviews": "Avis signalés", "subtitle": "Un avis ne peut être retiré que par la modération, avec motif et trace d'audit.", "queues": "Files",
+    "none": "Aucun signalement ouvert.", "onTarget_one": "{{count}} signalement sur cette cible", "onTarget_other": "{{count}} signalements sur cette cible", "by": "Par {{name}}",
+    "handle": "Traiter", "noReviews": "Aucun avis signalé.", "on": "sur", "count_one": "{{count}} signalement", "count_other": "{{count}} signalements",
+    "reportTitle": "Signalement — {{label}}", "dismiss": "Classer sans suite", "warn": "Avertir l’utilisateur", "removeContent": "Retirer le contenu", "about": "Sur {{name}}",
+    "keep": "Conserver l’avis (signalement non fondé)", "remove": "Retirer l’avis", "removed": "Avis retiré (audit enregistré)", "kept": "Avis conservé"
+  },
+  "payments": {
+    "reconciled": "Paiement confirmé auprès de l’opérateur", "reconcileFailed": "Rapprochement impossible", "subtitle": "Un droit n'est accordé qu'au webhook « paid » vérifié. Les anomalies se rapprochent ici.",
+    "allStatuses": "Tous statuts", "allPurposes": "Tous objets", "subscriptions": "Abonnements", "total": "Total payé (filtre) :", "none": "Aucun paiement.",
+    "webhook": { "received": "Webhook reçu", "missing": "Webhook manquant", "invalid_signature": "Signature invalide" }, "ref": "réf. {{ref}}", "reconcile": "Rapprocher"
+  }
+}

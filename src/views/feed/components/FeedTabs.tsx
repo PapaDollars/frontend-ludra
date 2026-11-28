@@ -45,10 +45,11 @@ export function ChipTabs<T extends string>({ tabs, value, onChange, label }: Chi
   );
 }
 
-export const UNIVERSE_TABS: ChipTab<Universe>[] = [
-  { value: 'immobilier', label: 'Immobilier', short: 'Immo' },
-  { value: 'personnel', label: 'Personnel' },
-  { value: 'services', label: 'Services' },
+/** Onglets des trois univers (à appeler au rendu : libellés dans la langue courante). */
+export const universeTabs = (t: (key: string) => string): ChipTab<Universe>[] => [
+  { value: 'immobilier', label: t('shell.nav.realEstate'), short: t('shell.feed.realEstateShort') },
+  { value: 'personnel', label: t('shell.nav.personnel') },
+  { value: 'services', label: t('shell.nav.services') },
 ];
 
 /** Filtres du feed (navigation, traduits avec le shell). */

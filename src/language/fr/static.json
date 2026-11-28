@@ -1,0 +1,50 @@
+{
+  "about": {
+    "kicker": "À PROPOS", "title": "LUDRA, la confiance avant tout",
+    "intro": "Une plateforme sociale pour trouver un logement, du personnel de maison ou un prestataire au Cameroun — simple comme un fil d’actualité, sûre comme une agence.",
+    "universesTitle": "Trois univers, une même logique",
+    "universes": {
+      "realEstate": { "title": "Immobilier", "text": "Location et vente de logements, terrains et locaux, publiés par des propriétaires et des agents." },
+      "staff": { "title": "Placement du personnel", "text": "Chauffeurs, ménagères, cuisiniers, auxiliaires de vie : des profils vérifiés pour les familles et les entreprises." },
+      "services": { "title": "Autres services", "text": "Déménagement, plomberie, électricité, travaux… et un répertoire de professionnels habilités." }
+    },
+    "trustTitle": "Nos engagements de sécurité",
+    "trust": {
+      "verified": { "title": "Comptes vérifiés", "text": "Pièce d’identité et justificatifs contrôlés par notre équipe. Le public ne voit que le badge, jamais les documents." },
+      "messaging": { "title": "Messagerie gratuite", "text": "Échangez sans partager vos coordonnées : numéros et liens sont masqués automatiquement." },
+      "contact": { "title": "Contact direct sécurisé", "text": "Le téléphone n’est révélé qu’après un micro-paiement Mobile Money confirmé par l’opérateur." },
+      "ranking": { "title": "Classement transparent", "text": "La pertinence passe avant tout. Une mise en avant payante est toujours signalée « Sponsorisé »." }
+    },
+    "rolesTitle": "Pour qui ?",
+    "roles": {
+      "visitors": { "title": "Visiteurs", "text": "Parcourent les offres librement, sans compte." },
+      "clients": { "title": "Clients", "text": "Enregistrent leurs favoris, écrivent aux publieurs et laissent un avis." },
+      "owners": { "title": "Propriétaires & agents", "text": "Publient plusieurs biens et lieux, se font certifier, choisissent un plan de visibilité." },
+      "candidates": { "title": "Candidats", "text": "Créent un profil professionnel gratuit, peuvent le mettre en avant." },
+      "recruiters": { "title": "Recruteurs", "text": "Trouvent les meilleurs profils, filtrent et contactent les candidats." },
+      "providers": { "title": "Prestataires", "text": "Présentent leurs services et reçoivent des demandes de devis." }
+    },
+    "reminderTitle": "Rappel :",
+    "reminder": "visitez toujours un bien avant de payer et ne versez jamais d’« avance de visite ». Pour un terrain, faites vérifier le titre foncier par un notaire. LUDRA met en relation et ne garantit pas les transactions entre utilisateurs.",
+    "discover": "Découvrir les offres"
+  },
+  "notFound": { "title": "Page introuvable", "text": "Le lien est peut-être ancien ou l'offre a été retirée." },
+  "notifications": { "older": "Plus anciennes", "hint": "Choisissez ce que vous recevez dans Mon compte › Paramètres › Notifications." },
+  "help": {
+    "subjectRequired": "Choisissez un sujet.", "messageMin": "20 caractères minimum.", "sendFailed": "Envoi impossible pour le moment.",
+    "scam": "Arnaque ou demande d’avance ? Utilisez le bouton <b>« Signaler »</b> sur l’annonce, le profil ou la conversation : c’est le moyen le plus rapide.",
+    "faqTitle": "Questions fréquentes",
+    "faq": {
+      "messagingPaid": { "q": "La messagerie est-elle payante ?", "a": "Non. Écrire à un publieur est gratuit. Seul l’affichage du téléphone / WhatsApp d’une annonce est payant (micro-paiement Mobile Money)." },
+      "paidNoNumber": { "q": "J’ai payé mais le numéro ne s’affiche pas", "a": "Le numéro s’affiche dès que l’opérateur confirme le paiement. Si vous avez validé sur votre téléphone, patientez quelques minutes puis rouvrez l’annonce : vous ne serez jamais débité deux fois. Sinon, contactez-nous avec la référence de votre reçu (Mon compte › Paiements)." },
+      "messagingFree": { "q": "La messagerie est-elle payante ?", "a": "Non. Écrire à un publieur ou à un candidat est gratuit." },
+      "badge": { "q": "Comment obtenir le badge « Vérifié » ?", "a": "Dans Mon compte › Certification, déposez votre pièce d’identité et les justificatifs demandés. Vos documents restent privés ; seul le badge est public." },
+      "advance": { "q": "Un publieur me demande une avance avant la visite", "a": "Ne payez pas. Signalez l’annonce ou le compte (bouton « Signaler ») : notre équipe de modération intervient rapidement." },
+      "salary": { "q": "Le salaire affiché d’un candidat est-il garanti ?", "a": "Non. Il s’agit d’une attente du candidat, utilisée pour le ciblage. LUDRA ne garantit aucun salaire." },
+      "deleteAccount": { "q": "Comment supprimer mon compte ?", "a": "Mon compte › Paramètres › Mes données. Vous pouvez annuler la demande tant qu’elle n’a pas été traitée." }
+    },
+    "contactTitle": "Écrire au support", "sent": "Message envoyé", "sentText": "Nous vous répondons par e-mail, généralement sous 24 h ouvrées.",
+    "subject": "Sujet", "subjects": { "info": "Demande d’information", "annonce": "Problème avec une annonce", "paiement": "Paiement / reçu", "compte": "Mon compte / certification", "probleme": "Signaler un problème technique", "autre": "Autre" },
+    "message": "Message", "paymentHint": "Pour un paiement, indiquez la référence du reçu.", "reachUs": "Nous joindre", "hours": "Lun – Sam, 8 h – 18 h", "location": "Douala, Cameroun"
+  }
+}

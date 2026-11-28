@@ -25,13 +25,15 @@ interface RegisterFormProps {
 
 type Step = 1 | 2 | 3;
 
-const STEPS = ['Email', 'Vérification', 'Informations'] as const;
+const STEPS = ['email', 'verification', 'details'] as const;
 
 /** Indicateur d'étapes (même langage visuel que le parcours « Publier »). */
 function RegisterSteps({ step }: { step: Step }) {
+  const { t } = useTranslation();
   return (
-    <ol aria-label="Étapes de l'inscription" className="mb-6 flex items-start">
-      {STEPS.map((label, i) => {
+    <ol aria-label={t('auth.steps.label')} className="mb-6 flex items-start">
+      {STEPS.map((key, i) => {
+        const label = t(`auth.steps.${key}`);
         const n = (i + 1) as Step;
         const done = step > n;
         const active = step === n;
@@ -88,7 +90,7 @@ export default function RegisterForm({ redirectTo }: RegisterFormProps) {
       setStep(2);
       setTimeout(() => otpRefs.current[0]?.focus(), 100);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Impossible d\'envoyer le code');
+      setError(err instanceof Error ? err.message : t('auth.code.sendFailed'));
     } finally {
       setIsLoading(false);
     }
@@ -104,7 +106,7 @@ export default function RegisterForm({ redirectTo }: RegisterFormProps) {
       setCooldown(60);
       setTimeout(() => otpRefs.current[0]?.focus(), 100);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Erreur lors du renvoi');
+      setError(err instanceof Error ? err.message : t('auth.code.resendFailed'));
     } finally {
       setIsLoading(false);
     }
@@ -137,7 +139,7 @@ export default function RegisterForm({ redirectTo }: RegisterFormProps) {
     e.preventDefault();
     const code = otp.join('');
     if (code.length < 6) {
-      setError('Entrez les 6 chiffres du code');
+      setError(t('auth.code.sixDigits'));
       return;
     }
     setIsLoading(true);
@@ -146,7 +148,7 @@ export default function RegisterForm({ redirectTo }: RegisterFormProps) {
       await authService.verifyEmailCode(email, code);
       setStep(3);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Code invalide');
+      setError(err instanceof Error ? err.message : t('auth.code.invalid'));
     } finally {
       setIsLoading(false);
     }
@@ -163,12 +165,12 @@ export default function RegisterForm({ redirectTo }: RegisterFormProps) {
         redirect: false,
       });
       if (result?.error) {
-        router.push(URL.auth.login + '?message=Compte créé. Connectez-vous.');
+        router.push(`${URL.auth.login}?message=registered`);
         return;
       }
       router.push(redirectTo || URL.v2.feed);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Une erreur est survenue lors de l\'inscription');
+      setError(err instanceof Error ? err.message : t('auth.register.failed'));
     } finally {
       setIsLoading(false);
     }
@@ -185,7 +187,7 @@ export default function RegisterForm({ redirectTo }: RegisterFormProps) {
       {/* ── Étape 1 : email ── */}
       {step === 1 && (
         <form onSubmit={step1Form.handleSubmit(handleSendCode)} className="flex flex-col gap-4" noValidate>
-          <p className="text-sm text-slate-500">Entrez votre email pour recevoir un code de vérification.</p>
+          <p className="text-sm text-slate-500">{t('auth.code.intro')}</p>
           <Field label={t('auth.register.email')} htmlFor="reg-email" error={msg(step1Errors.email?.message)}>
             <IconInput
               icon={Mail}
@@ -197,7 +199,7 @@ export default function RegisterForm({ redirectTo }: RegisterFormProps) {
               {...errorProps('reg-email', step1Errors.email?.message)}
             />
           </Field>
-          <AuthButton loading={isLoading}>{isLoading ? 'Envoi en cours…' : 'Recevoir le code'}</AuthButton>
+          <AuthButton loading={isLoading}>{isLoading ? t('auth.sending') : t('auth.code.get')}</AuthButton>
         </form>
       )}
 
@@ -205,9 +207,9 @@ export default function RegisterForm({ redirectTo }: RegisterFormProps) {
       {step === 2 && (
         <form onSubmit={handleVerifyCode} className="flex flex-col gap-5">
           <p className="text-sm text-slate-500">
-            Code à 6 chiffres envoyé à <strong className="font-semibold text-navy break-all">{email}</strong>
+            {t('auth.code.sentTo')} <strong className="font-semibold text-navy break-all">{email}</strong>
           </p>
-          <div role="group" aria-label="Code de vérification" className="flex justify-between gap-2" onPaste={handleOtpPaste}>
+          <div role="group" aria-label={t('auth.code.label')} className="flex justify-between gap-2" onPaste={handleOtpPaste}>
             {otp.map((digit, i) => (
               <input
                 key={i}
@@ -215,7 +217,7 @@ export default function RegisterForm({ redirectTo }: RegisterFormProps) {
                 type="text"
                 inputMode="numeric"
                 autoComplete={i === 0 ? 'one-time-code' : 'off'}
-                aria-label={`Chiffre ${i + 1}`}
+                aria-label={t('auth.code.digit', { n: i + 1 })}
                 maxLength={1}
                 value={digit}
                 onChange={(e) => handleOtpChange(i, e.target.value)}
@@ -228,13 +230,13 @@ export default function RegisterForm({ redirectTo }: RegisterFormProps) {
               />
             ))}
           </div>
-          <AuthButton loading={isLoading} disabled={otp.join('').length < 6}>{isLoading ? 'Vérification…' : 'Vérifier le code'}</AuthButton>
+          <AuthButton loading={isLoading} disabled={otp.join('').length < 6}>{isLoading ? t('auth.code.verifying') : t('auth.code.verify')}</AuthButton>
           <div className="flex items-center justify-between text-sm">
             <button type="button" onClick={() => { setStep(1); setError(''); }} className="inline-flex items-center gap-1 text-slate-500 hover:text-navy">
-              <ArrowLeft className="w-4 h-4" /> Changer l&apos;email
+              <ArrowLeft className="w-4 h-4" /> {t('auth.code.changeEmail')}
             </button>
             <button type="button" onClick={handleResend} disabled={cooldown > 0 || isLoading} className="inline-flex items-center gap-1 font-medium text-brand disabled:text-slate-400">
-              <RefreshCw className="w-4 h-4" /> {cooldown > 0 ? `Renvoyer (${cooldown}s)` : 'Renvoyer le code'}
+              <RefreshCw className="w-4 h-4" /> {cooldown > 0 ? t('auth.code.resendIn', { s: cooldown }) : t('auth.code.resend')}
             </button>
           </div>
         </form>
@@ -244,7 +246,7 @@ export default function RegisterForm({ redirectTo }: RegisterFormProps) {
       {step === 3 && (
         <form onSubmit={step3Form.handleSubmit(handleRegister)} className="flex flex-col gap-4" noValidate>
           <p className="inline-flex items-center gap-1.5 self-start rounded-full bg-trust-50 px-3 py-1 text-xs font-medium text-green-800">
-            <BadgeCheck className="w-3.5 h-3.5" /> Email vérifié : <span className="break-all">{email}</span>
+            <BadgeCheck className="w-3.5 h-3.5" /> {t('auth.code.verified')} <span className="break-all">{email}</span>
           </p>
           <Field label={t('auth.register.name')} htmlFor="reg-name" error={msg(step3Errors.name?.message)}>
             <IconInput icon={User} autoComplete="name" placeholder={t('auth.placeholder.name')} disabled={isLoading}
@@ -255,7 +257,7 @@ export default function RegisterForm({ redirectTo }: RegisterFormProps) {
               {...step3Form.register('phone')} {...errorProps('reg-phone', step3Errors.phone?.message)} />
           </Field>
           <Field label={t('auth.register.password')} htmlFor="reg-password" error={msg(step3Errors.password?.message)}
-            hint="Min. 8 caractères, 1 majuscule, 1 minuscule, 1 chiffre">
+            hint={t('auth.register.passwordHint')}>
             <PasswordInput icon={Lock} autoComplete="new-password" placeholder={t('auth.placeholder.password')} disabled={isLoading}
               {...step3Form.register('password')} {...errorProps('reg-password', step3Errors.password?.message)} />
           </Field>

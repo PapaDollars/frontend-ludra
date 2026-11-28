@@ -1,0 +1,13 @@
+{
+  "toast": { "unlocked": "Contact unlocked", "updated": "Listing updated", "published": "Your listing is live 🎉", "reviewThanks": "Thanks for your review!", "reportThanks": "Thank you, your report has been sent" },
+  "notFound": "Listing not found", "loadError": "Loading error", "notFoundText": "This listing no longer exists or was removed by its publisher.",
+  "loadFailed": "Unable to load the listing.", "seeOthers": "See other listings", "published": "posted", "amenities": "Features",
+  "report": "Report", "description": "Description", "leaveReview": "Leave a review",
+  "contact": { "whatsappText": "Hello, I'm contacting you about your listing “{{title}}” seen on LUDRA.", "call": "Call", "openWhatsapp": "Open WhatsApp" },
+  "media": { "carousel": "carousel", "label": "Photos — {{title}}", "slide": "slide", "position": "{{n}} of {{total}}", "alt": "{{title}} — photo {{n}}", "prev": "Previous photo", "next": "Next photo" },
+  "publisher": { "label": "Publisher", "reviews": "See reviews of {{name}}", "yours": "This is your listing.", "freeMessage": "Free message", "freeNote": "Messaging is free.", "freeNotePaid": "Messaging is free. The phone number is shown after payment." },
+  "safety": { "title": "Before you pay", "visit": "Visit the property.", "noAdvance": "Never pay a “viewing fee”.", "land": "Land: check the land title with a <pro>notary / licensed professional</pro>." },
+  "land": { "title": "Land: check the land title before paying anything.", "text": "Ask for a copy of the title and have it checked by a notary or licensed surveyor. LUDRA does not guarantee the transaction and does not give legal advice.", "find": "Find a licensed professional" },
+  "docs": { "title": "Property documents", "status": "Status: LUDRA internal checks", "identityOk": "Identity OK", "identityNo": "Identity not verified", "propertyOk": "Property documented", "propertyNo": "Property not documented", "private": "Private documents are never made public." },
+  "unlock": { "title": "Unlock direct contact", "description": "In-app messaging stays free. Payment reveals the phone number and opens WhatsApp for this listing.", "item": "Contact access for this listing", "footnote": "Mobile Money payment · the number stays hidden until the operator confirms the payment.", "loading": "Loading contact…", "find": "Find this unlock in My account › Payments." }
+}

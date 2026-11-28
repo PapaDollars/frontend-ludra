@@ -1,6 +1,7 @@
 'use client';
 
 import { ReactNode, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useCursorList } from '@/hooks/useCursorList';
 import { searchService } from '@/services/search.service';
 import type { FeedItem, SearchFilters } from '@/types';
@@ -16,6 +17,7 @@ interface SearchResultsProps {
 }
 
 export function SearchResults({ filters, filtersKey, header }: SearchResultsProps) {
+  const { t } = useTranslation();
   const fetchPage = useCallback(
     (cursor: string | null) => searchService.search(filters, cursor, PAGE_SIZE),
     // filtersKey résume `filters`
@@ -29,8 +31,8 @@ export function SearchResults({ filters, filtersKey, header }: SearchResultsProp
       {header(list.loading && list.items.length === 0 ? null : list.total)}
       <FeedList
         {...list}
-        label="Résultats de recherche"
-        emptyText="Aucune offre ne correspond à ces critères. Élargissez la zone ou le budget, ou enregistrez la recherche pour être alerté."
+        label={t('search.resultsLabel')}
+        emptyText={t('search.empty')}
       />
     </div>
   );

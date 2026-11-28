@@ -4,6 +4,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu';
 import { ArrowLeft, Ban, ExternalLink, Flag, MoreVertical, ShieldAlert, Star } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import URL from '@/utilis/url/url_front';
 import { formatDayLabel, formatPrice, isSameDay } from '@/utilis/format';
@@ -31,6 +32,7 @@ interface ConversationViewProps {
 
 /** Conversation contextualisée par annonce / profil (M05). */
 export function ConversationView({ id, onActivity }: ConversationViewProps) {
+  const { t } = useTranslation();
   const conv = useConversation(id, (p) => onActivity(id, p));
   const { conversation: c, messages } = conv;
   const { show: showToast, node: toastNode } = useToast();
@@ -66,14 +68,14 @@ export function ConversationView({ id, onActivity }: ConversationViewProps) {
   };
 
   if (conv.loading) {
-    return <div className="flex-1 flex items-center justify-center text-sm text-slate-400">Chargement…</div>;
+    return <div className="flex-1 flex items-center justify-center text-sm text-slate-400">{t('shell.bell.loading')}</div>;
   }
   if (conv.notFound || !c) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center gap-3 p-8 text-center">
-        <p className="font-semibold text-navy">{conv.notFound ? 'Conversation introuvable' : 'Erreur de chargement'}</p>
-        <p className="text-sm text-slate-500">{conv.error ?? "Elle a peut-être été supprimée selon la politique de rétention."}</p>
-        <Link href={URL.v2.messages} className="text-sm font-semibold text-brand underline">Retour aux messages</Link>
+        <p className="font-semibold text-navy">{conv.notFound ? t('messages.view.notFound') : t('listing.loadError')}</p>
+        <p className="text-sm text-slate-500">{conv.error ?? t('messages.view.notFoundText')}</p>
+        <Link href={URL.v2.messages} className="text-sm font-semibold text-brand underline">{t('messages.view.backToMessages')}</Link>
       </div>
     );
   }
@@ -81,9 +83,9 @@ export function ConversationView({ id, onActivity }: ConversationViewProps) {
   const onConfirmBlock = async () => {
     try {
       await conv.setBlocked(!c.blockedByMe);
-      showToast(c.blockedByMe ? `${c.participant.name} est débloqué(e)` : `${c.participant.name} est bloqué(e)`);
+      showToast(c.blockedByMe ? t('messages.view.unblocked', { name: c.participant.name }) : t('messages.view.blocked', { name: c.participant.name }));
     } catch (e) {
-      showToast(e instanceof Error ? e.message : 'Action impossible');
+      showToast(e instanceof Error ? e.message : t('messages.view.actionFailed'));
     }
     setBlockOpen(false);
   };
@@ -95,7 +97,7 @@ export function ConversationView({ id, onActivity }: ConversationViewProps) {
     <div className="flex flex-col h-full min-h-0">
       {/* En-tête */}
       <header className="flex items-center gap-3 border-b border-slate-100 px-3 md:px-4 py-3 bg-white">
-        <Link href={URL.v2.messages} aria-label="Retour aux conversations" className="md:hidden w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface">
+        <Link href={URL.v2.messages} aria-label={t('messages.view.backToList')} className="md:hidden w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface">
           <ArrowLeft className="w-5 h-5 text-navy" />
         </Link>
         <UserAvatar name={c.participant.name} src={c.participant.avatar} size="sm" />
@@ -103,31 +105,31 @@ export function ConversationView({ id, onActivity }: ConversationViewProps) {
           <p className="truncate text-sm font-semibold text-navy">
             {c.participant.name}{c.context && <span className="font-normal text-slate-500"> · {c.context.title}</span>}
           </p>
-          {c.participant.verified && <p className="text-[11px] text-trust">Identité vérifiée</p>}
+          {c.participant.verified && <p className="text-[11px] text-trust">{t('messages.view.identityVerified')}</p>}
         </div>
-        {c.participantOnline && <Pill tone="trust" className="hidden sm:inline-flex">En ligne</Pill>}
+        {c.participantOnline && <Pill tone="trust" className="hidden sm:inline-flex">{t('messages.online')}</Pill>}
 
         <DropdownMenu.Root>
-          <DropdownMenu.Trigger aria-label="Options de la conversation" className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface text-slate-600">
+          <DropdownMenu.Trigger aria-label={t('messages.view.options')} className="w-8 h-8 flex items-center justify-center rounded-full hover:bg-surface text-slate-600">
             <MoreVertical className="w-5 h-5" />
           </DropdownMenu.Trigger>
           <DropdownMenu.Portal>
             <DropdownMenu.Content align="end" sideOffset={6} className="z-50 min-w-[200px] rounded-xl bg-white p-1 shadow-lg border border-slate-100">
               {c.context && (
                 <DropdownMenu.Item asChild className={menuItem}>
-                  <Link href={contextHref(c.context)}><ExternalLink className="w-4 h-4" /> Voir l&apos;annonce</Link>
+                  <Link href={contextHref(c.context)}><ExternalLink className="w-4 h-4" /> {t('messages.view.seeListing')}</Link>
                 </DropdownMenu.Item>
               )}
               {review.pending.length > 0 && (
                 <DropdownMenu.Item onSelect={() => setReviewOpen(true)} className={menuItem}>
-                  <Star className="w-4 h-4" /> Laisser un avis
+                  <Star className="w-4 h-4" /> {t('listing.leaveReview')}
                 </DropdownMenu.Item>
               )}
               <DropdownMenu.Item onSelect={() => setReportOpen(true)} className={menuItem}>
-                <Flag className="w-4 h-4" /> Signaler
+                <Flag className="w-4 h-4" /> {t('listing.report')}
               </DropdownMenu.Item>
               <DropdownMenu.Item onSelect={() => setBlockOpen(true)} className={`${menuItem} text-red-600`}>
-                <Ban className="w-4 h-4" /> {c.blockedByMe ? 'Débloquer' : 'Bloquer'}
+                <Ban className="w-4 h-4" /> {c.blockedByMe ? t('messages.view.unblock') : t('messages.view.block')}
               </DropdownMenu.Item>
             </DropdownMenu.Content>
           </DropdownMenu.Portal>
@@ -152,11 +154,11 @@ export function ConversationView({ id, onActivity }: ConversationViewProps) {
         <div className="flex flex-col gap-2" aria-live="polite">
           {conv.hasOlder && (
             <button type="button" onClick={conv.loadOlder} disabled={conv.loadingOlder} className="self-center mb-2 text-xs font-medium text-brand hover:underline">
-              {conv.loadingOlder ? 'Chargement…' : 'Afficher les messages précédents'}
+              {conv.loadingOlder ? t('shell.bell.loading') : t('messages.view.older')}
             </button>
           )}
           <p className="self-center mb-2 flex items-center gap-1.5 rounded-lg bg-caution-50 px-3 py-2 text-center text-xs text-amber-900">
-            <ShieldAlert className="w-3.5 h-3.5 shrink-0" /> Ne partagez jamais un code Mobile Money dans le chat.
+            <ShieldAlert className="w-3.5 h-3.5 shrink-0" /> {t('messages.view.momoWarning')}
           </p>
           {messages.map((m, i) => (
             <Fragment key={m.id}>
@@ -168,7 +170,7 @@ export function ConversationView({ id, onActivity }: ConversationViewProps) {
           ))}
           {messages.length === 0 && (
             <p className="self-center mt-6 text-sm text-slate-500 text-center">
-              Présentez-vous et posez vos questions. La messagerie est gratuite.
+              {t('messages.view.emptyHint')}
             </p>
           )}
         </div>
@@ -177,12 +179,12 @@ export function ConversationView({ id, onActivity }: ConversationViewProps) {
       {/* Saisie ou blocage */}
       {c.blockedByMe ? (
         <div className="border-t border-slate-100 bg-white p-4 text-center text-sm text-slate-600">
-          Vous avez bloqué {c.participant.name} ·{' '}
-          <button type="button" onClick={() => setBlockOpen(true)} className="font-semibold text-brand underline">Débloquer</button>
+          {t('messages.view.youBlocked', { name: c.participant.name })} ·{' '}
+          <button type="button" onClick={() => setBlockOpen(true)} className="font-semibold text-brand underline">{t('messages.view.unblock')}</button>
         </div>
       ) : c.blockedMe ? (
         <div className="border-t border-slate-100 bg-white p-4 text-center text-sm text-slate-500">
-          Vous ne pouvez plus répondre à cette conversation.
+          {t('messages.view.cannotReply')}
         </div>
       ) : (
         <Composer onSend={conv.send} />
@@ -191,21 +193,21 @@ export function ConversationView({ id, onActivity }: ConversationViewProps) {
       <Modal
         open={blockOpen}
         onOpenChange={setBlockOpen}
-        title={c.blockedByMe ? `Débloquer ${c.participant.name} ?` : `Bloquer ${c.participant.name} ?`}
+        title={c.blockedByMe ? t('messages.view.unblockTitle', { name: c.participant.name }) : t('messages.view.blockTitle', { name: c.participant.name })}
         description={c.blockedByMe
-          ? 'Vous pourrez de nouveau échanger dans cette conversation.'
-          : 'Cette personne ne pourra plus vous écrire. Vous pouvez la débloquer à tout moment.'}
+          ? t('messages.view.unblockText')
+          : t('messages.view.blockText')}
         footer={
           <div className="flex gap-2">
-            <button type="button" onClick={() => setBlockOpen(false)} className="flex-1 h-11 rounded-lg border border-slate-200 text-sm font-semibold text-navy">Annuler</button>
+            <button type="button" onClick={() => setBlockOpen(false)} className="flex-1 h-11 rounded-lg border border-slate-200 text-sm font-semibold text-navy">{t('common.cancel')}</button>
             <button type="button" onClick={onConfirmBlock} className={`flex-1 h-11 rounded-lg text-sm font-semibold text-white ${c.blockedByMe ? 'bg-brand' : 'bg-red-600'}`}>
-              {c.blockedByMe ? 'Débloquer' : 'Bloquer'}
+              {c.blockedByMe ? t('messages.view.unblock') : t('messages.view.block')}
             </button>
           </div>
         }
       >
         <p className="text-sm text-slate-600">
-          {c.blockedByMe ? '' : 'Si cette personne vous a demandé un paiement suspect, signalez-la aussi.'}
+          {c.blockedByMe ? '' : t('messages.view.blockHint')}
         </p>
       </Modal>
       <ReviewDialog
@@ -213,14 +215,14 @@ export function ConversationView({ id, onActivity }: ConversationViewProps) {
         onOpenChange={setReviewOpen}
         subject={c.participant}
         interactions={review.pending}
-        onSaved={() => { review.refresh(); showToast('Merci pour votre avis !'); }}
+        onSaved={() => { review.refresh(); showToast(t('listing.toast.reviewThanks')); }}
       />
       <ReportDialog
         open={reportOpen}
         onOpenChange={setReportOpen}
         targetType="user"
         targetId={c.participant.id}
-        onDone={() => showToast('Merci, votre signalement a été transmis')}
+        onDone={() => showToast(t('listing.toast.reportThanks'))}
       />
       {toastNode}
     </div>

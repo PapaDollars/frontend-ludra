@@ -1,0 +1,51 @@
+{
+  "close": "Close",
+  "backToTop": "Back to top",
+  "rating": {
+    "none": "No reviews yet",
+    "aria_one": "Rated {{value}} out of 5, {{count}} review",
+    "aria_other": "Rated {{value}} out of 5, {{count}} reviews",
+    "count_one": "{{count}} review",
+    "count_other": "{{count}} reviews"
+  },
+  "report": {
+    "reasonRequired": "Choose a reason.",
+    "detailsRequired": "Describe the problem.",
+    "failed": "Sending failed",
+    "description": "Your report is confidential and handled by the moderation team.",
+    "send": "Send report",
+    "reason": "Reason",
+    "details": "Details (optional)",
+    "reasons": {
+      "arnaque": "Scam or advance payment request",
+      "fausse_annonce": "Fake listing / misleading photos",
+      "deja_loue": "Already rented or sold",
+      "doublon": "Duplicate",
+      "contenu_inapproprie": "Inappropriate content",
+      "autre": "Other"
+    }
+  },
+  "momo": {
+    "phoneInvalid": "Invalid Mobile Money number (e.g. 6 77 12 34 56).",
+    "sending": "Sending request…",
+    "pay": "Pay {{price}}",
+    "checkAgain": "Check again",
+    "phone": "Mobile Money number to charge",
+    "pendingTitle": "Approve the payment on your phone",
+    "pendingText": "A {{price}} request has just been sent. Confirm it with your Mobile Money PIN. Never share this PIN with anyone.",
+    "timeoutTitle": "Confirmation not received yet",
+    "timeoutText": "Nothing is activated until the operator confirms. If you approved it, check again in a moment: you won't be charged twice.",
+    "failedTitle": "Payment didn't go through"
+  },
+  "authLayout": {
+    "title": "Property, staff and services.",
+    "subtitle": "With confidence.",
+    "verified": "Verified publishers: identity checked, documents never public.",
+    "messaging": "Free messaging, without sharing your contact details.",
+    "contact": "Secure direct contact via Mobile Money, after confirmation.",
+    "footer": "Never pay before a viewing."
+  },
+  "district": {
+    "placeholder": "Choose or type your area"
+  }
+}

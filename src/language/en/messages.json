@@ -1,0 +1,19 @@
+{
+  "conversation": "Conversation", "select": "Select a conversation", "selectHint": "Chat with publishers for free. No contact details are shared automatically.",
+  "online": "Online", "photo": "Photo",
+  "errors": { "open": "Unable to open the conversation.", "load": "Unable to load the conversation.", "loadList": "Unable to load conversations.", "tooMany": "You're sending too many messages. Please wait a moment.", "notSent": "Message not sent." },
+  "composer": { "linkWarning": "Links are removed automatically for your safety.", "contactWarning": "Phone numbers and emails are hidden in messages. Use the listing's secure direct contact.", "imagePreview": "Image to send", "removeImage": "Remove image", "attach": "Attach an image", "write": "Write a message", "placeholder": "Write a message…", "send": "Send" },
+  "list": { "search": "Search conversations", "searchPlaceholder": "Search…", "noneFound": "No conversations found.", "empty": "No conversations yet. Contact a publisher from a listing.", "you": "You: ", "new": "New conversation", "unread_one": "{{count}} unread", "unread_other": "{{count}} unread" },
+  "view": {
+    "notFound": "Conversation not found", "notFoundText": "It may have been deleted under the retention policy.", "backToMessages": "Back to messages",
+    "unblocked": "{{name}} is unblocked", "blocked": "{{name}} is blocked", "actionFailed": "Action failed", "backToList": "Back to conversations",
+    "identityVerified": "Identity verified", "options": "Conversation options", "seeListing": "View listing", "block": "Block", "unblock": "Unblock",
+    "older": "Show earlier messages", "momoWarning": "Never share a Mobile Money code in the chat.", "emptyHint": "Introduce yourself and ask your questions. Messaging is free.",
+    "youBlocked": "You blocked {{name}}", "cannotReply": "You can no longer reply to this conversation.",
+    "unblockTitle": "Unblock {{name}}?", "blockTitle": "Block {{name}}?", "unblockText": "You'll be able to chat in this conversation again.",
+    "blockText": "This person will no longer be able to message you. You can unblock them at any time.", "blockHint": "If this person asked you for a suspicious payment, please report them too."
+  },
+  "bubble": { "image": "Image sent", "sending": "Sending", "read": "Read", "sent": "Sent", "failed": "Not sent · Try again" },
+  "moderation": { "contact_masked": "Contact details hidden: use the secure direct contact.", "link_blocked": "Link removed for safety.", "image_rejected": "Image rejected by moderation." },
+  "image": { "formats": "Accepted formats: JPG, PNG or WebP.", "tooBig": "Image too large (5 MB maximum)." }
+}

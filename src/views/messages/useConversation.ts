@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { ApiError } from '@/lib/api';
 import { messagingService } from '@/services/messaging.service';
 import type { Conversation, Message } from '@/types';
+import { tr } from '@/language/i18n';
 
 const POLL_MS = 4000;
 const PAGE = 30;
@@ -51,7 +52,7 @@ export function useConversation(id: string, onActivity: (c: Partial<Conversation
       .catch((e) => {
         if (cancelled) return;
         if (e instanceof ApiError && (e.status === 404 || e.status === 403)) setNotFound(true);
-        else setError(e instanceof Error ? e.message : 'Impossible de charger la conversation.');
+        else setError(e instanceof Error ? e.message : tr('messages.errors.load'));
       })
       .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true; };
@@ -102,13 +103,13 @@ export function useConversation(id: string, onActivity: (c: Partial<Conversation
       setMessages((prev) => prev.map((m) => (m.id === localId ? sent : m)));
       onActivityRef.current({
         updatedAt: sent.createdAt,
-        lastMessage: { text: sent.text ?? 'Photo', fromMe: true, createdAt: sent.createdAt },
+        lastMessage: { text: sent.text ?? tr('messages.photo'), fromMe: true, createdAt: sent.createdAt },
       });
       return null;
     } catch (e) {
       setMessages((prev) => prev.map((m) => (m.id === localId ? { ...m, local: 'failed' } : m)));
-      if (e instanceof ApiError && e.status === 429) return 'Vous envoyez trop de messages. Patientez un instant.';
-      return e instanceof Error ? e.message : "Message non envoyé.";
+      if (e instanceof ApiError && e.status === 429) return tr('messages.errors.tooMany');
+      return e instanceof Error ? e.message : tr('messages.errors.notSent');
     }
   }, [id]);
 

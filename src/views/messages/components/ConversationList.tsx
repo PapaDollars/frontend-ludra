@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { Search } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 
 import { cn } from '@/utilis/utils';
 import URL from '@/utilis/url/url_front';
@@ -19,17 +20,18 @@ interface ConversationListProps {
 }
 
 export function ConversationList({ conversations, error, selectedId, query, onQueryChange, onRetry }: ConversationListProps) {
+  const { t } = useTranslation();
   return (
     <div className="flex flex-col h-full">
       <div className="p-4 pb-3">
-        <h1 className="text-lg font-bold text-navy mb-3">Messages</h1>
+        <h1 className="text-lg font-bold text-navy mb-3">{t('shell.nav.messages')}</h1>
         <label className="relative block">
-          <span className="sr-only">Rechercher une conversation</span>
+          <span className="sr-only">{t('messages.list.search')}</span>
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input
             value={query}
             onChange={(e) => onQueryChange(e.target.value)}
-            placeholder="Rechercher…"
+            placeholder={t('messages.list.searchPlaceholder')}
             className="w-full h-9 rounded-full bg-surface pl-9 pr-3 text-sm outline-none focus:ring-2 focus:ring-brand-100"
           />
         </label>
@@ -38,7 +40,7 @@ export function ConversationList({ conversations, error, selectedId, query, onQu
       <div className="flex-1 overflow-y-auto px-2 pb-2">
         {error && (
           <div className="p-4 text-center text-sm text-red-600">
-            {error} <button type="button" onClick={onRetry} className="underline font-medium">Réessayer</button>
+            {error} <button type="button" onClick={onRetry} className="underline font-medium">{t('common.retry')}</button>
           </div>
         )}
 
@@ -55,7 +57,7 @@ export function ConversationList({ conversations, error, selectedId, query, onQu
 
         {conversations?.length === 0 && (
           <p className="p-6 text-center text-sm text-slate-500">
-            {query ? 'Aucune conversation trouvée.' : 'Aucune conversation pour le moment. Contactez un publieur depuis une annonce.'}
+            {query ? t('messages.list.noneFound') : t('messages.list.empty')}
           </p>
         )}
 
@@ -72,7 +74,7 @@ export function ConversationList({ conversations, error, selectedId, query, onQu
                 >
                   <span className="relative">
                     <UserAvatar name={c.participant.name} src={c.participant.avatar} />
-                    {c.participantOnline && <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-trust ring-2 ring-white" aria-label="En ligne" />}
+                    {c.participantOnline && <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-trust ring-2 ring-white" aria-label={t('messages.online')} />}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline gap-2">
@@ -82,10 +84,10 @@ export function ConversationList({ conversations, error, selectedId, query, onQu
                     {c.context && <span className="block truncate text-xs text-slate-500">{c.context.title}</span>}
                     <span className="flex items-center gap-2">
                       <span className={cn('truncate text-xs', unread ? 'text-navy font-medium' : 'text-slate-400')}>
-                        {c.lastMessage ? `${c.lastMessage.fromMe ? 'Vous : ' : ''}${c.lastMessage.text}` : 'Nouvelle conversation'}
+                        {c.lastMessage ? `${c.lastMessage.fromMe ? t('messages.list.you') : ''}${c.lastMessage.text}` : t('messages.list.new')}
                       </span>
                       {unread && (
-                        <span className="ml-auto shrink-0 min-w-[18px] h-[18px] px-1 rounded-full bg-brand text-white text-[10px] font-bold flex items-center justify-center" aria-label={`${c.unreadCount} non lus`}>
+                        <span className="ml-auto shrink-0 min-w-[18px] h-[18px] px-1 rounded-full bg-brand text-white text-[10px] font-bold flex items-center justify-center" aria-label={t('messages.list.unread', { count: c.unreadCount })}>
                           {c.unreadCount}
                         </span>
                       )}

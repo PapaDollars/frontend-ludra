@@ -1,0 +1,21 @@
+{
+  "toGive": "À donner", "received": "Reçus", "nonePending": "Aucun avis en attente. Vous pourrez noter un publieur après un échange, un contact direct ou une visite.",
+  "kind": { "conversation": "Échange", "contact_unlock": "Contact direct", "visit": "Visite" },
+  "after": { "conversation": "Après échange", "contact_unlock": "Après contact direct", "visit": "Après visite" },
+  "noListing": "Sans annonce", "rate": "Évaluer", "noneReceived": "Vous n'avez pas encore reçu d'avis.", "loadFailed": "Impossible de charger les avis.",
+  "replyPublished": "Réponse publiée", "filterByRating": "Filtrer par note", "more": "Voir plus d'avis", "reportThanks": "Merci, l’avis sera examiné par la modération",
+  "updated": "Avis mis à jour", "title": "Avis & réputation", "noneForRating": "Aucun avis pour cette note.",
+  "policy": "Les avis sont publiés après une interaction vérifiable (échange, contact direct ou visite). Un seul avis par interaction ; seule la modération peut en supprimer.",
+  "sending": "Envoi…", "distribution": "Répartition des notes", "countAtStars_one": "{{count}} avis à {{n}} étoiles", "countAtStars_other": "{{count}} avis à {{n}} étoiles",
+  "yourRating": "Votre note", "stars": { "1": "Très décevant", "2": "Décevant", "3": "Correct", "4": "Très bien", "5": "Excellent" },
+  "card": {
+    "writeReply": "Écrivez votre réponse.", "by": "Avis de {{name}}", "yours": "(votre avis)", "outOf5": "{{n}} sur 5", "edited": "modifié", "edit": "Modifier mon avis",
+    "report": "Signaler l'avis de {{name}}", "replyFrom": "Réponse de {{name}}", "replyPublicly": "Répondre publiquement", "replyLabel": "Votre réponse (publique, une seule fois)", "publishReply": "Publier la réponse"
+  },
+  "dialog": {
+    "ratingRequired": "Choisissez une note de 1 à 5.", "title": "Évaluer votre expérience", "description": "Avis autorisé après interaction vérifiable", "update": "Mettre à jour mon avis",
+    "publish": "Publier mon avis", "interaction": "Interaction évaluée", "comment": "Votre commentaire (facultatif)", "commentHint": "Restez factuel et courtois. Les avis injurieux sont retirés par la modération.",
+    "commentPlaceholder": "Ponctuel, visite organisée et informations claires.", "masked": "Les numéros, e-mails et liens seront masqués.",
+    "editNote": "Un seul avis par interaction : vous modifiez votre avis existant. Seule la modération peut supprimer un avis."
+  }
+}

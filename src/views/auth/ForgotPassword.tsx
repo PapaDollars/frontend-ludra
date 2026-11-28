@@ -9,11 +9,15 @@ import { Field } from '@/components/ui/Form';
 import URL from '@/utilis/url/url_front';
 import { AuthAlert, AuthButton, AuthCard, AuthStatus, IconInput } from './components/AuthUI';
 
-const backToLogin = (
-  <Link href={URL.auth.login} className="inline-flex items-center gap-1 font-medium text-brand hover:underline">
-    <ArrowLeft className="w-4 h-4" /> Retour à la connexion
-  </Link>
-);
+function BackToLogin() {
+  const { t } = useTranslation();
+  return (
+    <Link href={URL.auth.login} className="inline-flex items-center gap-1 font-medium text-brand hover:underline">
+      <ArrowLeft className="w-4 h-4" /> {t('auth.forgot.back')}
+    </Link>
+  );
+}
+const backToLogin = <BackToLogin />;
 
 export default function ForgotPasswordPage() {
   const { t } = useTranslation();
@@ -30,7 +34,7 @@ export default function ForgotPasswordPage() {
       await authService.forgotPassword(email.trim().toLowerCase());
       setSent(true);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Une erreur est survenue. Veuillez réessayer.');
+      setError(err instanceof Error ? err.message : t('errors.generic'));
     } finally {
       setIsLoading(false);
     }
@@ -39,12 +43,11 @@ export default function ForgotPasswordPage() {
   if (sent) {
     return (
       <AuthCard>
-        <AuthStatus tone="success" title="Email envoyé !" action={backToLogin}>
+        <AuthStatus tone="success" title={t('auth.forgot.sentTitle')} action={backToLogin}>
           <p>
-            Si un compte existe avec l&apos;adresse <strong className="text-navy break-all">{email}</strong>,
-            vous recevrez un lien de réinitialisation dans quelques minutes.
+            {t('auth.forgot.sentBefore')} <strong className="text-navy break-all">{email}</strong>{t('auth.forgot.sentAfter')}
           </p>
-          <p className="mt-2 text-xs text-slate-400">Pensez à vérifier vos spams si vous ne voyez rien.</p>
+          <p className="mt-2 text-xs text-slate-400">{t('auth.forgot.spam')}</p>
         </AuthStatus>
       </AuthCard>
     );
@@ -52,13 +55,13 @@ export default function ForgotPasswordPage() {
 
   return (
     <AuthCard
-      title="Mot de passe oublié"
-      subtitle="Entrez votre email et nous vous enverrons un lien pour réinitialiser votre mot de passe."
+      title={t('auth.forgot.title')}
+      subtitle={t('auth.forgot.subtitle')}
       footer={backToLogin}
     >
       {error && <AuthAlert>{error}</AuthAlert>}
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <Field label="Adresse email" htmlFor="email">
+        <Field label={t('auth.register.email')} htmlFor="email">
           <IconInput
             icon={Mail}
             id="email"
@@ -71,7 +74,7 @@ export default function ForgotPasswordPage() {
             placeholder={t('auth.placeholder.email')}
           />
         </Field>
-        <AuthButton loading={isLoading}>{isLoading ? 'Envoi en cours…' : 'Envoyer le lien'}</AuthButton>
+        <AuthButton loading={isLoading}>{isLoading ? t('auth.sending') : t('auth.forgot.send')}</AuthButton>
       </form>
     </AuthCard>
   );

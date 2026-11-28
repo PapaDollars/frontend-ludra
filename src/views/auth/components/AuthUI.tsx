@@ -4,6 +4,7 @@ import { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, forwardRef, useSt
 import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2, type LucideIcon } from 'lucide-react';
 import { cn } from '@/utilis/utils';
 import { TextInput } from '@/components/ui/Form';
+import { useTranslation } from 'react-i18next';
 
 /** Carte des écrans d'authentification (mêmes bordures / rayons que les cartes V2.1). */
 export function AuthCard({ title, subtitle, children, footer }: {
@@ -39,6 +40,7 @@ IconInput.displayName = 'IconInput';
 /** Mot de passe avec bouton afficher / masquer. */
 export const PasswordInput = forwardRef<HTMLInputElement, Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & { icon: LucideIcon }>(
   ({ icon: Icon, className, ...props }, ref) => {
+    const { t } = useTranslation();
     const [visible, setVisible] = useState(false);
     return (
       <div className="relative">
@@ -47,7 +49,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, Omit<InputHTMLAttribut
         <button
           type="button"
           onClick={() => setVisible((v) => !v)}
-          aria-label={visible ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+          aria-label={visible ? t('auth.login.hidePassword') : t('auth.login.showPassword')}
           className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg flex items-center justify-center text-slate-400 hover:text-navy"
         >
           {visible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}

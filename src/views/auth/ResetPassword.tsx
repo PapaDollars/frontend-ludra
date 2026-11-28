@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { Lock } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { authService } from '@/services/auth.service';
 import { Field } from '@/components/ui/Form';
 import URL from '@/utilis/url/url_front';
@@ -12,6 +13,7 @@ import { AuthAlert, AuthButton, AuthCard, AuthStatus, PasswordInput } from './co
 const linkButton = 'w-full h-11 rounded-lg bg-brand text-white text-sm font-semibold inline-flex items-center justify-center hover:bg-brand-700';
 
 export default function ResetPasswordPage() {
+  const { t } = useTranslation();
   const router = useRouter();
   const searchParams = useSearchParams();
   const token = searchParams?.get('token') ?? '';
@@ -25,9 +27,9 @@ export default function ResetPasswordPage() {
   if (!token) {
     return (
       <AuthCard>
-        <AuthStatus tone="error" title="Lien invalide"
-          action={<Link href={URL.auth.forgotPassword} className={linkButton}>Faire une nouvelle demande</Link>}>
-          Ce lien de réinitialisation est invalide ou a expiré.
+        <AuthStatus tone="error" title={t('auth.reset.invalidTitle')}
+          action={<Link href={URL.auth.forgotPassword} className={linkButton}>{t('auth.reset.newRequest')}</Link>}>
+          {t('auth.reset.invalidText')}
         </AuthStatus>
       </AuthCard>
     );
@@ -37,11 +39,11 @@ export default function ResetPasswordPage() {
     e.preventDefault();
     setError('');
     if (password.length < 8) {
-      setError('Le mot de passe doit contenir au moins 8 caractères.');
+      setError(t('auth.validation.password_min'));
       return;
     }
     if (password !== confirmPassword) {
-      setError('Les mots de passe ne correspondent pas.');
+      setError(t('auth.validation.passwords_match'));
       return;
     }
     setIsLoading(true);
@@ -50,7 +52,7 @@ export default function ResetPasswordPage() {
       setSuccess(true);
       setTimeout(() => router.push(URL.auth.login), 3000);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Lien expiré ou invalide. Veuillez faire une nouvelle demande.');
+      setError(err instanceof Error ? err.message : t('auth.reset.expired'));
     } finally {
       setIsLoading(false);
     }
@@ -59,27 +61,27 @@ export default function ResetPasswordPage() {
   if (success) {
     return (
       <AuthCard>
-        <AuthStatus tone="success" title="Mot de passe mis à jour !"
-          action={<Link href={URL.auth.login} className={linkButton}>Se connecter maintenant</Link>}>
-          Votre mot de passe a été réinitialisé avec succès. Vous allez être redirigé vers la page de connexion…
+        <AuthStatus tone="success" title={t('auth.reset.doneTitle')}
+          action={<Link href={URL.auth.login} className={linkButton}>{t('auth.reset.loginNow')}</Link>}>
+          {t('auth.reset.doneText')}
         </AuthStatus>
       </AuthCard>
     );
   }
 
   return (
-    <AuthCard title="Nouveau mot de passe" subtitle="Choisissez un mot de passe sécurisé d'au moins 8 caractères.">
+    <AuthCard title={t('account.s.newPwd')} subtitle={t('auth.reset.subtitle')}>
       {error && <AuthAlert>{error}</AuthAlert>}
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-        <Field label="Nouveau mot de passe" htmlFor="new-password">
+        <Field label={t('account.s.newPwd')} htmlFor="new-password">
           <PasswordInput icon={Lock} id="new-password" autoComplete="new-password" required disabled={isLoading}
-            value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Minimum 8 caractères" />
+            value={password} onChange={(e) => setPassword(e.target.value)} placeholder={t('auth.reset.minPlaceholder')} />
         </Field>
-        <Field label="Confirmer le mot de passe" htmlFor="confirm-password">
+        <Field label={t('auth.register.confirmPassword')} htmlFor="confirm-password">
           <PasswordInput icon={Lock} id="confirm-password" autoComplete="new-password" required disabled={isLoading}
-            value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Répétez le mot de passe" />
+            value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder={t('auth.reset.repeatPlaceholder')} />
         </Field>
-        <AuthButton loading={isLoading}>{isLoading ? 'Mise à jour…' : 'Réinitialiser le mot de passe'}</AuthButton>
+        <AuthButton loading={isLoading}>{isLoading ? t('auth.reset.updating') : t('auth.reset.submit')}</AuthButton>
       </form>
     </AuthCard>
   );
