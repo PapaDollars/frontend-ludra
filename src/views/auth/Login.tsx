@@ -19,7 +19,8 @@ export default function LoginPage() {
   // Lu après montage : évite une frontière Suspense pour useSearchParams.
   useEffect(() => { setNotice(new URLSearchParams(window.location.search).get('message')); }, []);
   // Messages connus passés par clé (ex. ?message=registered), sinon texte tel quel
-  const noticeText = notice === 'registered' ? t('auth.registeredNotice') : notice;
+  const NOTICES: Record<string, string> = { registered: 'auth.registeredNotice', expired: 'auth.sessionExpiredNotice', disabled: 'auth.disabledNotice' };
+  const noticeText = notice ? (NOTICES[notice] ? t(NOTICES[notice]) : notice) : null;
 
   useEffect(() => {
     if (status !== 'authenticated') return;

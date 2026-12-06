@@ -189,7 +189,9 @@
       "repeatPlaceholder": "Répétez le mot de passe",
       "updating": "Mise à jour…",
       "submit": "Réinitialiser le mot de passe"
-    }
+    },
+    "sessionExpiredNotice": "Votre session a expiré. Reconnectez-vous pour continuer.",
+    "disabledNotice": "Votre compte a été restreint. Contactez le support si vous pensez qu’il s’agit d’une erreur."
   },
   "shell": {
     "nav": {
