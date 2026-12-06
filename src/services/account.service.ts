@@ -155,16 +155,23 @@ export const accountService = {
 
 /** Vue d'ensemble sans `/me/overview` : session + messagerie + abonnements réels, le reste à zéro (jamais de démo). */
 async function liveOverview(fallback: Partial<AccountProfile>): Promise<AccountOverview> {
-  const [counters, conversations, subscriptions] = await Promise.all([
+  const [counters, conversations, subscriptions, items] = await Promise.all([
     meService.getCounters().catch(() => ({ unreadMessages: 0, unreadNotifications: 0 })),
     messagingService.list().then((p) => p.items.length).catch(() => 0),
     subscriptionService.mine().catch(() => []),
+    accountService.items().catch(() => [] as MyItem[]),
   ]);
   const base = emptyLike(mockOverview(fallback));
   return {
     ...base,
     user: { ...base.user, name: fallback.name ?? base.user.name, avatar: fallback.avatar ?? null, city: fallback.city, status: 'active' },
     messages: { total: conversations, unread: counters.unreadMessages },
+    items: {
+      total: items.length,
+      active: items.filter((m) => m.status === 'active').length,
+      archived: items.filter((m) => m.status === 'archived' || m.status === 'rented').length,
+      pending: items.filter((m) => m.status === 'pending_review' || m.status === 'pending_kyc').length,
+    },
     kycStatus: 'a_completer',
     subscriptions,
   };

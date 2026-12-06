@@ -35,6 +35,15 @@ export default function ServiceProviderPage({ id }: { id: string }) {
   const title = useTranslatedText(p?.title);
   const description = useTranslatedText(p?.description);
 
+  // Arrivée après publication (?published=1) ou modification (?updated=1)
+  useEffect(() => {
+    if (!p) return;
+    const q = new URLSearchParams(window.location.search);
+    if (!q.has('published') && !q.has('updated')) return;
+    showToast(q.has('updated') ? t('services.toast.updated') : t('services.toast.published'));
+    router.replace(URL.v2.serviceProvider(id), { scroll: false });
+  }, [p, id, router, showToast, t]);
+
   useEffect(() => {
     servicesService.provider(id).then(setP).catch((e) => { if (e instanceof ApiError && e.status === 404) setNotFound(true); else showToast(t('account.s.profileUnavailable')); });
   }, [id, showToast]);

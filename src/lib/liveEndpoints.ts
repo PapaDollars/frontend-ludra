@@ -31,10 +31,10 @@ const realId = (path: string, index: number) => {
 export const isMockId = (id: string | null | undefined) => Boolean(id) && MOCK_ID.test(String(id));
 
 /** Univers dont la publication est servie par le backend. */
-const LIVE_UNIVERSES = ['personnel'];
+const LIVE_UNIVERSES = ['personnel', 'immobilier', 'services'];
 export const isLiveUniverse = (universe: string | null | undefined) => LIVE_UNIVERSES.includes(String(universe ?? ''));
 /** Univers dont la recherche est servie par le backend (immobilier : annonces V1 en lecture seule). */
-const SEARCH_UNIVERSES = ['personnel', 'immobilier'];
+const SEARCH_UNIVERSES = ['personnel', 'immobilier', 'services'];
 const liveUniverse = (q: URLSearchParams) => SEARCH_UNIVERSES.includes(q.get('universe') ?? '');
 
 const ROUTES: (LiveRoute & { ids?: number[] })[] = [
@@ -50,9 +50,18 @@ const ROUTES: (LiveRoute & { ids?: number[] })[] = [
   { method: 'GET', path: /^\/me\/counters$/ },
   { method: 'POST', path: /^\/notifications\/(read-all|[^/]+\/read)$/ },
 
-  // ── Feed et fiches annonces (annonces V1 en lecture seule) ──
+  // ── Feed et fiches annonces ──
   { method: 'GET', path: /^\/feed(\/suggested-accounts)?$/ },
   { method: 'GET', path: /^\/listings\/[^/]+$/, ids: [2] },
+
+  // ── Autres services : catégories (nombre réel de prestataires) et fiches prestataires ──
+  { method: 'GET', path: /^\/services\/categories$/ },
+  { method: 'GET', path: /^\/services\/providers\/[^/]+$/, ids: [3] },
+
+  // ── Mes annonces (annonces, services, profil candidat) ──
+  { method: 'GET', path: /^\/me\/items$/ },
+  { method: 'PATCH', path: /^\/me\/items\/[^/]+\/status$/, ids: [3] },
+  { method: 'POST', path: /^\/me\/items\/[^/]+\/edit$/, ids: [3] },
 
   // ── Recherche (référentiels pour tous ; résultats pour les univers personnel et immobilier) ──
   { method: 'GET', path: /^\/search\/(options|suggestions)$/ },
@@ -131,7 +140,6 @@ export class NotLiveError extends Error {
  * Le back-office n'utilise jamais la démo : ses écrans sans backend restent vides.
  */
 const DEMO_ROUTES: { method: Method; path: RegExp }[] = [
-  { method: 'GET', path: /^\/services\/categories$/ }, // catégories + nombre de prestataires
   { method: 'GET', path: /^\/me\/preferences$/ }, // préférences de notification (réglages locaux)
   { method: 'PUT', path: /^\/me\/preferences$/ },
   { method: 'PATCH', path: /^\/me\/preferences$/ },

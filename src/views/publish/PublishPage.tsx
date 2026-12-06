@@ -190,8 +190,10 @@ export default function PublishPage() {
     try {
       await pd.flush();
       const res = await publishService.publish(draft.id);
-      if (res.status === 'published' && res.universe === 'immobilier') {
-        router.push(`${URL.v2.listing(res.itemId)}?${draft.sourceItemId ? 'updated' : 'published'}=1`);
+      // Annonce ou service en ligne : on ouvre directement sa fiche (message de confirmation affiché par la fiche)
+      if (res.status === 'published' && (res.universe === 'immobilier' || res.universe === 'services')) {
+        const href = res.universe === 'immobilier' ? URL.v2.listing(res.itemId) : URL.v2.serviceProvider(res.itemId);
+        router.push(`${href}?${draft.sourceItemId ? 'updated' : 'published'}=1`);
         return;
       }
       setResult(res);
