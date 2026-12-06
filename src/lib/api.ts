@@ -53,60 +53,73 @@ export const clearTokens = () => {
 let isSigningOut = false;
 
 /**
- * Déconnexion complète : vide localStorage + session NextAuth + redirige vers login.
- * Appelé quand le token est expiré et que toutes les tentatives de refresh ont échoué.
+ * Déconnexion complète : vide localStorage + session NextAuth, puis page de connexion avec retour
+ * sur la page en cours (`redirect`) et le message « session expirée » (`message=expired`).
+ * Appelé quand la session ne peut plus être renouvelée (jeton expiré, révoqué, compte supprimé).
  */
-async function forceSignOut(): Promise<void> {
+async function forceSignOut(reason: 'expired' | 'disabled' = 'expired'): Promise<void> {
   if (isSigningOut) return;
   isSigningOut = true;
   clearTokens();
   try {
     const { signOut } = await import('next-auth/react');
-    await signOut({ callbackUrl: '/auth/login', redirect: false });
+    await signOut({ redirect: false });
   } catch { /* ignore */ }
   if (typeof window !== 'undefined') {
-    window.location.href = '/auth/login';
+    const here = window.location.pathname + window.location.search;
+    const back = here.startsWith('/auth') ? '' : `&redirect=${encodeURIComponent(here)}`;
+    window.location.href = `/auth/login?message=${reason}${back}`;
+  }
+}
+
+/** Une session NextAuth existe-t-elle (utilisateur qui se croit connecté) ? */
+async function hasSession(): Promise<boolean> {
+  try {
+    const { getSession } = await import('next-auth/react');
+    return Boolean(await getSession());
+  } catch {
+    return false;
+  }
+}
+
+/** Jeton de renouvellement le plus récent : localStorage, sinon celui de la session NextAuth. */
+async function currentRefreshToken(): Promise<string | null> {
+  const stored = typeof window !== 'undefined' ? localStorage.getItem('refreshToken') : null;
+  if (stored) return stored;
+  try {
+    const { getSession } = await import('next-auth/react');
+    const session = await getSession() as any;
+    return session?.refreshToken || null;
+  } catch {
+    return null;
   }
 }
 
 /**
- * Quand localStorage est vide mais la session NextAuth existe encore,
- * on tente de restaurer les tokens depuis la session.
+ * Renouvelle le jeton d'accès. Une seule tentative à la fois : le serveur remplace le jeton de
+ * renouvellement à chaque appel, donc des renouvellements parallèles s'annuleraient entre eux.
+ * Renvoie le nouveau jeton, ou null si la session ne peut plus être renouvelée.
  */
-async function tryRestoreFromSession(): Promise<string | null> {
-  if (typeof window === 'undefined') return null;
-  try {
-    const { getSession } = await import('next-auth/react');
-    const session = await getSession() as any;
-    if (session?.accessToken) {
-      setTokens(session.accessToken, session.refreshToken || '');
-      return session.accessToken;
+let refreshing: Promise<string | null> | null = null;
+function refreshAccessToken(): Promise<string | null> {
+  refreshing ??= (async () => {
+    const refreshToken = await currentRefreshToken();
+    if (!refreshToken) return null;
+    try {
+      const res = await fetch(`${BASE_URL}/auth/refresh-token`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refreshToken }),
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      setTokens(data.data.accessToken, data.data.refreshToken || refreshToken);
+      return data.data.accessToken as string;
+    } catch {
+      return null; // réseau indisponible : la requête d'origine échouera normalement
     }
-  } catch { /* silencieux */ }
-  return null;
-}
-
-async function refreshAccessToken(): Promise<string | null> {
-  const refreshToken = localStorage.getItem('refreshToken');
-  if (!refreshToken) return null;
-
-  try {
-    const res = await fetch(`${BASE_URL}/auth/refresh-token`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ refreshToken }),
-    });
-    if (!res.ok) { clearTokens(); return null; }
-    const data = await res.json();
-    localStorage.setItem('accessToken', data.data.accessToken);
-    if (data.data.refreshToken) {
-      localStorage.setItem('refreshToken', data.data.refreshToken);
-    }
-    return data.data.accessToken;
-  } catch {
-    clearTokens();
-    return null;
-  }
+  })().finally(() => { setTimeout(() => { refreshing = null; }, 0); });
+  return refreshing;
 }
 
 interface RequestOptions extends RequestInit {
@@ -129,10 +142,8 @@ async function request<T = any>(
     ...(fetchOptions.headers as Record<string, string>),
   };
 
-  if (auth) {
-    const token = getToken();
-    if (token) headers['Authorization'] = `Bearer ${token}`;
-  }
+  const sentToken = auth ? getToken() : null;
+  if (sentToken) headers['Authorization'] = `Bearer ${sentToken}`;
 
   const response = await fetch(`${BASE_URL}${endpoint}`, {
     ...fetchOptions,
@@ -142,30 +153,19 @@ async function request<T = any>(
   if (response.status === 403) {
     const errorData = await response.json();
     if (errorData.code === 'ACCOUNT_DISABLED') {
-      forceSignOut();
+      forceSignOut('disabled');
       throw fail(errorData.message || tr('errors.code.ACCOUNT_DISABLED'), 403, errorData.code);
     }
     throw fail(errorData.message || tr('errors.status.403'), 403, errorData.code);
   }
 
-  if (response.status === 401 && retry && auth) {
-    const existingToken = getToken();
-
-    if (existingToken) {
-      // Token présent mais expiré → tenter le refresh
-      const newToken = await refreshAccessToken();
-      if (newToken) return request<T>(endpoint, { ...options, retry: false });
-      clearTokens();
-    }
-
-    // Aucun token localStorage → tenter de restaurer depuis la session NextAuth
-    const restoredToken = await tryRestoreFromSession();
-    if (restoredToken) {
-      return request<T>(endpoint, { ...options, retry: false });
-    }
-
-    // Tout a échoué → déconnecter proprement l'utilisateur
-    forceSignOut();
+  // Session expirée : on renouvelle une fois ; si c'est impossible (ou si le serveur refuse encore), déconnexion.
+  if (response.status === 401 && auth) {
+    const newToken = retry ? await refreshAccessToken() : null;
+    if (newToken) return request<T>(endpoint, { ...options, retry: false });
+    // Visiteur jamais connecté (ni jeton ni session) : simple erreur, sans redirection
+    if (!sentToken && !(await hasSession())) throw fail(tr('errors.status.401'), 401, 'UNAUTHORIZED');
+    forceSignOut('expired');
     throw new Error(tr('errors.sessionExpired'));
   }
 
@@ -186,8 +186,13 @@ async function request<T = any>(
 /** Télécharge un fichier authentifié (ex. export CSV) sous forme de Blob. */
 export async function downloadBlob(endpoint: string): Promise<Blob> {
   if (MIXED && !isLiveEndpoint('GET', endpoint)) throw new NotLiveError('GET', endpoint);
-  const token = getToken();
-  const res = await fetch(`${BASE_URL}${endpoint}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+  const get = (token: string | null) => fetch(`${BASE_URL}${endpoint}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+  let res = await get(getToken());
+  if (res.status === 401) {
+    const newToken = await refreshAccessToken();
+    if (!newToken) { forceSignOut('expired'); throw new Error(tr('errors.sessionExpired')); }
+    res = await get(newToken);
+  }
   if (!res.ok) {
     let message = `Erreur ${res.status}`;
     try { message = (await res.json()).message ?? message; } catch { /* corps non JSON */ }

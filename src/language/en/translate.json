@@ -276,7 +276,9 @@
       "repeatPlaceholder": "Repeat the password",
       "updating": "Updating…",
       "submit": "Reset password"
-    }
+    },
+    "sessionExpiredNotice": "Your session has expired. Please log in again to continue.",
+    "disabledNotice": "Your account has been restricted. Contact support if you think this is a mistake."
   },
   "ref": {
     "propertyKind": {
