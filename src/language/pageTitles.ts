@@ -2,11 +2,11 @@
 // En anglais, on remplace ce titre côté navigateur par sa traduction (titles.<clé> dans translate.json).
 import i18n, { currentLanguage } from '@/language/i18n';
 
-const SUFFIX = ' · LUDRA';
+const SUFFIX = ' · LudraHome';
 
-/** Titre français (sans le suffixe « · LUDRA ») → clé de traduction. */
+/** Titre français (sans le suffixe « · LudraHome ») → clé de traduction. */
 const KEYS: Record<string, string> = {
-  'LUDRA — Immobilier, personnel et services': 'home', 'Abonnements': 'subscriptions', 'Abonnements candidats': 'candidatePlans',
+  'LudraHome': 'home', 'Abonnements': 'subscriptions', 'Abonnements candidats': 'candidatePlans',
   'Aide & contact': 'help', 'Annonce': 'listing', 'À propos': 'about', 'Autres services': 'services', 'Avis & réputation': 'reviews',
   'Avis & signalements': 'adminReports', 'Back-office': 'backoffice', 'Certification': 'certification', 'Favoris': 'favorites',
   'Forfaits recruteurs': 'recruiterPlans', 'Immobilier': 'realEstate', 'Ma shortlist': 'shortlist', 'Mes annonces': 'myItems',

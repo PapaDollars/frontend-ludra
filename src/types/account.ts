@@ -89,5 +89,8 @@ export interface NotificationPreferences {
   reviews: boolean;
   payments: boolean;
   marketing: boolean;
+  /** `push` : notifications sur le téléphone et dans le navigateur (désactivé = plus aucune notification push ni son). */
   channels: { email: boolean; sms: boolean; push: boolean };
+  /** Son des notifications (« ding » dans le site, push non silencieuse). Désactivé : notifications reçues sans son. */
+  sound: boolean;
 }

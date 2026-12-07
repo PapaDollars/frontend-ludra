@@ -106,6 +106,7 @@ const profile = persisted<AccountProfile | null>('ludra.mock.profile', () => nul
 const prefs = persisted<NotificationPreferences>('ludra.mock.prefs', () => ({
   newMessages: true, searchAlerts: true, reviews: true, payments: true, marketing: false,
   channels: { email: true, sms: false, push: true },
+  sound: true,
 }));
 
 export function mockProfile(fallback: Partial<AccountProfile>): AccountProfile {

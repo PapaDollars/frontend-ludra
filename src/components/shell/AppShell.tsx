@@ -3,6 +3,7 @@
 import { ReactNode } from 'react';
 import { TopBar } from './TopBar';
 import { MobileBottomNav } from './MobileBottomNav';
+import { AppPrompts } from './AppPrompts';
 
 /**
  * Coque V2.1 : top bar sticky + nav basse mobile.
@@ -15,6 +16,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       {/* pb mobile : les CTA restent au-dessus de la nav basse (§4.1) */}
       <main className="pt-14 md:pt-16 pb-20 md:pb-8 print:p-0">{children}</main>
       <MobileBottomNav />
+      <AppPrompts />
     </div>
   );
 }

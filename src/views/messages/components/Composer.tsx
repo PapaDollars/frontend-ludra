@@ -35,8 +35,10 @@ export function Composer({ onSend }: ComposerProps) {
     const el = textarea.current;
     if (!el) return;
     el.style.height = 'auto';
-    el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
-    el.style.overflowY = el.scrollHeight > 120 ? 'auto' : 'hidden';
+    // scrollHeight n'inclut pas la bordure : on l'ajoute, sinon le champ est 2 px plus bas que les boutons (h-10)
+    const border = el.offsetHeight - el.clientHeight;
+    el.style.height = `${Math.min(el.scrollHeight + border, 120)}px`;
+    el.style.overflowY = el.scrollHeight + border > 120 ? 'auto' : 'hidden';
   }, [text]);
 
   const found = detectContactInfo(text);
@@ -104,7 +106,8 @@ export function Composer({ onSend }: ComposerProps) {
           <ImagePlus className="w-5 h-5" />
         </button>
         <input ref={fileInput} type="file" accept={IMAGE_TYPES.join(',')} onChange={onPick} className="hidden" />
-        <label className="flex-1">
+        {/* flex : pas d'espace de ligne sous le champ, qui fait exactement la hauteur des boutons (40 px) */}
+        <label className="flex flex-1 min-w-0">
           <span className="sr-only">{t('messages.composer.write')}</span>
           <textarea
             ref={textarea}
@@ -114,7 +117,7 @@ export function Composer({ onSend }: ComposerProps) {
             onChange={(e) => setText(e.target.value)}
             onKeyDown={onKeyDown}
             placeholder={t('messages.composer.placeholder')}
-            className="w-full resize-none rounded-2xl border border-slate-200 bg-surface px-4 py-2.5 text-sm text-navy outline-none focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand-100"
+            className="block w-full min-h-10 resize-none rounded-[20px] border border-slate-200 bg-surface px-4 py-[9px] text-sm leading-5 text-navy outline-none focus:border-brand focus:bg-white focus:ring-2 focus:ring-brand-100"
           />
         </label>
         <button

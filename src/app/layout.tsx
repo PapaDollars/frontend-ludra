@@ -10,7 +10,10 @@ import AuthProvider from '@/providers/AuthProvider'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: { default: 'LUDRA — Immobilier, personnel et services', template: '%s · LUDRA' },
+  // Nom court « LudraHome » : lisible dans l'onglet et sous l'icône de l'application installée
+  title: { default: 'LudraHome', template: '%s · LudraHome' },
+  applicationName: 'LudraHome',
+  appleWebApp: { capable: true, title: 'LudraHome', statusBarStyle: 'default' },
   description: 'Logements, personnel de maison et prestataires au Cameroun : offres vérifiées, messagerie gratuite, contact direct sécurisé.',
 }
 
@@ -20,6 +23,7 @@ export const metadata: Metadata = {
  */
 export const viewport: Viewport = {
   colorScheme: 'only light',
+  themeColor: '#00117D',
 }
 
 export default function RootLayout({
