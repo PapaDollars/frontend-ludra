@@ -27,7 +27,49 @@ const LEGACY_REDIRECTS = [
   { source: '/public/contact', destination: '/aide' },
 ];
 
+/**
+ * En-têtes de sécurité (toutes les pages).
+ * La Content-Security-Policy n'autorise les scripts que depuis le site lui-même et les appels réseau que vers
+ * le site et l'API : un script injecté ne peut ni se charger depuis un autre domaine, ni envoyer des données ailleurs.
+ * `'unsafe-inline'` reste nécessaire aux scripts que Next.js insère dans la page (sinon il faudrait des nonces,
+ * donc un rendu dynamique de chaque page). En développement, `'unsafe-eval'` et le WebSocket du rechargement à chaud.
+ */
+const isDev = process.env.NODE_ENV !== 'production';
+const apiOrigin = (() => {
+  try { return new URL(process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api').origin; } catch { return ''; }
+})();
+
+const CSP = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
+  "style-src 'self' 'unsafe-inline'",
+  // Photos des annonces (Cloudinary), avatars, aperçus locaux avant envoi
+  "img-src 'self' data: blob: https:",
+  "font-src 'self' data:",
+  `connect-src 'self' ${apiOrigin}${isDev ? ' ws: wss:' : ''}`.trim(),
+  "media-src 'self' blob: https:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  ...(isDev ? [] : ['upgrade-insecure-requests']),
+].join('; ');
+
+const SECURITY_HEADERS = [
+  { key: 'Content-Security-Policy', value: CSP },
+  // Le site ne peut pas être affiché dans une iframe d'un autre site (clickjacking)
+  { key: 'X-Frame-Options', value: 'DENY' },
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  // Géolocalisation autorisée pour le site lui-même (point carte de la certification) ; le reste coupé
+  { key: 'Permissions-Policy', value: 'camera=(), microphone=(), payment=(), usb=(), geolocation=(self)' },
+  ...(isDev ? [] : [{ key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' }]),
+];
+
 const nextConfig: NextConfig = {
+  async headers() {
+    return [{ source: '/:path*', headers: SECURITY_HEADERS }];
+  },
   // Dossier de compilation séparé pour un second serveur de test (ex. NEXT_DIST_DIR=.next-e2e) : ne touche pas au `.next` de `npm run dev`.
   distDir: process.env.NEXT_DIST_DIR || '.next',
   eslint: {

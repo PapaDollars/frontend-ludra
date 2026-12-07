@@ -11,6 +11,7 @@ import { PAYMENTS_ENABLED } from '@/lib/features';
 import { formatAmount, formatPrice, timeAgo } from '@/utilis/format';
 import type { CandidateFeedItem, FeedItem, ListingFeedItem, PublisherKind, ServiceFeedItem } from '@/types';
 import { UserAvatar } from '@/components/ui/UserAvatar';
+import { useRole } from '@/hooks/useRole';
 import { useTranslatedText } from '@/components/ui/TranslatedText';
 import { refLabel, tr } from '@/language/i18n';
 import { Pill } from '@/components/ui/Pill';
@@ -131,7 +132,10 @@ interface FeedCardProps {
  */
 export const FeedCard = memo(({ item, onToggleSave, onShare }: FeedCardProps) => {
   const { t } = useTranslation();
+  const { user } = useRole();
   const title = useTranslatedText(item.title);
+  // Sa propre publication : pas de bouton « Message » (on ne peut pas s'écrire à soi-même)
+  const isMine = Boolean(user?.id && user.id === item.publisher.id);
   const href = itemHref(item);
   const { publisher } = item;
   const place = [item.district, item.city].filter(Boolean).join(', ');
@@ -174,12 +178,12 @@ export const FeedCard = memo(({ item, onToggleSave, onShare }: FeedCardProps) =>
           <ActionButton icon={Heart} label={item.isFavorite ? t('feed.card.saved') : t('feed.card.save')} active={item.isFavorite} onClick={() => onToggleSave(item)} />
           <ActionButton icon={Share2} label={t('common.share')} onClick={() => onShare(item)} className="hidden sm:inline-flex" />
           <div className="flex-1 flex justify-end gap-2">
-            <Link
+            {!isMine && <Link
               href={`${URL.v2.messages}?to=${publisher.id}&item=${item.id}`}
               className="inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-lg border border-brand text-brand text-sm font-semibold hover:bg-brand-50"
             >
               <MessageCircle className="w-4 h-4" /> {t('feed.card.message')}
-            </Link>
+            </Link>}
             {isListing && PAYMENTS_ENABLED && (
               // Contact direct payant (M04) : le numéro n'est jamais dans le feed.
               <Link

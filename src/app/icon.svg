@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Favicon provisoire LudraHome : « L » blanc sur bleu Ludra, point orange « Home » -->
+  <rect width="64" height="64" rx="14" fill="#00117D"/>
+  <path d="M20 13h9v29h17v9H20z" fill="#FFFFFF"/>
+  <circle cx="45" cy="21" r="7" fill="#FC6400"/>
+</svg>
