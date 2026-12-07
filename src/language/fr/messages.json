@@ -1,19 +1,75 @@
 {
-  "conversation": "Conversation", "select": "Sélectionnez une conversation", "selectHint": "Échangez gratuitement avec les publieurs. Aucune coordonnée n'est partagée automatiquement.",
-  "online": "En ligne", "photo": "Photo",
-  "errors": { "open": "Impossible d'ouvrir la conversation.", "load": "Impossible de charger la conversation.", "loadList": "Impossible de charger les conversations.", "tooMany": "Vous envoyez trop de messages. Patientez un instant.", "notSent": "Message non envoyé." },
-  "composer": { "linkWarning": "Les liens sont retirés automatiquement pour votre sécurité.", "contactWarning": "Les numéros et e-mails sont masqués dans la messagerie. Utilisez le contact direct sécurisé de l’annonce.", "imagePreview": "Image à envoyer", "removeImage": "Retirer l'image", "attach": "Joindre une image", "write": "Écrire un message", "placeholder": "Écrire un message…", "send": "Envoyer" },
-  "list": { "search": "Rechercher une conversation", "searchPlaceholder": "Rechercher…", "noneFound": "Aucune conversation trouvée.", "empty": "Aucune conversation pour le moment. Contactez un publieur depuis une annonce.", "you": "Vous : ", "new": "Nouvelle conversation", "unread_one": "{{count}} non lu", "unread_other": "{{count}} non lus" },
-  "view": {
-    "notFound": "Conversation introuvable", "notFoundText": "Elle a peut-être été supprimée selon la politique de rétention.", "backToMessages": "Retour aux messages",
-    "unblocked": "{{name}} est débloqué(e)", "blocked": "{{name}} est bloqué(e)", "actionFailed": "Action impossible", "backToList": "Retour aux conversations",
-    "identityVerified": "Identité vérifiée", "options": "Options de la conversation", "seeListing": "Voir l'annonce", "block": "Bloquer", "unblock": "Débloquer",
-    "older": "Afficher les messages précédents", "momoWarning": "Ne partagez jamais un code Mobile Money dans le chat.", "emptyHint": "Présentez-vous et posez vos questions. La messagerie est gratuite.",
-    "youBlocked": "Vous avez bloqué {{name}}", "cannotReply": "Vous ne pouvez plus répondre à cette conversation.",
-    "unblockTitle": "Débloquer {{name}} ?", "blockTitle": "Bloquer {{name}} ?", "unblockText": "Vous pourrez de nouveau échanger dans cette conversation.",
-    "blockText": "Cette personne ne pourra plus vous écrire. Vous pouvez la débloquer à tout moment.", "blockHint": "Si cette personne vous a demandé un paiement suspect, signalez-la aussi."
+  "conversation": "Conversation",
+  "select": "Sélectionnez une conversation",
+  "selectHint": "Échangez gratuitement avec les publieurs. Aucune coordonnée n'est partagée automatiquement.",
+  "online": "En ligne",
+  "photo": "Photo",
+  "errors": {
+    "open": "Impossible d'ouvrir la conversation.",
+    "load": "Impossible de charger la conversation.",
+    "loadList": "Impossible de charger les conversations.",
+    "tooMany": "Vous envoyez trop de messages. Patientez un instant.",
+    "notSent": "Message non envoyé.",
+    "self": "C’est votre propre publication : vous ne pouvez pas vous écrire à vous-même. Pour tester, utilisez un autre compte."
   },
-  "bubble": { "image": "Image envoyée", "sending": "Envoi en cours", "read": "Lu", "sent": "Envoyé", "failed": "Non envoyé · Réessayer" },
-  "moderation": { "contact_masked": "Coordonnées masquées : utilisez le contact direct sécurisé.", "link_blocked": "Lien retiré par sécurité.", "image_rejected": "Image refusée par le contrôle." },
-  "image": { "formats": "Formats acceptés : JPG, PNG ou WebP.", "tooBig": "Image trop lourde (5 Mo maximum)." }
+  "composer": {
+    "linkWarning": "Les liens sont retirés automatiquement pour votre sécurité.",
+    "contactWarning": "Les numéros et e-mails sont masqués dans la messagerie. Utilisez le contact direct sécurisé de l’annonce.",
+    "imagePreview": "Image à envoyer",
+    "removeImage": "Retirer l'image",
+    "attach": "Joindre une image",
+    "write": "Écrire un message",
+    "placeholder": "Écrire un message…",
+    "send": "Envoyer"
+  },
+  "list": {
+    "search": "Rechercher une conversation",
+    "searchPlaceholder": "Rechercher…",
+    "noneFound": "Aucune conversation trouvée.",
+    "empty": "Aucune conversation pour le moment. Contactez un publieur depuis une annonce.",
+    "you": "Vous : ",
+    "new": "Nouvelle conversation",
+    "unread_one": "{{count}} non lu",
+    "unread_other": "{{count}} non lus"
+  },
+  "view": {
+    "notFound": "Conversation introuvable",
+    "notFoundText": "Elle a peut-être été supprimée selon la politique de rétention.",
+    "backToMessages": "Retour aux messages",
+    "unblocked": "{{name}} est débloqué(e)",
+    "blocked": "{{name}} est bloqué(e)",
+    "actionFailed": "Action impossible",
+    "backToList": "Retour aux conversations",
+    "identityVerified": "Identité vérifiée",
+    "options": "Options de la conversation",
+    "seeListing": "Voir l'annonce",
+    "block": "Bloquer",
+    "unblock": "Débloquer",
+    "older": "Afficher les messages précédents",
+    "momoWarning": "Ne partagez jamais un code Mobile Money dans le chat.",
+    "emptyHint": "Présentez-vous et posez vos questions. La messagerie est gratuite.",
+    "youBlocked": "Vous avez bloqué {{name}}",
+    "cannotReply": "Vous ne pouvez plus répondre à cette conversation.",
+    "unblockTitle": "Débloquer {{name}} ?",
+    "blockTitle": "Bloquer {{name}} ?",
+    "unblockText": "Vous pourrez de nouveau échanger dans cette conversation.",
+    "blockText": "Cette personne ne pourra plus vous écrire. Vous pouvez la débloquer à tout moment.",
+    "blockHint": "Si cette personne vous a demandé un paiement suspect, signalez-la aussi."
+  },
+  "bubble": {
+    "image": "Image envoyée",
+    "sending": "Envoi en cours",
+    "read": "Lu",
+    "sent": "Envoyé",
+    "failed": "Non envoyé · Réessayer"
+  },
+  "moderation": {
+    "contact_masked": "Coordonnées masquées : utilisez le contact direct sécurisé.",
+    "link_blocked": "Lien retiré par sécurité.",
+    "image_rejected": "Image refusée par le contrôle."
+  },
+  "image": {
+    "formats": "Formats acceptés : JPG, PNG ou WebP.",
+    "tooBig": "Image trop lourde (5 Mo maximum)."
+  }
 }

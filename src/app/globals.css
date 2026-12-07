@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Thème clair uniquement : pas d'assombrissement forcé par le navigateur (voir app/layout.tsx) */
+:root {
+  color-scheme: only light;
+}
+
 * {
   box-sizing: border-box;
   padding: 0;

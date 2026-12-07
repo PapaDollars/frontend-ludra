@@ -9,6 +9,7 @@ import { cn } from '@/utilis/utils';
 import URL from '@/utilis/url/url_front';
 import { useRequireAuth } from '@/hooks/useRequireAuth';
 import { messagingService } from '@/services/messaging.service';
+import { ApiError } from '@/lib/api';
 import { useConversations } from './useConversations';
 import { ConversationList } from './components/ConversationList';
 import { ConversationView } from './components/ConversationView';
@@ -34,7 +35,12 @@ export default function MessagesPage({ conversationId }: { conversationId?: stri
     let cancelled = false;
     messagingService.open({ recipientId: to, itemId: item })
       .then((c) => { if (!cancelled) router.replace(URL.v2.conversation(c.id)); })
-      .catch((e) => { if (!cancelled) setOpenError(e instanceof Error ? e.message : t('messages.errors.open')); });
+      .catch((e) => {
+        if (cancelled) return;
+        // Clic sur « Message » de sa propre publication : message clair au lieu d'une erreur technique
+        if (e instanceof ApiError && e.code === 'SELF_MESSAGE') setOpenError(t('messages.errors.self'));
+        else setOpenError(e instanceof Error ? e.message : t('messages.errors.open'));
+      });
     return () => { cancelled = true; };
   }, [ready, to, item, router]);
 
