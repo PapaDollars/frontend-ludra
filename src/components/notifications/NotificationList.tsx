@@ -19,6 +19,7 @@ const ICON: Record<NotificationKind, [LucideIcon, string]> = {
   payment: [CreditCard, 'text-caution bg-caution-50'],
   listing: [Flag, 'text-red-600 bg-red-50'],
   subscription: [Sparkles, 'text-perso bg-perso-50'],
+  report: [Flag, 'text-red-600 bg-red-50'],
   system: [Bell, 'text-slate-500 bg-slate-100'],
 };
 
@@ -68,7 +69,8 @@ export function NotificationList({ items, onOpen, compact }: NotificationListPro
   return (
     <ul className="divide-y divide-slate-100">
       {items.map((n) => {
-        const [Icon, tone] = ICON[n.kind];
+        // Type inconnu (ajouté côté serveur plus tard) : icône générique plutôt qu'une erreur
+        const [Icon, tone] = ICON[n.kind] ?? ICON.system;
         const body = (
           <>
             <span className={cn('w-9 h-9 shrink-0 rounded-full flex items-center justify-center', tone)}><Icon className="w-4 h-4" /></span>

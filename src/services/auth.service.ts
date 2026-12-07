@@ -38,7 +38,9 @@ export const authService = {
   },
 
   async logout() {
-    try { await api.post('/auth/logout'); } catch { /* ignore */ }
+    // Ferme seulement la session de cet appareil (les autres appareils restent connectés)
+    const refreshToken = typeof window !== 'undefined' ? localStorage.getItem('refreshToken') : null;
+    try { await api.post('/auth/logout', refreshToken ? { refreshToken } : undefined); } catch { /* ignore */ }
     clearTokens();
   },
 

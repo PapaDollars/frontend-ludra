@@ -58,6 +58,12 @@ const ROUTES: (LiveRoute & { ids?: number[] })[] = [
   { method: 'GET', path: /^\/services\/categories$/ },
   { method: 'GET', path: /^\/services\/providers\/[^/]+$/, ids: [3] },
 
+  // ── Préférences de notification et notifications push ──
+  { method: 'GET', path: /^\/me\/preferences$/ },
+  { method: 'PUT', path: /^\/me\/preferences$/ },
+  { method: 'GET', path: /^\/push\/public-key$/ },
+  { method: 'POST', path: /^\/push\/(subscribe|unsubscribe)$/ },
+
   // ── Mes annonces (annonces, services, profil candidat) ──
   { method: 'GET', path: /^\/me\/items$/ },
   { method: 'PATCH', path: /^\/me\/items\/[^/]+\/status$/, ids: [3] },
@@ -100,8 +106,12 @@ const ROUTES: (LiveRoute & { ids?: number[] })[] = [
   { method: 'GET', path: /^\/translate\/status$/ },
   { method: 'POST', path: /^\/translate$/ },
 
+  // ── Signalements (utilisateurs → file de modération) ──
+  { method: 'POST', path: /^\/reports$/ },
+
   // ── Back-office ──
-  { method: 'GET', path: /^\/admin\/(stats|users|proofs|payments|settings|audit|queue)$/ },
+  { method: 'GET', path: /^\/admin\/(stats|users|proofs|payments|settings|audit|queue|reports)$/ },
+  { method: 'POST', path: /^\/admin\/reports\/[^/]+\/decision$/, ids: [3] },
   { method: 'PUT', path: /^\/admin\/settings$/ },
   { method: 'PATCH', path: /^\/admin\/users\/[^/]+$/ },
   { method: 'POST', path: /^\/admin\/proofs\/[^/]+\/decision$/ },
@@ -140,8 +150,6 @@ export class NotLiveError extends Error {
  * Le back-office n'utilise jamais la démo : ses écrans sans backend restent vides.
  */
 const DEMO_ROUTES: { method: Method; path: RegExp }[] = [
-  { method: 'GET', path: /^\/me\/preferences$/ }, // préférences de notification (réglages locaux)
-  { method: 'PUT', path: /^\/me\/preferences$/ },
   { method: 'PATCH', path: /^\/me\/preferences$/ },
 ];
 

@@ -47,5 +47,19 @@
   },
   "district": {
     "placeholder": "Choose or type your area"
+  },
+  "install": {
+    "title": "Install the LudraHome app",
+    "text": "Add LudraHome to your home screen: it opens like a real app, full screen.",
+    "button": "Install",
+    "iosBefore": "Tap",
+    "share": "Share",
+    "iosMiddle": "then",
+    "iosAdd": "Add to Home Screen"
+  },
+  "pushPrompt": {
+    "title": "Never miss a message",
+    "text": "Turn on notifications to be told about new messages, even when LudraHome is closed.",
+    "button": "Turn on notifications"
   }
 }

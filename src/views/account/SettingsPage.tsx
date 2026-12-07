@@ -18,6 +18,7 @@ import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/Toast';
 import { normalizeCmPhone } from '@/components/payment/MobileMoneyCheckout';
 import { PAYMENTS_ENABLED } from '@/lib/features';
+import { disablePush, enablePush, pushState, setNotificationPrefsCache, type PushState } from '@/lib/notifications';
 
 function Card({ id, title, description, children }: { id: string; title: string; description?: string; children: ReactNode }) {
   return (
@@ -29,12 +30,15 @@ function Card({ id, title, description, children }: { id: string; title: string;
   );
 }
 
-function Toggle({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
+function Toggle({ checked, onChange, label, hint, disabled }: { checked: boolean; onChange: (v: boolean) => void; label: string; hint?: string; disabled?: boolean }) {
   return (
-    <label className="flex items-center justify-between gap-3 py-2 text-sm text-navy cursor-pointer">
-      {label}
+    <label className={cn('flex items-center justify-between gap-3 py-2 text-sm text-navy', disabled ? 'opacity-50' : 'cursor-pointer')}>
+      <span className="min-w-0">
+        {label}
+        {hint && <span className="block text-xs text-slate-500">{hint}</span>}
+      </span>
       <button
-        type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)}
+        type="button" role="switch" aria-checked={checked} disabled={disabled} onClick={() => onChange(!checked)}
         className={cn('relative w-10 h-6 rounded-full transition shrink-0', checked ? 'bg-brand' : 'bg-slate-300')}
       >
         <span className={cn('absolute top-0.5 w-5 h-5 rounded-full bg-white shadow transition', checked ? 'left-[18px]' : 'left-0.5')} />
@@ -61,15 +65,18 @@ export default function SettingsPage() {
   const fileInput = useRef<HTMLInputElement>(null);
   const { show: showToast, node: toastNode } = useToast();
 
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     if (!ready) return;
+    setLoadError(null);
     accountService.profile(fallback).then((p) => {
       setProfile(p);
       setForm({ name: p.name, city: p.city ?? '', phone: p.phone ?? '', whatsapp: p.whatsapp ?? '' });
-    }).catch(() => showToast(t('account.s.profileUnavailable')));
+    }).catch((e) => setLoadError(e instanceof Error ? e.message : t('account.s.profileUnavailable')));
     accountService.preferences().then(setPrefs).catch(() => undefined);
     searchService.getOptions().then(setOptions).catch(() => undefined);
-  }, [ready, fallback, showToast]);
+  }, [ready, fallback, attempt]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const saveProfile = async (e: FormEvent) => {
     e.preventDefault();
@@ -101,7 +108,33 @@ export default function SettingsPage() {
 
   const savePrefs = async (next: NotificationPreferences) => {
     setPrefs(next);
+    setNotificationPrefsCache(next);
     try { await accountService.setPreferences(next); } catch { showToast(t('account.s.prefsFailed')); }
+  };
+
+  // Notifications push de cet appareil (téléphone ou navigateur)
+  const [device, setDevice] = useState<PushState | null>(null);
+  useEffect(() => { if (ready) pushState().then(setDevice).catch(() => setDevice('unsupported')); }, [ready]);
+
+  /** Interrupteur principal : notifications (push + son) activées ou non. */
+  const toggleNotifications = async (on: boolean) => {
+    if (!prefs) return;
+    await savePrefs({ ...prefs, channels: { ...prefs.channels, push: on } });
+    if (on) {
+      const state = await enablePush().catch(() => 'unavailable' as PushState);
+      setDevice(state);
+      if (state === 'denied') showToast(t('account.s.push.deniedToast'));
+    } else {
+      await disablePush();
+      setDevice(await pushState());
+    }
+  };
+
+  /** Notifications activées mais pas encore sur cet appareil : bouton « Activer sur cet appareil ». */
+  const enableOnDevice = async () => {
+    const state = await enablePush().catch(() => 'unavailable' as PushState);
+    setDevice(state);
+    if (state === 'denied') showToast(t('account.s.push.deniedToast'));
   };
 
   const changePassword = async (e: FormEvent) => {
@@ -124,7 +157,21 @@ export default function SettingsPage() {
     catch { showToast(t('messages.view.actionFailed')); }
   };
 
-  if (!ready || !profile) return <ShellColumns><div className="flex h-[50vh] items-center justify-center"><Loader2 className="w-6 h-6 animate-spin text-brand" /></div>{toastNode}</ShellColumns>;
+  if (!ready || !profile) {
+    return (
+      <ShellColumns>
+        <div className="flex h-[50vh] flex-col items-center justify-center gap-3 px-4 text-center">
+          {loadError ? (
+            <>
+              <p className="text-sm text-slate-600">{t('account.s.profileUnavailable')} — {loadError}</p>
+              <button type="button" onClick={() => setAttempt((n) => n + 1)} className="h-9 px-4 rounded-lg bg-brand text-white text-sm font-semibold">{t('common.retry')}</button>
+            </>
+          ) : <Loader2 className="w-6 h-6 animate-spin text-brand" />}
+        </div>
+        {toastNode}
+      </ShellColumns>
+    );
+  }
 
   const set = (k: keyof typeof form) => (e: ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm({ ...form, [k]: e.target.value });
 
@@ -173,18 +220,33 @@ export default function SettingsPage() {
         {prefs && (
           <Card id="notifications" title={t('shell.bell.title')} description={t('account.s.notifHint')}>
             <div className="divide-y divide-slate-100">
-              <Toggle label={t('account.s.n.messages')} checked={prefs.newMessages} onChange={(v) => savePrefs({ ...prefs, newMessages: v })} />
-              <Toggle label={t('account.s.n.searchAlerts')} checked={prefs.searchAlerts} onChange={(v) => savePrefs({ ...prefs, searchAlerts: v })} />
-              <Toggle label={t('account.s.n.reviews')} checked={prefs.reviews} onChange={(v) => savePrefs({ ...prefs, reviews: v })} />
-              {PAYMENTS_ENABLED && <Toggle label={t('account.s.n.payments')} checked={prefs.payments} onChange={(v) => savePrefs({ ...prefs, payments: v })} />}
-              <Toggle label={t('account.s.n.marketing')} checked={prefs.marketing} onChange={(v) => savePrefs({ ...prefs, marketing: v })} />
+              <Toggle label={t('account.s.push.master')} hint={t('account.s.push.masterHint')} checked={prefs.channels.push}
+                onChange={toggleNotifications} />
+              <Toggle label={t('account.s.push.sound')} hint={t('account.s.push.soundHint')} checked={prefs.channels.push && prefs.sound}
+                disabled={!prefs.channels.push} onChange={(v) => savePrefs({ ...prefs, sound: v })} />
             </div>
-            <p className="mt-3 mb-1 text-xs font-medium text-slate-500">{t('account.s.channels')}</p>
-            <div className="divide-y divide-slate-100">
-              <Toggle label={t('account.s.n.push')} checked={prefs.channels.push} onChange={(v) => savePrefs({ ...prefs, channels: { ...prefs.channels, push: v } })} />
-              <Toggle label={t('account.s.email')} checked={prefs.channels.email} onChange={(v) => savePrefs({ ...prefs, channels: { ...prefs.channels, email: v } })} />
-              <Toggle label="SMS" checked={prefs.channels.sms} onChange={(v) => savePrefs({ ...prefs, channels: { ...prefs.channels, sms: v } })} />
-            </div>
+            {prefs.channels.push && device && device !== 'on' && (
+              <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg bg-surface px-3 py-2 text-xs text-slate-600">
+                <span className="flex-1 min-w-[200px]">{t(`account.s.push.device.${device}`)}</span>
+                {device === 'off' && (
+                  <button type="button" onClick={enableOnDevice} className="h-8 px-3 rounded-lg bg-brand text-white text-xs font-semibold">
+                    {t('account.s.push.enableDevice')}
+                  </button>
+                )}
+              </div>
+            )}
+            {prefs.channels.push && (
+              <>
+                <p className="mt-4 mb-1 text-xs font-medium text-slate-500">{t('account.s.push.types')}</p>
+                <div className="divide-y divide-slate-100">
+                  <Toggle label={t('account.s.n.messages')} checked={prefs.newMessages} onChange={(v) => savePrefs({ ...prefs, newMessages: v })} />
+                  <Toggle label={t('account.s.n.searchAlerts')} checked={prefs.searchAlerts} onChange={(v) => savePrefs({ ...prefs, searchAlerts: v })} />
+                  <Toggle label={t('account.s.n.reviews')} checked={prefs.reviews} onChange={(v) => savePrefs({ ...prefs, reviews: v })} />
+                  {PAYMENTS_ENABLED && <Toggle label={t('account.s.n.payments')} checked={prefs.payments} onChange={(v) => savePrefs({ ...prefs, payments: v })} />}
+                  <Toggle label={t('account.s.n.marketing')} checked={prefs.marketing} onChange={(v) => savePrefs({ ...prefs, marketing: v })} />
+                </div>
+              </>
+            )}
           </Card>
         )}
 

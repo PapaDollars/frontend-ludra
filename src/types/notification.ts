@@ -9,6 +9,7 @@ export type NotificationKind =
   | 'payment'       // paiement confirmé / échoué (M04, M08…)
   | 'listing'       // décision de modération sur une publication (M16)
   | 'subscription'  // expiration proche d'un plan
+  | 'report'        // nouveau signalement à traiter (admins, M16)
   | 'system';
 
 export interface AppNotification {
