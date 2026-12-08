@@ -15,6 +15,17 @@ export interface RegisterPayload {
   city?: string;
 }
 
+/** Profil renvoyé par Google pour un nouvel utilisateur (le compte n'existe pas encore). */
+export interface GoogleSignupProfile {
+  email: string;
+  name: string;
+  avatar: string | null;
+}
+
+export type GoogleLoginResult =
+  | { needsProfile: true; signupToken: string; profile: GoogleSignupProfile }
+  | { needsProfile?: false; user: Record<string, unknown>; accessToken: string; refreshToken: string };
+
 export const authService = {
   async sendCode(email: string) {
     return api.post('/auth/send-code', { email }, { auth: false });
@@ -35,6 +46,18 @@ export const authService = {
     const res = await api.post('/auth/register', payload, { auth: false });
     setTokens(res.data.accessToken, res.data.refreshToken);
     return res.data;
+  },
+
+  /** Connexion avec le jeton d'identité reçu de Google (compte existant → session ; sinon profil à compléter). */
+  async googleLogin(credential: string): Promise<GoogleLoginResult> {
+    const res = await api.post('/auth/google', { credential }, { auth: false });
+    return res.data;
+  },
+
+  /** Crée le compte d'un nouvel utilisateur Google (numéro de téléphone obligatoire). */
+  async googleComplete(payload: { signupToken: string; name: string; phone: string }) {
+    const res = await api.post('/auth/google/complete', payload, { auth: false });
+    return res.data as { user: Record<string, unknown>; accessToken: string; refreshToken: string };
   },
 
   async logout() {

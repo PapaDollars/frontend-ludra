@@ -6,6 +6,25 @@ const API_URL = process.env.API_URL || process.env.NEXT_PUBLIC_API_URL || 'http:
 // Rafraîchir les données utilisateur toutes les 5 minutes
 const REFRESH_INTERVAL_MS = 5 * 60 * 1000;
 
+/** Utilisateur de la session NextAuth à partir du profil renvoyé par le backend. */
+function toSessionUser(user: any, accessToken: string, refreshToken: string) {
+  return {
+    id: user.id,
+    name: user.name,
+    email: user.email,
+    phone: user.phone,
+    role: user.role,
+    avatar: user.avatar,
+    emailVerified: user.emailVerified,
+    phoneVerified: user.phoneVerified,
+    city: user.city,
+    whatsapp: user.whatsapp || null,
+    adminPermissions: user.adminPermissions || [],
+    accessToken,
+    refreshToken,
+  };
+}
+
 const authOptions = {
   providers: [
     CredentialsProvider({
@@ -39,31 +58,49 @@ const authOptions = {
             throw new Error('SERVER_UNAVAILABLE');
           }
 
+          // Compte créé avec Google (sans mot de passe)
+          if (res.status === 401 && data?.code === 'GOOGLE_ACCOUNT') throw new Error('GOOGLE_ACCOUNT');
+
           if (!res.ok || !data.success) {
             console.error('[NextAuth] Login échoué:', res.status, data?.message);
             return null;
           }
 
-          return {
-            id: data.data.user.id,
-            name: data.data.user.name,
-            email: data.data.user.email,
-            phone: data.data.user.phone,
-            role: data.data.user.role,
-            avatar: data.data.user.avatar,
-            emailVerified: data.data.user.emailVerified,
-            phoneVerified: data.data.user.phoneVerified,
-            city: data.data.user.city,
-            whatsapp: data.data.user.whatsapp || null,
-            adminPermissions: data.data.user.adminPermissions || [],
-            accessToken: data.data.accessToken,
-            refreshToken: data.data.refreshToken,
-          };
+          return toSessionUser(data.data.user, data.data.accessToken, data.data.refreshToken);
         } catch (err) {
           // Messages destinés à l'écran de connexion : on les laisse passer
-          if (err instanceof Error && (err.message.startsWith('ACCOUNT_DISABLED:') || err.message === 'SERVER_UNAVAILABLE')) throw err;
+          if (err instanceof Error && (err.message.startsWith('ACCOUNT_DISABLED:') || err.message === 'SERVER_UNAVAILABLE' || err.message === 'GOOGLE_ACCOUNT')) throw err;
           console.error('[NextAuth] Erreur réseau vers le backend:', err);
           throw new Error('SERVER_UNAVAILABLE'); // backend injoignable (ex. en cours de réveil)
+        }
+      },
+    }),
+    /**
+     * Session ouverte par le backend hors mot de passe (connexion Google) : le navigateur transmet les jetons
+     * reçus de /auth/google ; on les vérifie en relisant le profil (/auth/me) avant de créer la session.
+     */
+    CredentialsProvider({
+      id: 'backend-session',
+      name: 'Backend session',
+      credentials: {
+        accessToken: { label: 'Access token', type: 'text' },
+        refreshToken: { label: 'Refresh token', type: 'text' },
+      },
+      async authorize(credentials) {
+        if (!credentials?.accessToken || !credentials?.refreshToken) return null;
+        try {
+          const res = await fetch(`${API_URL}/auth/me`, { headers: { Authorization: `Bearer ${credentials.accessToken}` } });
+          const data = await res.json().catch(() => null);
+          if (res.status === 403 && data?.code === 'ACCOUNT_DISABLED') {
+            throw new Error('ACCOUNT_DISABLED:' + (data.message || 'Votre compte a été restreint.'));
+          }
+          if (res.status >= 500) throw new Error('SERVER_UNAVAILABLE');
+          if (!res.ok || !data?.success || !data.data?.id) return null;
+          return toSessionUser(data.data, credentials.accessToken, credentials.refreshToken);
+        } catch (err) {
+          if (err instanceof Error && (err.message.startsWith('ACCOUNT_DISABLED:') || err.message === 'SERVER_UNAVAILABLE')) throw err;
+          console.error('[NextAuth] Erreur réseau vers le backend:', err);
+          throw new Error('SERVER_UNAVAILABLE');
         }
       },
     }),

@@ -39,14 +39,18 @@ const apiOrigin = (() => {
   try { return new URL(process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api').origin; } catch { return ''; }
 })();
 
+// Connexion « Continuer avec Google » (Google Identity Services) : script, styles, iframe du bouton et appels.
+const GOOGLE_GSI = 'https://accounts.google.com/gsi/';
+
 const CSP = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}`,
-  "style-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''} ${GOOGLE_GSI}client`,
+  `style-src 'self' 'unsafe-inline' ${GOOGLE_GSI}style`,
+  `frame-src 'self' ${GOOGLE_GSI}`,
   // Photos des annonces (Cloudinary), avatars, aperçus locaux avant envoi
   "img-src 'self' data: blob: https:",
   "font-src 'self' data:",
-  `connect-src 'self' ${apiOrigin}${isDev ? ' ws: wss:' : ''}`.trim(),
+  `connect-src 'self' ${apiOrigin} ${GOOGLE_GSI}${isDev ? ' ws: wss:' : ''}`,
   "media-src 'self' blob: https:",
   "object-src 'none'",
   "base-uri 'self'",

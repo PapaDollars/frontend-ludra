@@ -191,7 +191,25 @@
       "submit": "Réinitialiser le mot de passe"
     },
     "sessionExpiredNotice": "Votre session a expiré. Reconnectez-vous pour continuer.",
-    "disabledNotice": "Votre compte a été restreint. Contactez le support si vous pensez qu’il s’agit d’une erreur."
+    "disabledNotice": "Votre compte a été restreint. Contactez le support si vous pensez qu’il s’agit d’une erreur.",
+    "google": {
+      "or": "ou",
+      "loading": "Chargement de Google…",
+      "signingIn": "Connexion avec Google…",
+      "failed": "La connexion avec Google a échoué. Réessayez.",
+      "unavailable": "La connexion Google ne peut pas se charger. Vérifiez votre connexion ou utilisez votre email.",
+      "inAppHint": "Le bouton Google ne fonctionne pas ? Ouvrez cette page dans Chrome ou Safari, ou utilisez votre email.",
+      "accountWithoutPassword": "Ce compte utilise la connexion Google. Cliquez sur « Continuer avec Google », ou créez un mot de passe avec « Mot de passe oublié ».",
+      "completeTitle": "Encore une étape",
+      "completeSubtitle": "Ajoutez votre numéro de téléphone pour terminer la création de votre compte.",
+      "connectedAs": "Compte Google :",
+      "phoneHint": "Numéro camerounais. Il permet de sécuriser votre compte et d’être contacté pour vos annonces.",
+      "completeSubmit": "Créer mon compte",
+      "cancel": "Annuler",
+      "expiredTitle": "Connexion Google expirée",
+      "expiredText": "Pour créer votre compte, recommencez avec « Continuer avec Google ».",
+      "restart": "Revenir à la connexion"
+    }
   },
   "shell": {
     "nav": {
@@ -369,7 +387,9 @@
       "PAYMENT_UNAVAILABLE": "Le paiement est momentanément indisponible.",
       "NOT_CONFIGURED": "La traduction n’est pas encore disponible.",
       "TRANSLATION_QUOTA": "La traduction est en pause jusqu’au mois prochain.",
-      "TRANSLATION_FAILED": "La traduction est momentanément indisponible."
+      "TRANSLATION_FAILED": "La traduction est momentanément indisponible.",
+      "GOOGLE_SIGNUP_EXPIRED": "Votre connexion Google a expiré. Recommencez avec « Continuer avec Google ».",
+      "GOOGLE_ACCOUNT": "Ce compte utilise la connexion Google."
     }
   },
   "titles": {
@@ -408,6 +428,7 @@
     "search": "Recherche",
     "receipt": "Reçu de paiement",
     "users": "Utilisateurs",
-    "verifications": "Vérifications"
+    "verifications": "Vérifications",
+    "completeProfile": "Compléter mon profil"
   }
 }

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
 import { useTranslation } from 'react-i18next';
 import { Lock, Mail } from 'lucide-react';
@@ -12,9 +12,11 @@ interface LoginFormProps {
   onSuccess: (credentials: { emailOrPhone: string; password: string }) => Promise<void>;
   /** Message transmis par une autre page (ex. « Compte créé. Connectez-vous. »). */
   notice?: string | null;
+  /** Bloc affiché au-dessus du formulaire (bouton « Continuer avec Google »). */
+  before?: ReactNode;
 }
 
-export default function LoginForm({ onSuccess, notice }: LoginFormProps) {
+export default function LoginForm({ onSuccess, notice, before }: LoginFormProps) {
   const { t } = useTranslation();
   const [isLoading, setIsLoading] = useState(false);
   const [formData, setFormData] = useState({ emailOrPhone: '', password: '' });
@@ -45,6 +47,7 @@ export default function LoginForm({ onSuccess, notice }: LoginFormProps) {
     >
       {notice && !error && <AuthAlert tone="success">{notice}</AuthAlert>}
       {error && <AuthAlert>{error}</AuthAlert>}
+      {before}
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <Field label={t('auth.login.emailOrPhone')} htmlFor="emailOrPhone">

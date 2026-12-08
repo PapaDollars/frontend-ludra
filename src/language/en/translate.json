@@ -278,7 +278,25 @@
       "submit": "Reset password"
     },
     "sessionExpiredNotice": "Your session has expired. Please log in again to continue.",
-    "disabledNotice": "Your account has been restricted. Contact support if you think this is a mistake."
+    "disabledNotice": "Your account has been restricted. Contact support if you think this is a mistake.",
+    "google": {
+      "or": "or",
+      "loading": "Loading Google…",
+      "signingIn": "Signing in with Google…",
+      "failed": "Google sign-in failed. Please try again.",
+      "unavailable": "Google sign-in could not load. Check your connection or use your email.",
+      "inAppHint": "Google button not working? Open this page in Chrome or Safari, or use your email.",
+      "accountWithoutPassword": "This account uses Google sign-in. Click “Continue with Google”, or create a password with “Forgot password”.",
+      "completeTitle": "One more step",
+      "completeSubtitle": "Add your phone number to finish creating your account.",
+      "connectedAs": "Google account:",
+      "phoneHint": "Cameroonian number. It secures your account and lets people contact you about your listings.",
+      "completeSubmit": "Create my account",
+      "cancel": "Cancel",
+      "expiredTitle": "Google sign-in expired",
+      "expiredText": "To create your account, start again with “Continue with Google”.",
+      "restart": "Back to sign in"
+    }
   },
   "ref": {
     "propertyKind": {
@@ -369,7 +387,9 @@
       "PAYMENT_UNAVAILABLE": "Payment is temporarily unavailable.",
       "NOT_CONFIGURED": "Translation isn't available yet.",
       "TRANSLATION_QUOTA": "Translation is paused until next month.",
-      "TRANSLATION_FAILED": "Translation is temporarily unavailable."
+      "TRANSLATION_FAILED": "Translation is temporarily unavailable.",
+      "GOOGLE_SIGNUP_EXPIRED": "Your Google sign-in has expired. Start again with “Continue with Google”.",
+      "GOOGLE_ACCOUNT": "This account uses Google sign-in."
     }
   },
   "titles": {
@@ -408,6 +428,7 @@
     "search": "Search",
     "receipt": "Payment receipt",
     "users": "Users",
-    "verifications": "Verifications"
+    "verifications": "Verifications",
+    "completeProfile": "Complete my profile"
   }
 }
