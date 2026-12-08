@@ -32,6 +32,20 @@ export const registerStep3Schema = z.object({
 
 export type RegisterStep3Form = z.infer<typeof registerStep3Schema>;
 
+/** Compte créé avec Google : seuls le nom (prérempli) et le téléphone sont demandés. */
+export const googleProfileSchema = z.object({
+  name: z.string()
+    .trim()
+    .min(1, 'auth.validation.name_required')
+    .min(2, 'auth.validation.name_min'),
+  phone: z.string()
+    .trim()
+    .min(1, 'auth.validation.phone_required')
+    .refine((v) => phoneRegex.test(v), 'auth.validation.phone_invalid'),
+});
+
+export type GoogleProfileForm = z.infer<typeof googleProfileSchema>;
+
 export const loginSchema = z.object({
   emailOrPhone: z.string().min(1, 'auth.validation.emailOrPhone_required'),
   password: z.string().min(1, 'auth.validation.password_required'),

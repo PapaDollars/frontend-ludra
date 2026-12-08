@@ -39,7 +39,7 @@ const liveUniverse = (q: URLSearchParams) => SEARCH_UNIVERSES.includes(q.get('un
 
 const ROUTES: (LiveRoute & { ids?: number[] })[] = [
   // ── Authentification et compte de base ──
-  { method: 'POST', path: /^\/auth\/(send-code|register|login|refresh-token|forgot-password|reset-password|logout)$/ },
+  { method: 'POST', path: /^\/auth\/(send-code|register|login|refresh-token|forgot-password|reset-password|logout|google|google\/complete)$/ },
   { method: 'GET', path: /^\/auth\/me$/ },
   { method: 'PUT', path: /^\/users\/profile$/ },
   { method: 'POST', path: /^\/users\/(profile\/avatar|request-deletion|cancel-deletion)$/ },

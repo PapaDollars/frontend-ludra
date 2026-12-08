@@ -18,6 +18,7 @@ import { Field, errorProps } from '@/components/ui/Form';
 import { cn } from '@/utilis/utils';
 import URL from '@/utilis/url/url_front';
 import { AuthAlert, AuthButton, AuthCard, IconInput, PasswordInput } from './AuthUI';
+import GoogleSignIn from './GoogleSignIn';
 
 interface RegisterFormProps {
   redirectTo?: string;
@@ -181,6 +182,8 @@ export default function RegisterForm({ redirectTo }: RegisterFormProps) {
       title={t('auth.register.title')}
       footer={<>{t('auth.register.hasAccount')}{' '}<Link href={URL.auth.login} className="font-semibold text-brand hover:underline">{t('auth.register.signin')}</Link></>}
     >
+      {/* Google en premier ; l'inscription par code email reste disponible en dessous */}
+      {step === 1 && <GoogleSignIn redirectTo={redirectTo} />}
       <RegisterSteps step={step} />
       {error && <AuthAlert>{error}</AuthAlert>}
 

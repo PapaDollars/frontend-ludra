@@ -7,6 +7,8 @@ export const URL = {
     forgotPassword: '/auth/forgot-password',
     resetPassword: '/auth/reset-password',
     verifyEmail: '/auth/verify-email',
+    /** Nouvel utilisateur Google : numéro de téléphone avant la création du compte. */
+    completeProfile: '/auth/complete-profile',
   },
 
   // ── LUDRA HOME V2.1 (docs/V2.1_ROADMAP.md) ──

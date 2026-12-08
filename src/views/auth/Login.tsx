@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { signIn, getSession } from 'next-auth/react';
 import { setTokens } from '@/lib/api';
 import LoginForm from './components/LoginForm';
+import GoogleSignIn from './components/GoogleSignIn';
 import URL from '@/utilis/url/url_front';
 import { useSafeSession } from '@/hooks/useSafeSession';
 import { useTranslation } from 'react-i18next';
@@ -15,9 +16,14 @@ export default function LoginPage() {
   const { data: session, status } = useSafeSession();
   const router = useRouter();
   const [notice, setNotice] = useState<string | null>(null);
+  const [redirectParam, setRedirectParam] = useState<string | null>(null);
 
   // Lu après montage : évite une frontière Suspense pour useSearchParams.
-  useEffect(() => { setNotice(new URLSearchParams(window.location.search).get('message')); }, []);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setNotice(params.get('message'));
+    setRedirectParam(params.get('redirect'));
+  }, []);
   // Messages connus passés par clé (ex. ?message=registered), sinon texte tel quel
   const NOTICES: Record<string, string> = { registered: 'auth.registeredNotice', expired: 'auth.sessionExpiredNotice', disabled: 'auth.disabledNotice' };
   const noticeText = notice ? (NOTICES[notice] ? t(NOTICES[notice]) : notice) : null;
@@ -54,6 +60,9 @@ export default function LoginPage() {
       if (result.error === 'SERVER_UNAVAILABLE') {
         throw new Error(tr('auth.serverUnavailable'));
       }
+      if (result.error === 'GOOGLE_ACCOUNT') {
+        throw new Error(tr('auth.google.accountWithoutPassword'));
+      }
       throw new Error(tr('auth.validation.invalid_credentials'));
     }
 
@@ -71,6 +80,6 @@ export default function LoginPage() {
   }
 
   return (
-    <LoginForm onSuccess={handleSuccess} notice={noticeText} />
+    <LoginForm onSuccess={handleSuccess} notice={noticeText} before={<GoogleSignIn redirectTo={redirectParam} />} />
   );
 }
