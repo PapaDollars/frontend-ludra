@@ -18,7 +18,7 @@ import { Modal } from '@/components/ui/Modal';
 import { useToast } from '@/components/ui/Toast';
 import { normalizeCmPhone } from '@/components/payment/MobileMoneyCheckout';
 import { PAYMENTS_ENABLED } from '@/lib/features';
-import { disablePush, enablePush, pushState, setNotificationPrefsCache, type PushState } from '@/lib/notifications';
+import { disablePush, enablePush, isStandalone, pushState, setNotificationPrefsCache, type EnableResult } from '@/lib/notifications';
 
 function Card({ id, title, description, children }: { id: string; title: string; description?: string; children: ReactNode }) {
   return (
@@ -113,28 +113,44 @@ export default function SettingsPage() {
   };
 
   // Notifications push de cet appareil (téléphone ou navigateur)
-  const [device, setDevice] = useState<PushState | null>(null);
+  const [device, setDevice] = useState<EnableResult | 'error' | null>(null);
+  const [deviceError, setDeviceError] = useState('');
+  const [activating, setActivating] = useState(false);
   useEffect(() => { if (ready) pushState().then(setDevice).catch(() => setDevice('unsupported')); }, [ready]);
+
+  /** Demande l'autorisation et abonne cet appareil ; chaque issue est affichée (jamais un clic sans effet). */
+  const activateDevice = async () => {
+    setActivating(true);
+    setDeviceError('');
+    try {
+      const state = await enablePush();
+      setDevice(state);
+      if (state === 'on') showToast(t('account.s.push.enabledToast'));
+    } catch (err) {
+      setDevice('error');
+      setDeviceError(err instanceof Error ? (err.name && err.name !== 'Error' ? err.name : err.message) : '');
+    } finally {
+      setActivating(false);
+    }
+  };
 
   /** Interrupteur principal : notifications (push + son) activées ou non. */
   const toggleNotifications = async (on: boolean) => {
     if (!prefs) return;
     await savePrefs({ ...prefs, channels: { ...prefs.channels, push: on } });
     if (on) {
-      const state = await enablePush().catch(() => 'unavailable' as PushState);
-      setDevice(state);
-      if (state === 'denied') showToast(t('account.s.push.deniedToast'));
+      await activateDevice();
     } else {
       await disablePush();
       setDevice(await pushState());
     }
   };
 
-  /** Notifications activées mais pas encore sur cet appareil : bouton « Activer sur cet appareil ». */
-  const enableOnDevice = async () => {
-    const state = await enablePush().catch(() => 'unavailable' as PushState);
-    setDevice(state);
-    if (state === 'denied') showToast(t('account.s.push.deniedToast'));
+  // Installée sur l'écran d'accueil : les réglages se trouvent dans les infos de l'application
+  const deviceText = (state: string) => {
+    if (state === 'denied' && isStandalone()) return t('account.s.push.device.deniedApp');
+    if (state === 'error') return t('account.s.push.device.error', { reason: deviceError || '—' });
+    return t(`account.s.push.device.${state}`);
   };
 
   const changePassword = async (e: FormEvent) => {
@@ -219,22 +235,25 @@ export default function SettingsPage() {
 
         {prefs && (
           <Card id="notifications" title={t('shell.bell.title')} description={t('account.s.notifHint')}>
+            {/* État de CET appareil, juste sous le titre : visible sans faire défiler */}
+            {prefs.channels.push && device && device !== 'on' && (
+              <div role="status" className="mb-3 flex flex-wrap items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs text-amber-900">
+                <span className="flex-1 min-w-[200px]">{deviceText(device)}</span>
+                {['off', 'dismissed', 'error'].includes(device) && (
+                  <button type="button" onClick={activateDevice} disabled={activating}
+                    className="h-9 px-3 inline-flex items-center gap-1.5 rounded-lg bg-brand text-white text-xs font-semibold disabled:opacity-60">
+                    {activating && <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />}
+                    {activating ? t('account.s.push.activating') : device === 'off' ? t('account.s.push.enableDevice') : t('account.s.push.retry')}
+                  </button>
+                )}
+              </div>
+            )}
             <div className="divide-y divide-slate-100">
               <Toggle label={t('account.s.push.master')} hint={t('account.s.push.masterHint')} checked={prefs.channels.push}
                 onChange={toggleNotifications} />
               <Toggle label={t('account.s.push.sound')} hint={t('account.s.push.soundHint')} checked={prefs.channels.push && prefs.sound}
                 disabled={!prefs.channels.push} onChange={(v) => savePrefs({ ...prefs, sound: v })} />
             </div>
-            {prefs.channels.push && device && device !== 'on' && (
-              <div className="mt-2 flex flex-wrap items-center gap-2 rounded-lg bg-surface px-3 py-2 text-xs text-slate-600">
-                <span className="flex-1 min-w-[200px]">{t(`account.s.push.device.${device}`)}</span>
-                {device === 'off' && (
-                  <button type="button" onClick={enableOnDevice} className="h-8 px-3 rounded-lg bg-brand text-white text-xs font-semibold">
-                    {t('account.s.push.enableDevice')}
-                  </button>
-                )}
-              </div>
-            )}
             {prefs.channels.push && (
               <>
                 <p className="mt-4 mb-1 text-xs font-medium text-slate-500">{t('account.s.push.types')}</p>
