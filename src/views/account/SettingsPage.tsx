@@ -123,7 +123,11 @@ export default function SettingsPage() {
     setActivating(true);
     setDeviceError('');
     try {
-      const state = await enablePush();
+      // Filet de sécurité : jamais plus d'une minute d'attente, quoi qu'il arrive sur l'appareil
+      const state = await Promise.race([
+        enablePush(),
+        new Promise<never>((_, reject) => setTimeout(() => reject(new Error('timeout')), 60_000)),
+      ]);
       setDevice(state);
       if (state === 'on') showToast(t('account.s.push.enabledToast'));
     } catch (err) {
@@ -137,10 +141,13 @@ export default function SettingsPage() {
   /** Interrupteur principal : notifications (push + son) activées ou non. */
   const toggleNotifications = async (on: boolean) => {
     if (!prefs) return;
-    await savePrefs({ ...prefs, channels: { ...prefs.channels, push: on } });
     if (on) {
-      await activateDevice();
+      // Activation lancée en premier, dans le clic (exigé par Safari / Samsung Internet), puis enregistrement
+      const activation = activateDevice();
+      await savePrefs({ ...prefs, channels: { ...prefs.channels, push: true } });
+      await activation;
     } else {
+      await savePrefs({ ...prefs, channels: { ...prefs.channels, push: false } });
       await disablePush();
       setDevice(await pushState());
     }

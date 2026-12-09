@@ -4,6 +4,9 @@
  * Aucune mise en cache : le site reste toujours à jour (pas de mode hors ligne pour l'instant).
  */
 
+// Safari (iPhone, iPad, Mac) : chaque push DOIT afficher une notification, sinon l'abonnement est révoqué
+const IS_SAFARI = /Safari/i.test(self.navigator.userAgent) && !/Chrome|Chromium|CriOS|Android|Edg/i.test(self.navigator.userAgent);
+
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
 
@@ -29,7 +32,10 @@ self.addEventListener('push', (event) => {
     const focused = windows.find((c) => c.focused && c.visibilityState === 'visible');
     if (focused) {
       focused.postMessage({ type: 'push', kind: data.kind, url: options.data.url });
-      return;
+      // Safari supprime l'abonnement si un push n'affiche aucune notification : on l'affiche, sans son
+      if (!IS_SAFARI) return;
+      options.silent = true;
+      options.vibrate = undefined;
     }
     await self.registration.showNotification(title, options);
   })());

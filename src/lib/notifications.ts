@@ -110,11 +110,19 @@ async function activeRegistration(): Promise<ServiceWorkerRegistration> {
   return withTimeout(navigator.serviceWorker.ready, 15_000, 'service-worker-timeout');
 }
 
+/** Demande d'autorisation (ancienne forme à rappel encore utilisée par certains navigateurs). */
+function askPermission(): Promise<NotificationPermission> {
+  return new Promise((resolve) => {
+    const r = Notification.requestPermission(resolve);
+    if (r && typeof r.then === 'function') r.then(resolve, () => resolve(Notification.permission));
+  });
+}
+
 async function subscribeThisDevice(key: string) {
   const reg = await activeRegistration();
   const sub = (await reg.pushManager.getSubscription())
     ?? (await withTimeout(reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: toKey(key) }), 20_000, 'subscribe-timeout'));
-  await api.post('/push/subscribe', sub.toJSON());
+  await withTimeout(api.post('/push/subscribe', sub.toJSON()), 20_000, 'server-timeout');
 }
 
 /**
@@ -123,11 +131,16 @@ async function subscribeThisDevice(key: string) {
  */
 export async function enablePush(): Promise<EnableResult> {
   if (!pushSupported()) return pushState();
-  const key = await getPublicKey();
-  if (!key) return 'unavailable';
-  const permission = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+  // La demande d'autorisation part AVANT toute attente (réseau…) : Safari et Samsung Internet ne l'acceptent
+  // que pendant le clic de l'utilisateur, sinon ils l'ignorent sans rien afficher.
+  const asking = Notification.permission === 'granted' ? Promise.resolve<NotificationPermission>('granted') : askPermission();
+  // Certains téléphones ne répondent jamais à la demande (interface discrète de Chrome dans une appli installée) :
+  // au bout de 30 s, on considère que la demande n'a pas été affichée.
+  const permission = await withTimeout(asking, 30_000, 'permission-timeout').catch(() => Notification.permission);
   if (permission === 'denied') return 'denied';
   if (permission !== 'granted') return 'dismissed';
+  const key = await withTimeout(getPublicKey(), 20_000, 'server-timeout').catch(() => null);
+  if (!key) return 'unavailable';
   await subscribeThisDevice(key);
   return 'on';
 }
