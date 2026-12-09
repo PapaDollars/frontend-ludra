@@ -61,5 +61,10 @@
     "title": "Ne ratez plus aucun message",
     "text": "Activez les notifications pour être prévenu d'un nouveau message, même quand LudraHome est fermé.",
     "button": "Activer les notifications"
+  },
+  "update": {
+    "title": "Nouvelle version disponible",
+    "text": "Une mise à jour de LudraHome est en ligne. Actualisez pour en profiter (vos données sont conservées).",
+    "button": "Actualiser"
   }
 }
