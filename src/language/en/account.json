@@ -96,7 +96,7 @@
     "pwdMin": "At least 8 characters.",
     "pwdChanged": "Password changed",
     "loggedOutAll": "Logged out of all devices",
-    "deletionSaved": "Deletion request saved",
+    "deletionSaved": "Request saved: your account will be archived in 72 hours.",
     "deletionCancelled": "Request cancelled",
     "profile": "Profile",
     "profileHint": "Name, city and photo are visible on your listings.",
@@ -125,13 +125,13 @@
     "changePwd": "Change password",
     "logoutAll": "Log out of all devices",
     "myData": "My data",
-    "deletionRequestedOn": "Deletion requested on {{date}}. Our team will process it.",
+    "deletionRequestedOn": "Deletion requested on {{date}}. Your account will be archived on {{archiveDate}}. Until then you can keep using it; signing in again cancels the request.",
     "cancelRequest": "Cancel request",
     "requestDeletion": "Request account deletion",
     "deleteTitle": "Delete my account?",
-    "deleteText": "Your listings will be removed and your data deleted under the retention policy. Payment receipts are kept as required by law.",
+    "deleteText": "Your account stays usable for 72 hours. After that it is archived: your listings, services and profile are no longer visible and nobody can message you. You will then be able to reactivate it, or request its permanent deletion.",
     "confirmRequest": "Confirm request",
-    "cancelHint": "You can cancel the request until it has been processed.",
+    "cancelHint": "Signing in again during these 72 hours cancels the request. You can also cancel it here.",
     "push": {
       "master": "Receive notifications",
       "masterHint": "On this phone or computer, even when LudraHome is closed.",
@@ -179,5 +179,20 @@
     "title": "Payment receipt",
     "amount": "Amount paid",
     "footer": "Payment confirmed by the operator. Keep this receipt for any claim with LUDRA support."
+  },
+  "archive": {
+    "title": "Your account is archived",
+    "text": "Since {{date}}, your listings, services and profile are no longer visible and nobody can message you. Nothing has been erased: you can reactivate your account, or delete it permanently.",
+    "purgeScheduled": "Permanent deletion scheduled for {{date}}. All your data will then be erased. You can still change your mind until then.",
+    "reactivate": "Reactivate my account",
+    "reactivateHint": "Everything becomes visible again immediately, as before.",
+    "purge": "Permanently delete my account",
+    "cancelPurge": "Cancel permanent deletion",
+    "purgeTitle": "Delete permanently?",
+    "purgeText": "In 30 days, your account, listings, services, profile, photos, notifications and favorites will be erased. Your conversations will remain for the people you talked to, under the name “Deleted user”, without your images.",
+    "purgeHint": "During these 30 days, you can still cancel or reactivate your account by signing in.",
+    "purgeConfirm": "Confirm deletion",
+    "loadError": "Couldn't load your account. Please try again.",
+    "actionError": "The operation failed. Please try again."
   }
 }

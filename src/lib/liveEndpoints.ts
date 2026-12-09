@@ -42,7 +42,7 @@ const ROUTES: (LiveRoute & { ids?: number[] })[] = [
   { method: 'POST', path: /^\/auth\/(send-code|register|login|refresh-token|forgot-password|reset-password|logout|google|google\/complete)$/ },
   { method: 'GET', path: /^\/auth\/me$/ },
   { method: 'PUT', path: /^\/users\/profile$/ },
-  { method: 'POST', path: /^\/users\/(profile\/avatar|request-deletion|cancel-deletion)$/ },
+  { method: 'POST', path: /^\/users\/(profile\/avatar|request-deletion|cancel-deletion|account\/(reactivate|purge|cancel-purge))$/ },
   { method: 'POST', path: /^\/contacts\/general$/ },
 
   // ── Notifications ──

@@ -36,7 +36,7 @@ export function TopBar() {
   const router = useRouter();
   const { t } = useTranslation();
   const { user, isAuthenticated, isLoading, isAdmin } = useRole();
-  const counters = useCounters(isAuthenticated);
+  const counters = useCounters(isAuthenticated && !user?.archivedAt);
   const [query, setQuery] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);

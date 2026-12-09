@@ -300,7 +300,7 @@ export default function SettingsPage() {
           {profile.deletionRequestedAt ? (
             <div className="flex flex-wrap items-center gap-3 rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">
               <ShieldAlert className="w-4 h-4" />
-              <span className="flex-1">{t('account.s.deletionRequestedOn', { date: formatDate(profile.deletionRequestedAt) })}</span>
+              <span className="flex-1">{t('account.s.deletionRequestedOn', { date: formatDate(profile.deletionRequestedAt), archiveDate: formatDate(profile.deletionScheduledAt || profile.deletionRequestedAt, { dateStyle: 'long', timeStyle: 'short' }) })}</span>
               <button type="button" onClick={() => toggleDeletion(false)} className="h-9 px-3 rounded-lg border border-red-300 bg-white font-semibold">{t('account.s.cancelRequest')}</button>
             </div>
           ) : (

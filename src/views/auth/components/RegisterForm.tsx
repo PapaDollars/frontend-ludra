@@ -17,7 +17,7 @@ import { authService } from '@/services/auth.service';
 import { Field, errorProps } from '@/components/ui/Form';
 import { cn } from '@/utilis/utils';
 import URL from '@/utilis/url/url_front';
-import { AuthAlert, AuthButton, AuthCard, IconInput, PasswordInput } from './AuthUI';
+import { AuthAlert, AuthButton, AuthCard, AuthConsent, IconInput, PasswordInput } from './AuthUI';
 import GoogleSignIn from './GoogleSignIn';
 
 interface RegisterFormProps {
@@ -271,6 +271,7 @@ export default function RegisterForm({ redirectTo }: RegisterFormProps) {
           <AuthButton loading={isLoading}>{isLoading ? t('auth.register.loading') : t('auth.register.submit')}</AuthButton>
         </form>
       )}
+      {(step === 1 || step === 3) && <AuthConsent />}
     </AuthCard>
   );
 }

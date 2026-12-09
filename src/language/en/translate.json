@@ -39,7 +39,10 @@
     },
     "footer": {
       "about": "About",
-      "help": "Help & contact"
+      "help": "Help & contact",
+      "privacy": "Privacy",
+      "terms": "Terms",
+      "legal": "Legal notice"
     },
     "feed": {
       "all": "All",
@@ -296,6 +299,12 @@
       "expiredTitle": "Google sign-in expired",
       "expiredText": "To create your account, start again with “Continue with Google”.",
       "restart": "Back to sign in"
+    },
+    "consent": {
+      "before": "By continuing, you accept the",
+      "terms": "Terms of use",
+      "and": "and the",
+      "privacy": "Privacy policy"
     }
   },
   "ref": {
@@ -389,7 +398,9 @@
       "TRANSLATION_QUOTA": "Translation is paused until next month.",
       "TRANSLATION_FAILED": "Translation is temporarily unavailable.",
       "GOOGLE_SIGNUP_EXPIRED": "Your Google sign-in has expired. Start again with “Continue with Google”.",
-      "GOOGLE_ACCOUNT": "This account uses Google sign-in."
+      "GOOGLE_ACCOUNT": "This account uses Google sign-in.",
+      "ACCOUNT_ARCHIVED": "Your account is archived. Reactivate it to continue.",
+      "RECIPIENT_UNAVAILABLE": "This user is no longer available on LudraHome."
     }
   },
   "titles": {
@@ -429,6 +440,10 @@
     "receipt": "Payment receipt",
     "users": "Users",
     "verifications": "Verifications",
-    "completeProfile": "Complete my profile"
+    "completeProfile": "Complete my profile",
+    "privacy": "Privacy policy",
+    "terms": "Terms of use",
+    "legalNotice": "Legal notice",
+    "archivedAccount": "Archived account"
   }
 }

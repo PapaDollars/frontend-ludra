@@ -8,7 +8,7 @@ const SUFFIX = ' · LudraHome';
 const KEYS: Record<string, string> = {
   'LudraHome': 'home', 'Abonnements': 'subscriptions', 'Abonnements candidats': 'candidatePlans',
   'Aide & contact': 'help', 'Annonce': 'listing', 'À propos': 'about', 'Autres services': 'services', 'Avis & réputation': 'reviews',
-  'Avis & signalements': 'adminReports', 'Back-office': 'backoffice', 'Certification': 'certification', 'Compléter mon profil': 'completeProfile', 'Favoris': 'favorites',
+  'Avis & signalements': 'adminReports', 'Back-office': 'backoffice', 'Certification': 'certification', 'Politique de confidentialité': 'privacy', "Conditions d'utilisation": 'terms', 'Mentions légales': 'legalNotice', 'Compléter mon profil': 'completeProfile', 'Compte archivé': 'archivedAccount', 'Favoris': 'favorites',
   'Forfaits recruteurs': 'recruiterPlans', 'Immobilier': 'realEstate', 'Ma shortlist': 'shortlist', 'Mes annonces': 'myItems',
   'Mes avis': 'myReviews', 'Messages': 'messages', 'Modération des annonces': 'adminListings', 'Mon compte': 'account',
   'Notifications': 'notifications', 'Page introuvable': 'notFound', 'Paiements': 'payments', 'Paiements (admin)': 'adminPayments',
