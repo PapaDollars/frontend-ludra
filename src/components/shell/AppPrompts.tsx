@@ -25,12 +25,13 @@ const write = (k: string) => { try { localStorage.setItem(k, new Date().toISOStr
 const isIos = () => /iphone|ipad|ipod/i.test(navigator.userAgent);
 const isIosSafari = () => isIos() && /safari/i.test(navigator.userAgent) && !/crios|fxios|edgios/i.test(navigator.userAgent);
 
+/** En haut, juste sous la barre du haut (56 px mobile, 64 px grand écran ; à droite sur grand écran). */
 function Banner({ icon, title, text, action, onClose, closeLabel }: {
   icon: React.ReactNode; title: string; text: React.ReactNode; action?: React.ReactNode; onClose: () => void; closeLabel: string;
 }) {
   return (
     <div role="dialog" aria-live="polite" aria-label={title}
-      className="fixed inset-x-3 bottom-[84px] md:inset-x-auto md:right-6 md:bottom-6 md:w-[380px] z-40 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl">
+      className="fixed inset-x-3 top-16 md:top-20 md:inset-x-auto md:right-6 md:w-[380px] z-40 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl">
       <div className="flex items-start gap-3">
         <span className="shrink-0 w-10 h-10 rounded-xl bg-brand-50 text-brand flex items-center justify-center">{icon}</span>
         <div className="min-w-0 flex-1">
