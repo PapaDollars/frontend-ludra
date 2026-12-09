@@ -61,5 +61,10 @@
     "title": "Never miss a message",
     "text": "Turn on notifications to be told about new messages, even when LudraHome is closed.",
     "button": "Turn on notifications"
+  },
+  "update": {
+    "title": "New version available",
+    "text": "A LudraHome update is live. Refresh to get it (your data is kept).",
+    "button": "Refresh"
   }
 }

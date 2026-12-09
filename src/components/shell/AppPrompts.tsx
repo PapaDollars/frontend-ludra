@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Bell, Download, Share, SquarePlus, X } from 'lucide-react';
+import { Bell, Download, RefreshCw, Share, SquarePlus, X } from 'lucide-react';
 
 import { useRole } from '@/hooks/useRole';
 import {
@@ -18,6 +18,39 @@ interface InstallPromptEvent extends Event {
 const INSTALL_DISMISSED = 'ludra.install.dismissed';
 const INSTALLED = 'ludra.app.installed';
 const PUSH_DISMISSED = 'ludra.push.dismissed';
+
+const BUILD_ID = process.env.NEXT_PUBLIC_BUILD_ID || 'dev';
+const VERSION_CHECK_MS = 10 * 60 * 1000;
+
+/**
+ * Nouvelle version déployée pendant que l'appli est ouverte ? Vérifié au retour sur l'appli (cas typique du
+ * téléphone : appli restée en arrière-plan) et toutes les 10 min tant qu'elle est visible. Une requête légère,
+ * sans base de données.
+ */
+function useNewVersion(): boolean {
+  const [available, setAvailable] = useState(false);
+  useEffect(() => {
+    if (BUILD_ID === 'dev') return;
+    let last = 0;
+    const check = async () => {
+      if (document.visibilityState !== 'visible' || Date.now() - last < 60_000) return;
+      last = Date.now();
+      try {
+        const r = await fetch('/api/version', { cache: 'no-store' });
+        const { version } = await r.json();
+        if (version && version !== BUILD_ID) {
+          setAvailable(true);
+          navigator.serviceWorker?.getRegistration('/').then((reg) => reg?.update()).catch(() => undefined);
+        }
+      } catch { /* hors ligne : on réessaiera */ }
+    };
+    const timer = setInterval(check, VERSION_CHECK_MS);
+    document.addEventListener('visibilitychange', check);
+    window.addEventListener('focus', check);
+    return () => { clearInterval(timer); document.removeEventListener('visibilitychange', check); window.removeEventListener('focus', check); };
+  }, []);
+  return available;
+}
 
 const read = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
 const write = (k: string) => { try { localStorage.setItem(k, new Date().toISOString()); } catch { /* stockage indisponible */ } };
@@ -94,7 +127,27 @@ export function AppPrompts() {
     if (outcome === 'accepted') { write(INSTALLED); setShowInstall(null); }
   };
   const closePush = () => { write(PUSH_DISMISSED); setShowPush(false); };
+  const newVersion = useNewVersion();
+  const [updateClosed, setUpdateClosed] = useState(false);
   const activatePush = async () => { await enablePush().catch(() => undefined); closePush(); };
+
+  // Prioritaire : une nouvelle version est en ligne
+  if (newVersion && !updateClosed) {
+    return (
+      <Banner
+        icon={<RefreshCw className="w-5 h-5" />}
+        title={t('ui.update.title')}
+        text={t('ui.update.text')}
+        closeLabel={t('ui.close')}
+        onClose={() => setUpdateClosed(true)}
+        action={(
+          <button type="button" onClick={() => window.location.reload()} className="h-9 px-4 rounded-lg bg-brand text-white text-sm font-semibold hover:bg-brand-700">
+            {t('ui.update.button')}
+          </button>
+        )}
+      />
+    );
+  }
 
   if (showInstall) {
     return (

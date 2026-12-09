@@ -71,6 +71,11 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig: NextConfig = {
+  // Identifiant de la version déployée (commit Vercel, sinon date du build) : sert à proposer « Actualiser »
+  // quand une nouvelle version est en ligne pendant que l'appli est ouverte (api/version + AppPrompts).
+  env: {
+    NEXT_PUBLIC_BUILD_ID: process.env.VERCEL_GIT_COMMIT_SHA || process.env.VERCEL_DEPLOYMENT_ID || String(Date.now()),
+  },
   async headers() {
     return [{ source: '/:path*', headers: SECURITY_HEADERS }];
   },
