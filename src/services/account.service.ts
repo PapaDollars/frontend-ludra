@@ -120,6 +120,21 @@ export const accountService = {
     );
   },
 
+  /** Compte archivé : état (date d'archivage, suppression définitive programmée). */
+  async archiveState() {
+    return (await api.get<ApiResponse<AccountProfile>>('/auth/me')).data;
+  },
+
+  /** Compte archivé : réactiver (tout redevient visible). */
+  async reactivate() {
+    await api.post('/users/account/reactivate');
+  },
+
+  /** Compte archivé : programmer (ou annuler) la suppression définitive, dans 30 jours. */
+  async setPurgeRequested(requested: boolean) {
+    await api.post(requested ? '/users/account/purge' : '/users/account/cancel-purge');
+  },
+
   /** GET /me/preferences */
   preferences() {
     return withMock(

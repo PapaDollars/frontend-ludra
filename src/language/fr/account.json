@@ -96,7 +96,7 @@
     "pwdMin": "8 caractères minimum.",
     "pwdChanged": "Mot de passe modifié",
     "loggedOutAll": "Déconnecté de tous les appareils",
-    "deletionSaved": "Demande de suppression enregistrée",
+    "deletionSaved": "Demande enregistrée : votre compte sera archivé dans 72 h.",
     "deletionCancelled": "Demande annulée",
     "profile": "Profil",
     "profileHint": "Nom, ville et photo sont visibles sur vos publications.",
@@ -125,13 +125,13 @@
     "changePwd": "Modifier le mot de passe",
     "logoutAll": "Se déconnecter de tous les appareils",
     "myData": "Mes données",
-    "deletionRequestedOn": "Suppression demandée le {{date}}. Elle sera traitée par notre équipe.",
+    "deletionRequestedOn": "Suppression demandée le {{date}}. Votre compte sera archivé le {{archiveDate}}. D'ici là, il reste utilisable ; vous reconnecter annule la demande.",
     "cancelRequest": "Annuler la demande",
     "requestDeletion": "Demander la suppression de mon compte",
     "deleteTitle": "Supprimer mon compte ?",
-    "deleteText": "Vos annonces seront retirées et vos données supprimées selon la politique de rétention. Les reçus de paiement sont conservés pour obligation légale.",
+    "deleteText": "Votre compte reste utilisable pendant 72 h. Ensuite, il est archivé : vos annonces, services et profil ne sont plus visibles et personne ne peut plus vous écrire. Vous pourrez alors le réactiver, ou demander sa suppression définitive.",
     "confirmRequest": "Confirmer la demande",
-    "cancelHint": "Vous pourrez annuler la demande tant qu'elle n'a pas été traitée.",
+    "cancelHint": "Vous reconnecter pendant ces 72 h annule la demande. Vous pouvez aussi l'annuler ici.",
     "push": {
       "master": "Recevoir les notifications",
       "masterHint": "Sur ce téléphone ou cet ordinateur, même quand LudraHome est fermé.",
@@ -179,5 +179,20 @@
     "title": "Reçu de paiement",
     "amount": "Montant payé",
     "footer": "Paiement confirmé par l'opérateur. Conservez ce reçu pour toute réclamation auprès du support LUDRA."
+  },
+  "archive": {
+    "title": "Votre compte est archivé",
+    "text": "Depuis le {{date}}, vos annonces, services et profil ne sont plus visibles et personne ne peut vous écrire. Rien n'a été effacé : vous pouvez réactiver votre compte, ou le supprimer définitivement.",
+    "purgeScheduled": "Suppression définitive prévue le {{date}}. Toutes vos données seront alors effacées. Vous pouvez encore changer d'avis d'ici là.",
+    "reactivate": "Réactiver mon compte",
+    "reactivateHint": "Tout redevient visible immédiatement, comme avant.",
+    "purge": "Supprimer définitivement mon compte",
+    "cancelPurge": "Annuler la suppression définitive",
+    "purgeTitle": "Supprimer définitivement ?",
+    "purgeText": "Dans 30 jours, votre compte, vos annonces, services, profil, photos, notifications et favoris seront effacés. Vos conversations resteront chez vos interlocuteurs, sous le nom « Utilisateur supprimé », sans vos images.",
+    "purgeHint": "Pendant ces 30 jours, vous pouvez encore annuler ou réactiver votre compte en vous reconnectant.",
+    "purgeConfirm": "Confirmer la suppression",
+    "loadError": "Impossible de charger votre compte. Réessayez.",
+    "actionError": "L’opération a échoué. Réessayez."
   }
 }

@@ -14,7 +14,7 @@ import { Field, errorProps } from '@/components/ui/Form';
 import { googleProfileSchema, type GoogleProfileForm } from '@/utilis/auth_validations';
 import URL from '@/utilis/url/url_front';
 import { useSafeSession } from '@/hooks/useSafeSession';
-import { AuthAlert, AuthButton, AuthCard, AuthStatus, IconInput } from './components/AuthUI';
+import { AuthAlert, AuthButton, AuthCard, AuthConsent, AuthStatus, IconInput } from './components/AuthUI';
 import { clearPendingSignup, readPendingSignup, startBackendSession, type PendingGoogleSignup } from './googleAuth';
 
 /**
@@ -114,6 +114,7 @@ export default function CompleteProfilePage() {
         </Field>
         <AuthButton loading={isLoading}>{isLoading ? t('auth.register.loading') : t('auth.google.completeSubmit')}</AuthButton>
       </form>
+      <AuthConsent />
     </AuthCard>
   );
 }

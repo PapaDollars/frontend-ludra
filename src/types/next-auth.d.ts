@@ -16,6 +16,8 @@ declare module 'next-auth' {
       emailVerified: boolean;
       phoneVerified: boolean;
       adminPermissions?: string[];
+      /** Compte archivé (72 h après une demande de suppression) : seul l'écran /compte/archive est accessible. */
+      archivedAt?: string | null;
     };
   }
 
@@ -31,6 +33,7 @@ declare module 'next-auth' {
     emailVerified: boolean;
     phoneVerified: boolean;
     adminPermissions?: string[];
+    archivedAt?: string | null;
     accessToken?: string;
     refreshToken?: string;
   }
@@ -49,5 +52,6 @@ declare module 'next-auth/jwt' {
     accessToken?: string;
     refreshToken?: string;
     lastRefreshed?: number;
+    archivedAt?: string | null;
   }
 }

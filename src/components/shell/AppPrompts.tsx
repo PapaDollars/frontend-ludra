@@ -57,7 +57,8 @@ function Banner({ icon, title, text, action, onClose, closeLabel }: {
  */
 export function AppPrompts() {
   const { t } = useTranslation();
-  const { isAuthenticated } = useRole();
+  const { isAuthenticated: signedIn, user } = useRole();
+  const isAuthenticated = signedIn && !user?.archivedAt; // compte archivé : ni proposition, ni synchronisation
   const [installEvent, setInstallEvent] = useState<InstallPromptEvent | null>(null);
   const [showInstall, setShowInstall] = useState<'native' | 'ios' | null>(null);
   const [showPush, setShowPush] = useState(false);
@@ -66,8 +67,10 @@ export function AppPrompts() {
   useEffect(() => {
     registerServiceWorker();
     if (isStandalone()) { write(INSTALLED); return; }
-    if (read(INSTALL_DISMISSED) || read(INSTALLED)) return;
-    if (isIosSafari()) { setShowInstall('ios'); return; }
+    if (read(INSTALL_DISMISSED)) return;
+    if (isIosSafari()) { if (!read(INSTALLED)) setShowInstall('ios'); return; }
+    // Le navigateur n'envoie cet évènement que si l'application n'est PAS installée : on l'affiche alors,
+    // même si elle l'a été un jour (désinstallée depuis).
     const onPrompt = (e: Event) => { e.preventDefault(); setInstallEvent(e as InstallPromptEvent); setShowInstall('native'); };
     const onInstalled = () => { write(INSTALLED); setShowInstall(null); };
     window.addEventListener('beforeinstallprompt', onPrompt);

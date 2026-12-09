@@ -86,6 +86,9 @@ export function MobileMenu({ isAuthenticated }: { isAuthenticated: boolean }) {
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500">
               <Link href={URL.v2.about} onClick={() => setOpen(false)} className="hover:text-navy">{t('shell.footer.about')}</Link>
               <Link href={URL.v2.help} onClick={() => setOpen(false)} className="hover:text-navy">{t('shell.footer.help')}</Link>
+              <Link href={URL.v2.privacy} onClick={() => setOpen(false)} className="hover:text-navy">{t('shell.footer.privacy')}</Link>
+              <Link href={URL.v2.terms} onClick={() => setOpen(false)} className="hover:text-navy">{t('shell.footer.terms')}</Link>
+              <Link href={URL.v2.legalNotice} onClick={() => setOpen(false)} className="hover:text-navy">{t('shell.footer.legal')}</Link>
               <span>© {new Date().getFullYear()} LUDRA</span>
             </div>
             <LanguageSwitcher className="self-start" />

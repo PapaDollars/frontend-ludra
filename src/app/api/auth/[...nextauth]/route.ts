@@ -20,6 +20,7 @@ function toSessionUser(user: any, accessToken: string, refreshToken: string) {
     city: user.city,
     whatsapp: user.whatsapp || null,
     adminPermissions: user.adminPermissions || [],
+    archivedAt: user.archivedAt || null,
     accessToken,
     refreshToken,
   };
@@ -107,7 +108,7 @@ const authOptions = {
   ],
 
   callbacks: {
-    async jwt({ token, user }: any) {
+    async jwt({ token, user, trigger }: any) {
       // Premier sign-in : initialiser tous les champs
       if (user) {
         token.id = user.id;
@@ -119,6 +120,7 @@ const authOptions = {
         token.city = user.city;
         token.whatsapp = user.whatsapp || null;
         token.adminPermissions = user.adminPermissions || [];
+        token.archivedAt = user.archivedAt || null;
         token.accessToken = user.accessToken;
         token.refreshToken = user.refreshToken;
         token.lastRefreshed = Date.now();
@@ -126,7 +128,8 @@ const authOptions = {
       }
 
       // Rafraîchissement périodique depuis le backend (sans déconnexion)
-      const elapsed = Date.now() - (token.lastRefreshed as number || 0);
+      // `update()` côté client (ex. après réactivation d'un compte archivé) : relecture immédiate
+      const elapsed = trigger === 'update' ? Infinity : Date.now() - (token.lastRefreshed as number || 0);
       if (elapsed > REFRESH_INTERVAL_MS) {
         try {
           const res = await fetch(`${API_URL}/auth/me`, {
@@ -144,6 +147,7 @@ const authOptions = {
               token.whatsapp          = fresh.whatsapp          ?? token.whatsapp;
               token.emailVerified     = fresh.emailVerified     ?? token.emailVerified;
               token.phoneVerified     = fresh.phoneVerified     ?? token.phoneVerified;
+              token.archivedAt        = fresh.archivedAt || null;
             }
           }
         } catch {
@@ -165,6 +169,7 @@ const authOptions = {
       session.user.city             = token.city;
       session.user.whatsapp         = token.whatsapp || null;
       session.user.adminPermissions = token.adminPermissions || [];
+      session.user.archivedAt       = token.archivedAt || null;
       session.accessToken           = token.accessToken;
       session.refreshToken          = token.refreshToken;
       return session;

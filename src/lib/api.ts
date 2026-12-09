@@ -49,6 +49,8 @@ export const clearTokens = () => {
   localStorage.removeItem('refreshToken');
 };
 
+export const ARCHIVE_PATH = '/compte/archive';
+
 // Flag pour éviter plusieurs signOut simultanés
 let isSigningOut = false;
 
@@ -155,6 +157,10 @@ async function request<T = any>(
     if (errorData.code === 'ACCOUNT_DISABLED') {
       forceSignOut('disabled');
       throw fail(errorData.message || tr('errors.code.ACCOUNT_DISABLED'), 403, errorData.code);
+    }
+    // Compte archivé (72 h après une demande de suppression) : écran de réactivation / suppression
+    if (errorData.code === 'ACCOUNT_ARCHIVED' && typeof window !== 'undefined' && window.location.pathname !== ARCHIVE_PATH) {
+      window.location.href = ARCHIVE_PATH;
     }
     throw fail(errorData.message || tr('errors.status.403'), 403, errorData.code);
   }

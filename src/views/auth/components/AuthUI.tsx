@@ -5,6 +5,8 @@ import { AlertCircle, CheckCircle2, Eye, EyeOff, Loader2, type LucideIcon } from
 import { cn } from '@/utilis/utils';
 import { TextInput } from '@/components/ui/Form';
 import { useTranslation } from 'react-i18next';
+import Link from 'next/link';
+import URL from '@/utilis/url/url_front';
 
 /** Carte des écrans d'authentification (mêmes bordures / rayons que les cartes V2.1). */
 export function AuthCard({ title, subtitle, children, footer }: {
@@ -109,5 +111,18 @@ export function AuthStatus({ tone, title, children, action }: {
       <div className="mt-2 text-sm text-slate-500 leading-relaxed">{children}</div>
       {action && <div className="mt-6">{action}</div>}
     </div>
+  );
+}
+
+/** « En continuant, vous acceptez les Conditions d'utilisation et la Politique de confidentialité. » */
+export function AuthConsent() {
+  const { t } = useTranslation();
+  return (
+    <p className="mt-4 text-center text-xs leading-relaxed text-slate-500">
+      {t('auth.consent.before')}{' '}
+      <Link href={URL.v2.terms} target="_blank" className="font-medium text-brand hover:underline">{t('auth.consent.terms')}</Link>{' '}
+      {t('auth.consent.and')}{' '}
+      <Link href={URL.v2.privacy} target="_blank" className="font-medium text-brand hover:underline">{t('auth.consent.privacy')}</Link>.
+    </p>
   );
 }

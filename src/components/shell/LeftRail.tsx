@@ -38,6 +38,9 @@ export function LeftRail() {
       <div className="mt-6 px-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-400">
         <Link href={URL.v2.about} className="hover:text-slate-600">{t('shell.footer.about')}</Link>
         <Link href={URL.v2.help} className="hover:text-slate-600">{t('shell.footer.help')}</Link>
+        <Link href={URL.v2.privacy} className="hover:text-slate-600">{t('shell.footer.privacy')}</Link>
+        <Link href={URL.v2.terms} className="hover:text-slate-600">{t('shell.footer.terms')}</Link>
+        <Link href={URL.v2.legalNotice} className="hover:text-slate-600">{t('shell.footer.legal')}</Link>
         <span>© {new Date().getFullYear()} LUDRA</span>
       </div>
       <LanguageSwitcher className="mt-3 mx-3 self-start" />

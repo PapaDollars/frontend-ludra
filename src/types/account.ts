@@ -81,6 +81,12 @@ export interface AccountProfile {
   city?: string;
   avatar?: string | null;
   deletionRequestedAt?: ISODate | null;
+  /** Date prévue de l'archivage (72 h après la demande de suppression). */
+  deletionScheduledAt?: ISODate | null;
+  /** Compte archivé : plus rien n'est visible dans l'application ; réactivation ou suppression définitive. */
+  archivedAt?: ISODate | null;
+  /** Suppression définitive programmée (30 jours après la demande). */
+  purgeScheduledAt?: ISODate | null;
 }
 
 export interface NotificationPreferences {
