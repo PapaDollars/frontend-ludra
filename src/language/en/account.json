@@ -145,8 +145,14 @@
         "denied": "Notifications are blocked for LudraHome in your browser: allow them in the site settings (icon left of the address).",
         "needs_install": "On iPhone, first add LudraHome to your Home Screen (Share › Add to Home Screen), then open it from the icon.",
         "unsupported": "This browser doesn't support notifications. The sound still plays while LudraHome is open.",
-        "unavailable": "Device notifications are coming soon. The sound still plays while LudraHome is open."
-      }
+        "unavailable": "Device notifications are coming soon. The sound still plays while LudraHome is open.",
+        "dismissed": "Your phone didn't show the permission request (or it was closed). Try again; if nothing appears, allow notifications in settings: long-press the LudraHome icon › App info › Notifications.",
+        "deniedApp": "Notifications are blocked for LudraHome on this phone. Allow them: long-press the LudraHome icon › App info › Notifications, then come back here.",
+        "error": "Turning on failed on this device ({{reason}}). Try again. If it keeps failing, update Chrome and Google Play services."
+      },
+      "enabledToast": "Notifications turned on for this device.",
+      "activating": "Turning on…",
+      "retry": "Try again"
     }
   },
   "pay": {

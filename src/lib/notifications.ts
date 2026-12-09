@@ -96,17 +96,39 @@ export async function pushState(): Promise<PushState> {
   return (await currentSubscription()) ? 'on' : 'off';
 }
 
-/** Demande l'autorisation puis abonne cet appareil. Renvoie le nouvel état. */
-export async function enablePush(): Promise<PushState> {
+/** Résultat d'une activation : `dismissed` = le téléphone n'a pas affiché la demande ou elle a été fermée. */
+export type EnableResult = PushState | 'dismissed';
+
+const withTimeout = <T,>(p: Promise<T>, ms: number, label: string) => new Promise<T>((resolve, reject) => {
+  const id = setTimeout(() => reject(new Error(label)), ms);
+  p.then((v) => { clearTimeout(id); resolve(v); }, (e) => { clearTimeout(id); reject(e); });
+});
+
+/** Service worker enregistré ET actif (l'abonnement push échoue tant qu'il est en cours d'installation). */
+async function activeRegistration(): Promise<ServiceWorkerRegistration> {
+  await registerServiceWorker();
+  return withTimeout(navigator.serviceWorker.ready, 15_000, 'service-worker-timeout');
+}
+
+async function subscribeThisDevice(key: string) {
+  const reg = await activeRegistration();
+  const sub = (await reg.pushManager.getSubscription())
+    ?? (await withTimeout(reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: toKey(key) }), 20_000, 'subscribe-timeout'));
+  await api.post('/push/subscribe', sub.toJSON());
+}
+
+/**
+ * Demande l'autorisation puis abonne cet appareil. Renvoie le nouvel état ;
+ * lève une erreur (message technique court) si l'abonnement échoue.
+ */
+export async function enablePush(): Promise<EnableResult> {
   if (!pushSupported()) return pushState();
   const key = await getPublicKey();
   if (!key) return 'unavailable';
-  const permission = await Notification.requestPermission();
-  if (permission !== 'granted') return permission === 'denied' ? 'denied' : 'off';
-  const reg = (await registerServiceWorker()) ?? (await navigator.serviceWorker.ready);
-  const sub = (await reg.pushManager.getSubscription())
-    ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: toKey(key) }));
-  await api.post('/push/subscribe', sub.toJSON());
+  const permission = Notification.permission === 'granted' ? 'granted' : await Notification.requestPermission();
+  if (permission === 'denied') return 'denied';
+  if (permission !== 'granted') return 'dismissed';
+  await subscribeThisDevice(key);
   return 'on';
 }
 
@@ -130,9 +152,6 @@ export async function syncPushSubscription() {
   const key = await getPublicKey();
   if (!key) return;
   try {
-    const reg = (await registerServiceWorker()) ?? (await navigator.serviceWorker.ready);
-    const sub = (await reg.pushManager.getSubscription())
-      ?? (await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: toKey(key) }));
-    await api.post('/push/subscribe', sub.toJSON());
+    await subscribeThisDevice(key);
   } catch { /* silencieux : réessayé à la prochaine visite */ }
 }
